@@ -410,6 +410,42 @@ export const pluginDetails: PluginDetail[] = [
                 description:
                     "Challenge the game to Rock Paper Scissors.",
             },
+            {
+                command: "/scramble",
+                description:
+                    "Play the word scramble game.",
+            },
+            {
+                command: "/tictactoe",
+                description:
+                    "Play the tic-tac-toe game.",
+            },
+            {
+                command: "/connectfour",
+                description:
+                    "Play the connect four game.",
+            },
+            {
+                command: "/liesandties",
+                description:
+                    "Play the lies and ties game.",
+            },
+            {
+                command: "/russianroulette",
+                description:
+                    "Play the Russian roulette game.",
+            },
+            {
+                command: "/battleship",
+                description:
+                    "Play the battleship game.",
+            },
+            {
+                command: "/duel",
+                description:
+                    "Challenge another member to a duel.",
+            },
+
         ],
     },
 
@@ -685,7 +721,7 @@ export const pluginDetails: PluginDetail[] = [
             {
                 command: "/assistant-personality set",
                 description:
-                "Configure the assistant's personality and response style.",
+                    "Configure the assistant's personality and response style.",
             },
             {
                 command: "/assistant-personality view",

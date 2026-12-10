@@ -172,7 +172,7 @@ function getCommandTier(command: CommandEntry) {
     "tictactoe",
     "liesandties",
     "connectfour",
-    "scrabble",
+    "scramble",
     "logging",
     "welcome",
     "antiraid enable",
