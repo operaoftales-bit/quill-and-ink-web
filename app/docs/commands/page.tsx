@@ -100,7 +100,36 @@ function getCommandTier(command: CommandEntry) {
     "rob",
     "pressure",
     "pressure remove",
+    "assistant-knowledge set",
+    "assistant-knowledge delete",
+    "assistant-knowledge get",
+    "assistant-knowledge list",
+    "assistant-personality set",
+    "assistant-personality view",
     "giveaway",
+    "summon channel",
+    "summon user",
+    "summon retrieve",
+    "booster setup",
+    "booster config enabled",
+    "booster config role",
+    "booster config role-clear",
+    "booster config retain-role",
+    "booster config card-channel",
+    "booster config card-channel-clear",
+    "booster config view",
+    "booster rewards add",
+    "booster rewards remove",
+    "booster rewards list",
+    "booster view",
+    "booster preview",
+    "booster leaderboard",
+    "invites reward add",
+    "invites reward remove",
+    "invites reward list",
+    "invites leaderboard",
+    "invites preview",
+
   ];
 
   const basicCommands = [
@@ -137,8 +166,26 @@ function getCommandTier(command: CommandEntry) {
     "oddoreven",
     "rps",
     "slots",
+    "russianroulette",
+    "duel",
+    "battleship",
+    "tictactoe",
+    "liesandties",
+    "connectfour",
+    "scrabble",
     "logging",
     "welcome",
+    "antiraid enable",
+    "antiraid disable",
+    "antiraid status",
+    "antiraid configure",
+    "antiraid quarantine-role",
+    "verification set",
+    "verification status",
+    "verification reset",
+    "verification disable",
+    "honeypot set",
+    "honeypot remove",
   ];
 
   if (premiumCommands.includes(name)) return "Premium";
@@ -172,13 +219,12 @@ function CommandCard({
           </span>
 
           <span
-            className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              tier === "Premium"
-                ? "border-amber-300/20 bg-amber-300/10 text-amber-200"
-                : tier === "Basic"
-                  ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-200"
-                  : "border-white/10 bg-white/5 text-white/60"
-            }`}
+            className={`rounded-full border px-3 py-1 text-xs font-medium ${tier === "Premium"
+              ? "border-amber-300/20 bg-amber-300/10 text-amber-200"
+              : tier === "Basic"
+                ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-200"
+                : "border-white/10 bg-white/5 text-white/60"
+              }`}
           >
             {tier}
           </span>
@@ -196,9 +242,8 @@ function CommandCard({
           </div>
 
           <span
-            className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/60 transition ${
-              expanded ? "rotate-180" : ""
-            }`}
+            className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/60 transition ${expanded ? "rotate-180" : ""
+              }`}
           >
             ↓
           </span>
@@ -459,11 +504,10 @@ export default function CommandsPage() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full border px-4 py-2 text-sm transition ${
-                  activeCategory === category
-                    ? "border-cyan-300/40 bg-cyan-300/10 text-cyan-100"
-                    : "border-white/10 bg-white/[0.025] text-white/55 hover:border-white/20 hover:text-white"
-                }`}
+                className={`rounded-full border px-4 py-2 text-sm transition ${activeCategory === category
+                  ? "border-cyan-300/40 bg-cyan-300/10 text-cyan-100"
+                  : "border-white/10 bg-white/[0.025] text-white/55 hover:border-white/20 hover:text-white"
+                  }`}
               >
                 {category}
               </button>
@@ -480,11 +524,10 @@ export default function CommandsPage() {
                 key={tier}
                 type="button"
                 onClick={() => setActiveTier(tier)}
-                className={`rounded-lg px-3 py-1.5 text-xs transition ${
-                  activeTier === tier
-                    ? "bg-white/10 text-white"
-                    : "text-white/45 hover:bg-white/5 hover:text-white/80"
-                }`}
+                className={`rounded-lg px-3 py-1.5 text-xs transition ${activeTier === tier
+                  ? "bg-white/10 text-white"
+                  : "text-white/45 hover:bg-white/5 hover:text-white/80"
+                  }`}
               >
                 {tier}
               </button>

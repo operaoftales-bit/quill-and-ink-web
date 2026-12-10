@@ -1028,146 +1028,351 @@ export const commandKnowledge: CommandKnowledge[] = [
         ]
     }
 },
-{
+  {
     name: "giveaway",
     description:
-        "Create giveaways, configure server-wide entry bonuses, cancel active giveaways, and reroll winners.",
+      "Create and manage persistent giveaways with weighted entries, level and role bonuses, finalists, winners, and rerolls.",
     usage:
-        "/giveaway start name:<name> text:<text> prize:<prize> duration:<duration> winners:<1-10>",
+      "/giveaway start\n" +
+      "/giveaway config level\n" +
+      "/giveaway config role\n" +
+      "/giveaway config remove-level\n" +
+      "/giveaway config remove-role\n" +
+      "/giveaway config view\n" +
+      "/giveaway reroll\n" +
+      "/giveaway cancel",
     category: "Community",
+    aliases: [],
+
     details: [
-        "Start a giveaway with a name (up to 100 characters), display text (up to 2000 characters), prize (up to 1000 characters), duration (up to 10 characters), and 1–10 winners.",
-        "Supported duration formats are seconds (s), minutes (m), hours (h), days (d), and weeks (w), such as 30s, 10m, 2h, 3d, and 1w.",
-        "Giveaway duration must be at least 10 seconds and no more than 30 days.",
-        "The start subcommand must be used in a sendable server text channel.",
-        "The config group supports level bonuses, role bonuses, removing either type of bonus, and viewing the current configuration.",
-        "Level bonuses accept levels from 1 to 1,000,000 and bonus entries from 0 to 1,000,000. Role bonuses also accept 0 to 1,000,000 bonus entries.",
-        "Configuration, cancellation, and reroll operations require the Manage Server permission at runtime. Starting a giveaway does not have that same explicit permission check in this handler.",
-        "Configuration bonuses apply to future giveaways. Existing giveaways retain their original configuration snapshot.",
-        "Cancel an active giveaway with /giveaway cancel giveaway:<giveaway ID>.",
-        "Reroll a finalist with /giveaway reroll giveaway:<giveaway ID> winner:<1-10>. The command describes rerolls as selecting from the giveaway's top 10 finalists.",
-        "Requires the database service. Service errors are surfaced in the command's response; their exact possible messages depend on GiveawayService."
+      "This is a premium command and can only be used inside a Discord server.",
+      "Giveaways are persistent and their information is stored in the database.",
+      "A giveaway is published as an embed with buttons for joining and viewing participant entries.",
+      "The /giveaway start command creates a giveaway in the current server text channel.",
+      "A giveaway requires a name, description text, prize, duration, and number of winners.",
+      "The giveaway name can contain up to 100 characters.",
+      "The giveaway description can contain up to 2000 characters.",
+      "The prize description can contain up to 1000 characters.",
+      "Duration accepts seconds (s), minutes (m), hours (h), days (d), and weeks (w).",
+      "The minimum giveaway duration is 10 seconds.",
+      "The maximum giveaway duration is 30 days.",
+      "The number of winners can be between 1 and 10.",
+      "Members join using the Join Giveaway button.",
+      "A member can only enter a particular giveaway once.",
+      "The participant list can be viewed through the Entries button.",
+      "The participant list displays each participant's effective entries and supports pagination.",
+      "Every participant receives one base entry.",
+      "Additional entries can be granted through configured server-wide role and level bonuses.",
+      "Multiple matching role bonuses can be combined.",
+      "Only the highest matching level bonus applies to a participant.",
+      "Level and role bonuses are configured separately for each server.",
+      "Configuration changes apply to newly created giveaways; existing giveaways retain their original configuration snapshot.",
+      "The /giveaway config level command adds or updates a level-based entry bonus.",
+      "The /giveaway config role command adds or updates a role-based entry bonus.",
+      "The /giveaway config remove-level command removes a configured level bonus.",
+      "The /giveaway config remove-role command removes a configured role bonus.",
+      "The /giveaway config view command displays the server's configured level and role bonuses.",
+      "Giveaway configuration commands require the Manage Server permission.",
+      "When a giveaway expires, the system automatically finalizes it.",
+      "The automatic finalization process checks for expired giveaways every 15 seconds.",
+      "The final entry calculation updates participants' effective entries before the draw.",
+      "The top 10 eligible participants by effective entries become finalists.",
+      "Winners are selected using weighted entries from the eligible participants.",
+      "The selected finalists and winners are saved in the database.",
+      "The /giveaway reroll command allows a server manager to reroll a specific winner position.",
+      "Rerolling selects a replacement from the giveaway's finalist pool.",
+      "The /giveaway cancel command cancels an active giveaway.",
+      "Both reroll and cancel require the Manage Server permission.",
+      "Giveaway creation, joining, configuration, cancellation, and rerolling provide private responses where appropriate."
     ],
+
     example: {
-        input:
-            "/giveaway start name:Writing Challenge text:Share your best short story! prize:500 Nickel duration:2h winners:3",
-        response:
-            "🎉 Giveaway started successfully!\n\nWriting Challenge\nGiveaway ID: <generated giveaway ID>"
+      input:
+        "/giveaway start name:Christmas Giveaway text:Join our Christmas giveaway! prize:1000 Nickel duration:2d winners:3",
+      response:
+        "🎉 Giveaway started successfully!\n\n" +
+        "Christmas Giveaway\n" +
+        "Giveaway ID: abc123xyz"
     },
+
     discordDemo: {
-        color: 0x5865f2,
-        author: "Giveaway",
-        title: "🎉 Writing Challenge",
-        description:
-            "Share your best short story!\n\n**Prize:** 500 Nickel\n**Winners:** 3\n**Duration:** 2 hours",
-        fields: [
-            {
-                name: "Giveaway ID",
-                value: "`<generated giveaway ID>`",
-                inline: false
-            }
-        ],
-        footer: "Giveaway started successfully",
-        errors: [
-            {
-                condition: "Used outside a server",
-                response:
-                    "Giveaways can only be used inside a server."
-            },
-            {
-                condition: "Database service unavailable",
-                response:
-                    "The giveaway database service is unavailable."
-            },
-            {
-                condition: "Duration is malformed",
-                response:
-                    "Invalid duration. Use formats such as `30s`, `10m`, `2h`, `3d`, or `1w`."
-            },
-            {
-                condition: "Duration is below the minimum",
-                response:
-                    "Giveaway duration must be at least 10 seconds."
-            },
-            {
-                condition: "Duration exceeds the maximum",
-                response:
-                    "Giveaway duration cannot exceed 30 days."
-            },
-            {
-                condition: "A management operation is used without Manage Server",
-                response:
-                    "You need the **Manage Server** permission to use this giveaway management command."
-            }
-        ]
+      color: 0xC9A227,
+      author: "QUILL & INK  •  GIVEAWAY",
+      title: "🎉 Christmas Giveaway",
+      description:
+        "Join our Christmas giveaway!\n\n" +
+        "🎁 **Prize**\n" +
+        "1000 Nickel\n\n" +
+        "🏆 **Winners**\n" +
+        "3\n\n" +
+        "⏳ **Ends**\n" +
+        "<t:1790000000:R>\n\n" +
+        "Click the button below to enter the giveaway.",
+
+      fields: [
+        {
+          name: "👥 Participants",
+          value: "12",
+          inline: true
+        },
+        {
+          name: "🎟️ Total Entries",
+          value: "25",
+          inline: true
+        },
+        {
+          name: "👑 Hosted By",
+          value: "@Host",
+          inline: true
+        }
+      ],
+
+      footer: "Quill & Ink • Giveaways",
+
+      errors: [
+        {
+          condition: "Used outside a server",
+          response:
+            "Giveaways can only be used inside a server."
+        },
+        {
+          condition: "Database service unavailable",
+          response:
+            "The giveaway database service is unavailable."
+        },
+        {
+          condition: "Giveaway started outside a server text channel",
+          response:
+            "Giveaways must be started in a server text channel."
+        },
+        {
+          condition: "Bot cannot send messages in the selected channel",
+          response:
+            "I cannot send messages in this channel."
+        },
+        {
+          condition: "Invalid duration format",
+          response:
+            "Invalid duration. Use formats such as `30s`, `10m`, `2h`, `3d`, or `1w`."
+        },
+        {
+          condition: "Duration is shorter than 10 seconds",
+          response:
+            "Giveaway duration must be at least 10 seconds."
+        },
+        {
+          condition: "Duration exceeds 30 days",
+          response:
+            "Giveaway duration cannot exceed 30 days."
+        },
+        {
+          condition: "Duration is not a positive whole number",
+          response:
+            "Duration must contain a positive whole number."
+        },
+        {
+          condition: "Member has already entered",
+          response:
+            "You are already entered in this giveaway."
+        },
+        {
+          condition: "Giveaway does not exist",
+          response:
+            "That giveaway could not be found."
+        },
+        {
+          condition: "Giveaway has already ended",
+          response:
+            "This giveaway has already ended."
+        },
+        {
+          condition: "Giveaway was cancelled",
+          response:
+            "This giveaway has been cancelled."
+        },
+        {
+          condition: "Missing Manage Server permission",
+          response:
+            "You need the **Manage Server** permission to use this giveaway management command."
+        },
+        {
+          condition: "Failed to create giveaway",
+          response:
+            "Failed to start the giveaway."
+        },
+        {
+          condition: "Failed to load participant entries",
+          response:
+            "Unable to load giveaway entries."
+        },
+        {
+          condition: "Failed to cancel giveaway",
+          response:
+            "Failed to cancel the giveaway."
+        },
+        {
+          condition: "Failed to reroll winner",
+          response:
+            "Failed to reroll the winner."
+        },
+        {
+          condition: "Unknown giveaway command",
+          response:
+            "Unknown giveaway command."
+        }
+      ]
     }
-},
-{
+  },
+  {
     name: "leaderboard",
     description:
-        "View the server's leveling leaderboard, ranked by total XP and then level.",
-    usage: "/leaderboard",
-    category: "Leveling",
+      "View monthly server leaderboards for leveling, economy, earnings, and game statistics.",
+    usage:
+      "/leaderboard category:leveling\n" +
+      "/leaderboard category:richest\n" +
+      "/leaderboard category:most_wagered\n" +
+      "/leaderboard category:biggest_winner\n" +
+      "/leaderboard category:most_games\n" +
+      "/leaderboard category:most_wins\n" +
+      "/leaderboard category:most_losses\n" +
+      "/leaderboard category:game_winnings game:<game>\n" +
+      "/leaderboard category:game_losses game:<game>\n" +
+      "/leaderboard category:game_draws game:<game>\n" +
+      "/leaderboard category:top_earners",
+    category: "Economy",
+    aliases: [],
+
     details: [
-        "Displays up to 10 ranked profiles per page.",
-        "Profiles are ordered by total XP descending, with level descending as the secondary sort.",
-        "The first three positions use gold, silver, and bronze medal symbols; other positions show their numerical rank.",
-        "Each entry displays the member's display name, level, and formatted total XP.",
-        "The embed includes the server icon when available, the server name, current page, total pages, and total ranked profiles.",
-        "Previous and Next buttons navigate between pages. Only the user who opened the leaderboard can operate its buttons.",
-        "The button collector lasts 120 seconds. When it ends, the command attempts to disable both navigation buttons.",
-        "If the server has no leveling profiles, the command displays an empty-state embed.",
-        "Requires the database service and reads userProfile records for the current server.",
-        "The leaderboard response is public, not ephemeral."
+      "Displays leaderboard rankings for members in the current server.",
+      "The category option is required.",
+      "Leaderboard statistics use the current calendar month in UTC.",
+      "The leveling category ranks members by XP, with level used as a secondary sorting criterion.",
+      "The richest category ranks members by their combined wallet and locker balances.",
+      "The most_wagered category ranks members by their total Nickel wagered.",
+      "The biggest_winner category ranks members by their net winnings from games.",
+      "The most_games category ranks members by the number of recorded games played.",
+      "The most_wins category ranks members by recorded game wins.",
+      "The most_losses category ranks members by recorded game losses.",
+      "The game_winnings category ranks members by their net winnings in a selected game.",
+      "The game_losses category ranks members by their total net losses in a selected game, displayed as a positive amount.",
+      "The game_draws category ranks members by the number of recorded draws in a selected game.",
+      "The top_earners category ranks members by their total earnings.",
+      "Game-specific categories require selecting a game from the available game list.",
+      "The available game list is based on game types with recorded wager activity.",
+      "Game statistics are calculated from GameWagerRecord records.",
+      "Game winnings and losses use the net result recorded for each game.",
+      "Wins, losses, draws, and games played are calculated from their respective recorded outcomes.",
+      "Cancelled games are not counted as completed wins, losses, or draws.",
+      "Results are sorted in descending order of their calculated score.",
+      "Each leaderboard page displays up to 10 members.",
+      "The leaderboard uses medal formatting for the top three positions.",
+      "Scores are formatted according to their category, including XP, levels, Nickel, and game counts.",
+      "Previous and Next buttons allow navigation between leaderboard pages.",
+      "Only the member who invoked the command can use its pagination buttons.",
+      "Pagination controls expire after 120 seconds.",
+      "The leaderboard displays the relevant monthly period in its footer.",
+      "If no qualifying records exist, the command displays an appropriate empty leaderboard response."
     ],
+
     example: {
-        input: "/leaderboard",
-        response:
-            "🏆 Server Leveling Leaderboard\n\n🥇 PlayerOne\n> Level 24 • 18,450 XP\n\n🥈 PlayerTwo\n> Level 21 • 16,200 XP\n\n🥉 PlayerThree\n> Level 19 • 14,900 XP\n\nPage 1 of 3 • 25 ranked players"
+      input: "/leaderboard category:richest",
+      response:
+        "🏆 Server Leaderboard\n\n" +
+        "💰 Richest Members\n" +
+        "🥇 1. MemberOne — 25,000 Nickel\n" +
+        "🥈 2. MemberTwo — 18,500 Nickel\n" +
+        "🥉 3. MemberThree — 12,000 Nickel\n" +
+        "4. MemberFour — 9,500 Nickel\n\n" +
+        "Period: Current Month (UTC)\n" +
+        "Page 1"
     },
+
     discordDemo: {
-        color: 0x5865f2,
-        author: "Server Leveling",
-        title: "🏆 Server Leveling Leaderboard",
-        description:
-            "🥇 **PlayerOne**\n> Level **24** • **18,450 XP**\n\n🥈 **PlayerTwo**\n> Level **21** • **16,200 XP**\n\n🥉 **PlayerThree**\n> Level **19** • **14,900 XP**",
-        fields: [
-            {
-                name: "Navigation",
-                value: "◀️ Previous  |  ▶️ Next",
-                inline: false
-            }
-        ],
-        footer: "Page 1 of 3 • 25 ranked players",
-        errors: [
-            {
-                condition: "Used outside a server",
-                response:
-                    "❌ This command can only be used in a server."
-            },
-            {
-                condition: "Database service unavailable",
-                response:
-                    "❌ Database service is unavailable."
-            },
-            {
-                condition: "No leveling profiles exist",
-                response:
-                    "No leveling data exists in this server yet."
-            },
-            {
-                condition: "Another user tries to use the navigation buttons",
-                response:
-                    "❌ Only the person who opened this leaderboard can control it."
-            },
-            {
-                condition: "Leaderboard loading fails",
-                response:
-                    "❌ Failed to load the leveling leaderboard. Please try again later."
-            }
-        ]
+      color: 0xC9A227,
+      author: "QUILL & INK  •  LEADERBOARD",
+      title: "🏆 Server Leaderboard",
+      description:
+        "💰 **Richest Members**\n\n" +
+        "🥇 **1. MemberOne** — 25,000 Nickel\n" +
+        "🥈 **2. MemberTwo** — 18,500 Nickel\n" +
+        "🥉 **3. MemberThree** — 12,000 Nickel\n" +
+        "4. MemberFour — 9,500 Nickel\n" +
+        "5. MemberFive — 8,000 Nickel\n" +
+        "6. MemberSix — 7,500 Nickel\n" +
+        "7. MemberSeven — 6,000 Nickel\n" +
+        "8. MemberEight — 5,500 Nickel\n" +
+        "9. MemberNine — 4,000 Nickel\n" +
+        "10. MemberTen — 3,500 Nickel",
+
+      fields: [
+        {
+          name: "📅 Ranking Period",
+          value: "Current Month (UTC)",
+          inline: true
+        },
+        {
+          name: "📄 Page",
+          value: "1",
+          inline: true
+        }
+      ],
+
+      footer: "Quill & Ink • Leaderboards",
+
+      errors: [
+        {
+          condition: "Used outside a server",
+          response:
+            "This command can only be used inside a server."
+        },
+        {
+          condition: "Database service unavailable",
+          response:
+            "The leaderboard database service is currently unavailable."
+        },
+        {
+          condition: "Invalid leaderboard category",
+          response:
+            "Please select a valid leaderboard category."
+        },
+        {
+          condition: "Game category used without selecting a game",
+          response:
+            "Please select a game to view its leaderboard."
+        },
+        {
+          condition: "Selected game has no recorded activity",
+          response:
+            "There are no recorded results for this game yet."
+        },
+        {
+          condition: "No leaderboard records",
+          response:
+            "There are no leaderboard records available for this period."
+        },
+        {
+          condition: "Member tries to use another user's pagination controls",
+          response:
+            "Only the person who opened this leaderboard can use these buttons."
+        },
+        {
+          condition: "Pagination controls expired",
+          response:
+            "These leaderboard controls have expired. Please run the command again."
+        },
+        {
+          condition: "Failed to retrieve leaderboard data",
+          response:
+            "Unable to load leaderboard data. Please try again later."
+        },
+        {
+          condition: "Unexpected processing error",
+          response:
+            "Something went wrong while loading the leaderboard."
+        }
+      ]
     }
-},
+  },
 {
     name: "leveling",
     description:
@@ -3960,6 +4165,1332 @@ export const commandKnowledge: CommandKnowledge[] = [
       }
     ]
   }
-}
+},
+  {
+    name: "globalleaderboard",
+    description:
+      "View the global economy leaderboard and compare the wealth of servers using Quill & Ink.",
+    usage: "/globalleaderboard",
+    category: "Economy",
+    aliases: [],
+
+    details: [
+      "Displays a global leaderboard comparing server economies.",
+      "Unlike /leaderboard, this command ranks servers rather than individual members.",
+      "The leaderboard displays server names as normal text in the embed.",
+      "Each server entry displays its Nickel balance and economy allocation information.",
+      "The Quill Bank balance is included in the global economy overview.",
+      "Total wealth is calculated using the displayed economy balances and allocations.",
+      "Servers are ranked according to their total recorded wealth.",
+      "The leaderboard displays up to 8 servers per page.",
+      "Previous and Next buttons allow navigation between pages.",
+      "The leaderboard is displayed as a Discord embed.",
+      "The command uses global economy data rather than restricting results to the current server.",
+      "The leaderboard is useful for comparing the economic progress of participating servers."
+    ],
+
+    example: {
+      input: "/globalleaderboard",
+      response:
+        "🌍 Global Economy Leaderboard\n\n" +
+        "🥇 1. Server One — 150,000 Nickel\n" +
+        "🥈 2. Server Two — 120,000 Nickel\n" +
+        "🥉 3. Server Three — 95,000 Nickel\n\n" +
+        "🏦 Quill Bank: 500,000 Nickel\n" +
+        "💰 Total Global Wealth: 865,000 Nickel\n\n" +
+        "Page 1"
+    },
+
+    discordDemo: {
+      color: 0xC9A227,
+      author: "QUILL & INK  •  GLOBAL ECONOMY",
+      title: "🌍 Global Economy Leaderboard",
+      description:
+        "A worldwide overview of server economies across Quill & Ink.\n\n" +
+        "🥇 **1. Server One** — 150,000 Nickel\n" +
+        "🥈 **2. Server Two** — 120,000 Nickel\n" +
+        "🥉 **3. Server Three** — 95,000 Nickel\n" +
+        "4. Server Four — 80,000 Nickel\n" +
+        "5. Server Five — 65,000 Nickel\n" +
+        "6. Server Six — 50,000 Nickel\n" +
+        "7. Server Seven — 35,000 Nickel\n" +
+        "8. Server Eight — 20,000 Nickel",
+
+      fields: [
+        {
+          name: "🏦 Quill Bank",
+          value: "500,000 Nickel",
+          inline: true
+        },
+        {
+          name: "💰 Total Global Wealth",
+          value: "1,115,000 Nickel",
+          inline: true
+        },
+        {
+          name: "📄 Page",
+          value: "1",
+          inline: true
+        }
+      ],
+
+      footer: "Quill & Ink • Global Economy",
+
+      errors: [
+        {
+          condition: "Database service unavailable",
+          response:
+            "The global economy database is currently unavailable."
+        },
+        {
+          condition: "No server economy records",
+          response:
+            "There are no server economy records available yet."
+        },
+        {
+          condition: "Failed to retrieve global economy data",
+          response:
+            "Unable to load the global economy leaderboard. Please try again later."
+        },
+        {
+          condition: "Pagination controls expired",
+          response:
+            "These leaderboard controls have expired. Please run the command again."
+        },
+        {
+          condition: "Member tries to use another user's pagination controls",
+          response:
+            "Only the person who opened this leaderboard can use these buttons."
+        },
+        {
+          condition: "Unexpected processing error",
+          response:
+            "Something went wrong while loading the global leaderboard."
+        }
+      ]
+    }
+  },
+
+  {
+  name: "summon-channel",
+  description: "Configure the private discussion channel used by Summon.",
+  usage: "/summon-channel channel:<text channel>",
+  category: "Moderation",
+
+  details: [
+    "Requires the Manage Server permission.",
+    "Available only inside a Discord server.",
+    "Accepts a regular text channel from the current server.",
+    "Requires the bot to have Manage Roles.",
+    "The bot also needs View Channel, Send Messages, Create Private Threads, Send Messages in Threads and Manage Threads in the selected channel.",
+    "Creates the Summoned role if it does not already exist.",
+    "Configures the selected channel as the parent for private Summon discussion threads.",
+    "Applies role-based channel restrictions to limit summoned members to the Summon discussion area.",
+    "Records the original role permission configuration so it can be restored later.",
+    "Restores the previous configuration before applying a changed channel or access role.",
+    "Cannot change the channel or access role while a Summon session is active or being retrieved.",
+    "The bot's highest role must be above the Summoned role.",
+    "Configuration is saved to the database."
+  ],
+
+  example: {
+    input: "/summon-channel channel:#staff-summons",
+    response:
+      "Summon Channel Configured\n" +
+      "#staff-summons is now the designated Summon discussion channel.\n\n" +
+      "Parent Channel: #staff-summons\n" +
+      "Access Role: @Summoned\n" +
+      "Configured By: @Moderator\n\n" +
+      "How It Works\n" +
+      "Members with the Summoned role will be restricted to the Summon discussion area and their private discussion threads. Their normal channel access will be restored when the role is removed."
+  },
+
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Summon Channel Configured",
+    description:
+      "#staff-summons is now the designated Summon discussion channel.",
+    fields: [
+      {
+        name: "Parent Channel",
+        value: "#staff-summons",
+        inline: true
+      },
+      {
+        name: "Access Role",
+        value: "@Summoned",
+        inline: true
+      },
+      {
+        name: "Configured By",
+        value: "@Moderator",
+        inline: true
+      },
+      {
+        name: "How It Works",
+        value:
+          "Members with the Summoned role will be restricted to the Summon discussion area and their private discussion threads. Their normal channel access will be restored when the role is removed."
+      }
+    ],
+    footer: "Quill & Ink • Summon",
+    errors: [
+      {
+        condition: "Used outside a server",
+        response: "This command can only be used in a server."
+      },
+      {
+        condition: "Missing Manage Server permission",
+        response: "You need the Manage Server permission to configure Summon."
+      },
+      {
+        condition: "Invalid channel",
+        response: "Please select a regular text channel from this server."
+      },
+      {
+        condition: "Bot missing Manage Roles",
+        response: "I need the Manage Roles permission to configure Summon's access role."
+      },
+      {
+        condition: "Bot missing channel permissions",
+        response:
+          "I need View Channel, Send Messages, Create Private Threads, Send Messages in Threads, and Manage Threads in the selected channel."
+      },
+      {
+        condition: "Database unavailable",
+        response: "The database service is unavailable. Please try again later."
+      },
+      {
+        condition: "Summon database models unavailable",
+        response: "Summon's database models are not available yet. Please check the database setup."
+      },
+      {
+        condition: "Bot role hierarchy issue",
+        response: "Please move the bot's highest role above the Summoned role, then run this command again."
+      },
+      {
+        condition: "Active or retrieving sessions",
+        response:
+          "The Summon channel or access role cannot be changed while a session is active or being retrieved. Finish all existing sessions first."
+      },
+      {
+        condition: "Unexpected configuration failure",
+        response:
+          "I couldn't complete the Summon configuration. The saved permission snapshot has been retained where possible. Check the bot logs before trying again."
+      }
+    ]
+  }
+},
+{
+  name: "summon user",
+  description: "Summon a member into a private moderation session.",
+  usage: "/summon user member:<member> reason:<reason>",
+  category: "Moderation",
+
+  details: [
+    "Requires the Moderate Members permission.",
+    "Available only inside a Discord server.",
+    "Requires a target member and a reason.",
+    "The reason cannot exceed 500 characters.",
+    "Bots cannot be summoned.",
+    "Moderators cannot summon themselves.",
+    "The server owner cannot be summoned.",
+    "Members with Administrator permission cannot be summoned.",
+    "Requires a configured Summon channel. Administrators can configure one using /summon-channel.",
+    "The bot must have View Channel, Send Messages, Create Private Threads, Send Messages in Threads, Manage Threads and Manage Roles.",
+    "The bot's highest role must be above the Summoned role.",
+    "Creates a private discussion thread for the moderator and summoned member.",
+    "Assigns the Summoned role to the target member.",
+    "Applies the configured access restrictions while the session is active.",
+    "Saves the session and its identifying information in the database.",
+    "The successful response is ephemeral and includes the reason, discussion thread and session ID."
+  ],
+
+  example: {
+    input: '/summon user member:@Alex reason:"Private moderation discussion"',
+    response:
+      "Summon Session Created\n" +
+      "Successfully summoned Alex#0001.\n\n" +
+      "Reason\n" +
+      "Private moderation discussion\n\n" +
+      "Discussion\n" +
+      "#summon-alex\n\n" +
+      "Session ID\n" +
+      "session-id"
+  },
+
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Summon Session Created",
+    description: "Successfully summoned **Alex#0001**.",
+    fields: [
+      {
+        name: "Reason",
+        value: "Private moderation discussion"
+      },
+      {
+        name: "Discussion",
+        value: "#summon-alex"
+      },
+      {
+        name: "Session ID",
+        value: "session-id"
+      }
+    ],
+    errors: [
+      {
+        condition: "Used outside a server",
+        response: "This command can only be used inside a server."
+      },
+      {
+        condition: "Missing Moderate Members permission",
+        response: "You need the Moderate Members permission to use this command."
+      },
+      {
+        condition: "Target is a bot",
+        response: "Bots cannot be summoned or retrieved."
+      },
+      {
+        condition: "Target is the command user",
+        response: "You cannot summon or retrieve yourself."
+      },
+      {
+        condition: "Empty reason",
+        response: "Please provide a valid reason for the summon."
+      },
+      {
+        condition: "Target is server owner",
+        response: "The server owner cannot be summoned."
+      },
+      {
+        condition: "Target has Administrator permission",
+        response: "Members with Administrator permission cannot be summoned."
+      },
+      {
+        condition: "No Summon channel configured",
+        response: "No Summon channel is configured. Ask an administrator to run `/summon-channel` first."
+      },
+      {
+        condition: "Configured channel missing or invalid",
+        response:
+          "The configured Summon channel is missing or is not a regular text channel. Run `/summon-channel` to configure a valid channel."
+      },
+      {
+        condition: "Missing bot permissions",
+        response:
+          "Summon Permissions Missing — I cannot create a Summon session because these bot permissions are missing. Grant the missing permissions and ensure the bot's highest role is above the Summoned role."
+      },
+      {
+        condition: "Summon operation failed",
+        response:
+          "Summon Operation Failed — The requested operation could not be completed. The embed identifies the failed step and recommended action."
+      },
+      {
+        condition: "Partially completed operation",
+        response:
+          "Summon Requires Recovery — Do not blindly retry this operation. Check the session and member role first. Recovery may already be pending."
+      }
+    ]
+  }
+},
+{
+  name: "summon retrieve",
+  description: "End a member's active summon and restore their permissions.",
+  usage: "/summon retrieve member:<member>",
+  category: "Moderation",
+
+  details: [
+    "Requires the Moderate Members permission.",
+    "Available only inside a Discord server.",
+    "Requires the target member.",
+    "Bots cannot be summoned or retrieved.",
+    "Moderators cannot retrieve themselves.",
+    "Retrieves the target member's active Summon session.",
+    "Removes the Summoned role from the member.",
+    "Restores the member's normal channel permissions using the saved permission configuration.",
+    "Finalizes the retrieval status in the database.",
+    "The successful response identifies the moderator who retrieved the member and the session ID.",
+    "If retrieval fails partway through, the error response identifies the failed operation and provides a recovery recommendation.",
+    "The response is ephemeral."
+  ],
+
+  example: {
+    input: "/summon retrieve member:@Alex",
+    response:
+      "Summon Session Retrieved\n" +
+      "The Summon session for @Alex has been retrieved.\n\n" +
+      "Retrieved By: @Moderator\n" +
+      "Session ID: session-id"
+  },
+
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Summon Session Retrieved",
+    description:
+      "The Summon session for @Alex has been retrieved.",
+    fields: [
+      {
+        name: "Retrieved By",
+        value: "@Moderator",
+        inline: true
+      },
+      {
+        name: "Session ID",
+        value: "session-id",
+        inline: true
+      }
+    ],
+    errors: [
+      {
+        condition: "Used outside a server",
+        response: "This command can only be used inside a server."
+      },
+      {
+        condition: "Missing Moderate Members permission",
+        response: "You need the Moderate Members permission to use this command."
+      },
+      {
+        condition: "Target is a bot",
+        response: "Bots cannot be summoned or retrieved."
+      },
+      {
+        condition: "Target is the command user",
+        response: "You cannot summon or retrieve yourself."
+      },
+      {
+        condition: "No active session or retrieval failure",
+        response:
+          "Summon Operation Failed — The requested operation could not be completed. Check the failed step and recommended action in the diagnostic embed."
+      },
+      {
+        condition: "Partially completed retrieval",
+        response:
+          "Summon Requires Recovery — Do not blindly retry this operation. Check the session and member role first. Recovery may already be pending."
+      }
+    ]
+  }
+},
+{
+  name: "verification set",
+  description: "Configure image-based CAPTCHA verification for new members.",
+  usage: "/verification set channel:<channel>",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Accepts a text or announcement channel from the current server.",
+    "Configures the verification channel and Unverified role.",
+    "New members receive the Unverified role and must complete CAPTCHA verification before accessing the rest of the server.",
+    "Existing members are not affected.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/verification set channel:#verify",
+    response: "Verification Configured\n#verify is now the server's verification channel.\n\nVerification Channel: #verify\nUnverified Role: @Unverified\n\nNew Members: New members will receive the Unverified role and must complete the CAPTCHA to access the rest of the server.\n\nExisting Members: Existing members are not affected by this configuration."
+  },
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Verification Configured",
+    description: "#verify is now the server's verification channel.",
+    fields: [
+      { name: "Verification Channel", value: "#verify", inline: true },
+      { name: "Unverified Role", value: "@Unverified", inline: true },
+      { name: "New Members", value: "New members will receive the Unverified role and must complete the CAPTCHA to access the rest of the server." },
+      { name: "Existing Members", value: "Existing members are not affected by this configuration." }
+    ],
+    footer: "Quill & Ink • Verification",
+    errors: [
+      { condition: "Outside a server", response: "Verification can only be configured inside a server." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to manage verification." },
+      { condition: "Invalid channel", response: "Please select a text or announcement channel from this server." },
+      { condition: "Service unavailable", response: "Verification is currently unavailable. Please try again later." },
+      { condition: "Unexpected failure", response: "Verification Operation Failed — I couldn't complete that verification operation. Check the bot logs for details." }
+    ]
+  }
+},
+{
+  name: "verification status",
+  description: "View the current member verification configuration.",
+  usage: "/verification status",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Displays the configured verification channel.",
+    "Displays the Unverified role.",
+    "Shows whether verification is active.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/verification status",
+    response: "Verification Status\nMember verification is currently enabled.\n\nChannel: #verify\nUnverified Role: @Unverified\nConfiguration: Active"
+  },
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Verification Status",
+    description: "Member verification is currently enabled.",
+    fields: [
+      { name: "Channel", value: "#verify", inline: true },
+      { name: "Unverified Role", value: "@Unverified", inline: true },
+      { name: "Configuration", value: "Active", inline: true }
+    ],
+    footer: "Quill & Ink • Verification",
+    errors: [
+      { condition: "Not configured", response: "Verification Not Configured — Configure verification using `/verification set`." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to manage verification." },
+      { condition: "Service unavailable", response: "Verification is currently unavailable. Please try again later." }
+    ]
+  }
+},
+{
+  name: "verification reset",
+  description: "Recreate the server's CAPTCHA verification message.",
+  usage: "/verification reset",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Requires verification to already be configured.",
+    "Creates a new verification message in the configured channel.",
+    "Provides a direct link to the new message.",
+    "Existing verification records and member roles are not reset.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/verification reset",
+    response: "Verification Message Reset\nA new verification message has been created in #verify.\n\nExisting verification records and member roles were not reset.\n\nNew Message: Jump to message"
+  },
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Verification Message Reset",
+    description: "A new verification message has been created in #verify.\n\nExisting verification records and member roles were not reset.",
+    fields: [
+      { name: "New Message", value: "[Jump to message](https://discord.com/channels/SERVER_ID/CHANNEL_ID/MESSAGE_ID)" }
+    ],
+    errors: [
+      { condition: "Not configured", response: "Verification Not Configured — Configure verification before resetting its message." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to manage verification." },
+      { condition: "Service unavailable", response: "Verification is currently unavailable. Please try again later." },
+      { condition: "Unexpected failure", response: "Verification Operation Failed — I couldn't complete that verification operation. Check the bot logs for details." }
+    ]
+  }
+},
+{
+  name: "verification disable",
+  description: "Disable member verification and restore saved channel permissions.",
+  usage: "/verification disable",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Requires verification to be configured.",
+    "Restores the saved channel permission configuration.",
+    "Removes the Unverified role.",
+    "Disables the verification system.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/verification disable",
+    response: "Verification Disabled\nVerification has been disabled. The saved channel permissions have been restored and the Unverified role has been removed."
+  },
+  discordDemo: {
+    color: 0x57F287,
+    author: "QUILL & INK",
+    title: "Verification Disabled",
+    description: "Verification has been disabled. The saved channel permissions have been restored and the Unverified role has been removed.",
+    errors: [
+      { condition: "Not configured", response: "Verification Not Configured — This server does not currently have verification enabled." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to manage verification." },
+      { condition: "Service unavailable", response: "Verification is currently unavailable. Please try again later." },
+      { condition: "Unexpected failure", response: "Verification Operation Failed — I couldn't complete that verification operation. Check the bot logs for details." }
+    ]
+  }
+},
+{
+  name: "antiraid enable",
+  description: "Activate automated Anti-Raid protection for your server.",
+  usage: "/antiraid enable",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Activates join monitoring and configured raid detection.",
+    "Uses the configured join threshold and detection window.",
+    "Uses the configured response presets.",
+    "Quarantine must be configured if either response preset uses QUARANTINE.",
+    "The response is an embed."
+  ],
+  example: {
+    input: "/antiraid enable",
+    response: "🛡️ Anti-Raid Protection Activated\nYour server is now protected by Anti-Raid.\n\nDetection: Configured join threshold and detection window\nAftermath: Configured aftermath duration\nResponse: Configured detection and aftermath actions"
+  },
+  discordDemo: {
+    color: 0x43B581,
+    author: "QUILL & INK",
+    title: "🛡️ Anti-Raid Protection Activated",
+    description: "Your server is now protected by Anti-Raid.",
+    fields: [
+      { name: "Detection", value: "Configured detection threshold and window", inline: true },
+      { name: "Aftermath", value: "Configured aftermath duration", inline: true },
+      { name: "Response", value: "Configured detection and aftermath actions", inline: true }
+    ],
+    footer: "Quill & Ink • Server Security",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used inside a server." },
+      { condition: "Missing permission", response: "You need Manage Server permission to configure Anti-Raid." },
+      { condition: "Database unavailable", response: "The Anti-Raid database service is unavailable." },
+      { condition: "Configuration or activation failure", response: "⚠️ Anti-Raid could not complete that request." }
+    ]
+  }
+},
+{
+  name: "antiraid disable",
+  description: "Deactivate Anti-Raid protection.",
+  usage: "/antiraid disable",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Deactivates automated raid protection.",
+    "Does not delete the saved configuration.",
+    "The response is an embed."
+  ],
+  example: {
+    input: "/antiraid disable",
+    response: "⛨ Anti-Raid Protection Disabled\nAnti-Raid protection has been deactivated."
+  },
+  discordDemo: {
+    color: 0xED4245,
+    author: "QUILL & INK",
+    title: "⛨ Anti-Raid Protection Disabled",
+    description: "Anti-Raid protection has been deactivated.",
+    footer: "Quill & Ink • Server Security",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used inside a server." },
+      { condition: "Missing permission", response: "You need Manage Server permission to configure Anti-Raid." },
+      { condition: "Database unavailable", response: "The Anti-Raid database service is unavailable." }
+    ]
+  }
+},
+{
+  name: "antiraid status",
+  description: "View your server's Anti-Raid security dashboard.",
+  usage: "/antiraid status",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Displays whether Anti-Raid is active.",
+    "Displays the join detection threshold and time window.",
+    "Displays detection and aftermath response presets.",
+    "Displays the aftermath duration and quarantine role.",
+    "Displays the last configuration update.",
+    "Identifies missing quarantine setup when a selected preset requires it."
+  ],
+  example: {
+    input: "/antiraid status",
+    response: "🛡️ Anti-Raid Security Dashboard\nProtection is active. New joins are being monitored.\n\nSystem Status: ACTIVE\nDetection Threshold: 10 joins\nDetection Window: 10 seconds\nDetection Response: QUARANTINE\nAftermath Response: KICK\nAftermath Duration: 10 minutes\nQuarantine Role: @Quarantined"
+  },
+  discordDemo: {
+    color: 0x43B581,
+    author: "QUILL & INK",
+    title: "🛡️ Anti-Raid Security Dashboard",
+    description: "Protection is active. New joins are being monitored.",
+    fields: [
+      { name: "System Status", value: "🟢 ACTIVE", inline: true },
+      { name: "Detection Threshold", value: "10 joins", inline: true },
+      { name: "Detection Window", value: "10 seconds", inline: true },
+      { name: "Detection Response", value: "QUARANTINE", inline: true },
+      { name: "Aftermath Response", value: "KICK", inline: true },
+      { name: "Aftermath Duration", value: "10 minutes", inline: true },
+      { name: "Quarantine Role", value: "@Quarantined", inline: true },
+      { name: "Configuration", value: "Last updated recently", inline: true }
+    ],
+    footer: "Quill & Ink • Server Security",
+    errors: [
+      { condition: "Not configured", response: "Anti-Raid has not been configured for this server yet. Run `/antiraid configure`, configure a quarantine role if needed, and then run `/antiraid enable`." },
+      { condition: "Missing permission", response: "You need Manage Server permission to configure Anti-Raid." },
+      { condition: "Database unavailable", response: "The Anti-Raid database service is unavailable." }
+    ]
+  }
+},
+{
+  name: "antiraid configure",
+  description: "Customize raid detection thresholds and automated responses.",
+  usage: "/antiraid configure threshold:<2–500> window:<5–300> aftermath:<1–60> detection_preset:<KICK|BAN|QUARANTINE> aftermath_preset:<KICK|BAN|QUARANTINE>",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Threshold accepts 2–500 joins.",
+    "Window accepts 5–300 seconds.",
+    "Aftermath duration accepts 1–60 minutes.",
+    "Detection preset controls the action against members detected during a raid.",
+    "Aftermath preset controls the action against members joining during aftermath protection.",
+    "Available presets are KICK, BAN and QUARANTINE.",
+    "A quarantine role must be configured when either preset uses QUARANTINE.",
+    "Saves the configuration to the database."
+  ],
+  example: {
+    input: "/antiraid configure threshold:10 window:10 aftermath:15 detection_preset:QUARANTINE aftermath_preset:KICK",
+    response: "⚙️ Anti-Raid Configuration Updated\nYour security settings have been saved.\n\nDetection Threshold: 10 joins within 10s\nActive Aftermath: 15 minutes\nDetection Response: QUARANTINE\nAftermath Response: KICK"
+  },
+  discordDemo: {
+    color: 0x5865F2,
+    author: "QUILL & INK",
+    title: "⚙️ Anti-Raid Configuration Updated",
+    description: "Your security settings have been saved.",
+    fields: [
+      { name: "Detection Threshold", value: "10 joins within 10s", inline: true },
+      { name: "Active Aftermath", value: "15 minutes", inline: true },
+      { name: "Detection Response", value: "QUARANTINE", inline: true },
+      { name: "Aftermath Response", value: "KICK", inline: true }
+    ],
+    footer: "Quill & Ink • Server Security",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used inside a server." },
+      { condition: "Missing permission", response: "You need Manage Server permission to configure Anti-Raid." },
+      { condition: "Invalid preset", response: "One or more selected response presets are invalid." },
+      { condition: "Quarantine role missing or invalid", response: "A valid quarantine role must be configured when using the QUARANTINE response preset." },
+      { condition: "Database unavailable", response: "The Anti-Raid database service is unavailable." }
+    ]
+  }
+},
+{
+  name: "antiraid quarantine-role",
+  description: "Set the role used to quarantine members during a raid.",
+  usage: "/antiraid quarantine-role role:<role>",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Requires the bot to have Manage Roles permission.",
+    "The selected role cannot be managed by an integration.",
+    "The selected role must be below the bot's highest role.",
+    "Saves the selected role as the quarantine role.",
+    "The role alone does not isolate members. Configure channel permission overwrites to restrict quarantined members."
+  ],
+  example: {
+    input: "/antiraid quarantine-role role:@Quarantined",
+    response: "🔒 Quarantine Role Configured\nThe quarantine role is now @Quarantined.\n\nImportant: Configure channel permission overwrites so quarantined members cannot access restricted channels. Assigning the role alone does not guarantee isolation."
+  },
+  discordDemo: {
+    color: 0x43B581,
+    author: "QUILL & INK",
+    title: "🔒 Quarantine Role Configured",
+    description: "The quarantine role is now @Quarantined.\n\n**Important:** Configure channel permission overwrites so quarantined members cannot access restricted channels. Assigning the role alone does not guarantee isolation.",
+    footer: "Quill & Ink • Server Security",
+    errors: [
+      { condition: "Missing bot Manage Roles permission", response: "I need the Manage Roles permission to configure quarantine." },
+      { condition: "Role above bot hierarchy or managed role", response: "I cannot manage that role. Place it below my highest role." },
+      { condition: "Database unavailable", response: "The Anti-Raid database service is unavailable." }
+    ]
+  }
+},
+{
+  name: "booster setup",
+  description: "Initialize the server's Booster Perks configuration.",
+  usage: "/booster setup",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Initializes the server's booster configuration.",
+    "Creates the configuration needed for automatic booster roles, cards and milestone rewards.",
+    "Use `/booster config view` to inspect the configuration."
+  ],
+  example: {
+    input: "/booster setup",
+    response: "Booster Configuration Ready\nYour booster configuration has been initialized.\nUse /booster config view to inspect it."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Ready",
+    description: "Your booster configuration has been initialized.\nUse `/booster config view` to inspect it.",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used in a server." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster config enabled",
+  description: "Enable or disable Booster Perks features.",
+  usage: "/booster config enabled enabled:<true|false>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Accepts a required boolean value.",
+    "Controls whether booster features are enabled for the server."
+  ],
+  example: {
+    input: "/booster config enabled enabled:true",
+    response: "Booster Configuration Updated\nEnabled: Yes"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "The booster configuration has been updated.",
+    fields: [{ name: "Enabled", value: "Yes", inline: true }],
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster config role",
+  description: "Set the automatic role given to active server boosters.",
+  usage: "/booster config role role:<role>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Sets the role automatically assigned to active boosters.",
+    "The bot must have Manage Roles permission.",
+    "The role must be below the bot's highest role."
+  ],
+  example: {
+    input: "/booster config role role:@Server Booster",
+    response: "Booster role configuration updated."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "The automatic booster role setting has been updated.",
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Role hierarchy", response: "I cannot manage that role. Check my Manage Roles permission and role hierarchy." }
+    ]
+  }
+},
+{
+  name: "booster config role-clear",
+  description: "Remove the configured automatic booster role.",
+  usage: "/booster config role-clear",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Removes the automatic booster role configuration.",
+    "Does not represent a command to remove all existing member roles."
+  ],
+  example: {
+    input: "/booster config role-clear",
+    response: "The automatic booster role setting has been cleared."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "The automatic booster role setting has been cleared.",
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster config retain-role",
+  description: "Choose whether boosters keep their automatic role after their boost ends.",
+  usage: "/booster config retain-role enabled:<true|false>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Accepts a required boolean value.",
+    "Controls whether the configured booster role remains after a member stops boosting."
+  ],
+  example: {
+    input: "/booster config retain-role enabled:true",
+    response: "Booster role retention has been enabled."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "The booster role retention setting has been updated.",
+    fields: [{ name: "Retain Role", value: "Enabled", inline: true }],
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster config card-channel",
+  description: "Choose where automatic booster cards are posted.",
+  usage: "/booster config card-channel channel:<text channel>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Accepts a text or announcement channel.",
+    "The bot requires View Channel, Send Messages and Attach Files in the selected channel."
+  ],
+  example: {
+    input: "/booster config card-channel channel:#boosters",
+    response: "Booster card channel configured: #boosters."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "The booster card channel has been configured.",
+    fields: [{ name: "Card Channel", value: "#boosters", inline: true }],
+    errors: [
+      { condition: "Invalid channel", response: "Please choose a valid text channel." },
+      { condition: "Missing channel permissions", response: "I need View Channel, Send Messages, and Attach Files in that channel." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." }
+    ]
+  }
+},
+{
+  name: "booster config card-channel-clear",
+  description: "Disable automatic booster card posting.",
+  usage: "/booster config card-channel-clear",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Clears the configured booster card channel.",
+    "Disables automatic card posting to that channel."
+  ],
+  example: {
+    input: "/booster config card-channel-clear",
+    response: "Automatic booster card posting has been disabled."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration Updated",
+    description: "Automatic booster card posting has been disabled.",
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster config view",
+  description: "View the current Booster Perks configuration.",
+  usage: "/booster config view",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Displays whether Booster Perks is enabled.",
+    "Displays the role retention setting, automatic booster role and card channel."
+  ],
+  example: {
+    input: "/booster config view",
+    response: "Booster Configuration\nEnabled: Yes\nRetain Role: No\nBooster Role: @Server Booster\nCard Channel: #boosters",
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Configuration",
+    description: "The booster configuration details.",
+    fields: [
+      { name: "Enabled", value: "Yes", inline: true },
+      { name: "Retain Role", value: "No", inline: true },
+      { name: "Booster Role", value: "@Server Booster", inline: true },
+      { name: "Card Channel", value: "#boosters", inline: true }
+    ],
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster rewards add",
+  description: "Add or update a role reward for a boost-duration milestone.",
+  usage: "/booster rewards add days:<days> role:<role> duration:<minutes>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Days is required and must be at least 1.",
+    "Role is required.",
+    "Duration is optional and must be at least 1 minute when provided.",
+    "Omitting duration makes the reward permanent.",
+    "The bot must be able to manage the selected reward role."
+  ],
+  example: {
+    input: "/booster rewards add days:30 role:@Loyal Booster duration:1440",
+    response: "Booster milestone reward configured.\nRequired Boost Duration: 30 days\nReward Role: @Loyal Booster\nDuration: 1440 minutes"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Milestone Reward Updated",
+    description: "The milestone reward has been configured.",
+    fields: [
+      { name: "Required Boost Duration", value: "30 days", inline: true },
+      { name: "Reward Role", value: "@Loyal Booster", inline: true },
+      { name: "Duration", value: "1440 minutes", inline: true }
+    ],
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Role hierarchy", response: "I cannot manage that reward role. Check my Manage Roles permission and role hierarchy." }
+    ]
+  }
+},
+{
+  name: "booster rewards remove",
+  description: "Remove a configured boost-duration milestone reward.",
+  usage: "/booster rewards remove days:<days>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Requires a milestone duration of at least one day.",
+    "Removes the configured reward for that milestone."
+  ],
+  example: {
+    input: "/booster rewards remove days:30",
+    response: "The 30-day booster milestone reward has been removed."
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Milestone Reward Removed",
+    description: "The selected boost-duration milestone reward has been removed.",
+    fields: [{ name: "Milestone", value: "30 days", inline: true }],
+    errors: [
+      { condition: "Missing permission", response: "You need the Manage Server permission to use this setting." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster rewards list",
+  description: "List the configured boost-duration milestone rewards.",
+  usage: "/booster rewards list",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Displays configured milestone rewards.",
+    "Each reward contains its required boost duration, role and duration.",
+    "Rewards can be permanent or temporary."
+  ],
+  example: {
+    input: "/booster rewards list",
+    response: "Booster Milestone Rewards\n30 days — @Loyal Booster — 1440 minutes\n90 days — @Elite Booster — Permanent"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Milestone Rewards",
+    description: "**30 days**\nRole: @Loyal Booster\nDuration: 1440 minutes\n\n**90 days**\nRole: @Elite Booster\nDuration: Permanent",
+    errors: [
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster view",
+  description: "View a member's recorded server boosting history.",
+  usage: "/booster view user:<member>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "The user option is optional; without it, the command displays your own history.",
+    "Calculates total recorded boost duration.",
+    "Shows whether the member is currently boosting.",
+    "Shows the number of recorded boost sessions."
+  ],
+  example: {
+    input: "/booster view user:@Alex",
+    response: "Boosting History — Alex\nTotal Boost Time: 30d 4h 15m\nCurrently Boosting: Yes\nRecorded Sessions: 3"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Boosting History — Alex",
+    description: "Recorded boosting history for **Alex**.",
+    fields: [
+      { name: "Total Boost Time", value: "30d 4h 15m", inline: true },
+      { name: "Currently Boosting", value: "Yes", inline: true },
+      { name: "Recorded Sessions", value: "3", inline: true }
+    ],
+    errors: [
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster preview",
+  description: "Generate a preview of a member's booster profile card.",
+  usage: "/booster preview user:<member>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires a member of the current server.",
+    "Generates an animated booster card.",
+    "The card includes the member's username, display name, avatar, join date, total boost duration, boost leaderboard rank, configured booster role and active milestone roles.",
+    "Returns the card as a GIF attachment named booster-card.gif.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/booster preview user:@Alex",
+    response: "Booster card preview for Alex\n[booster-card.gif attachment]"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Booster Card Preview",
+    description: "Booster card preview for **Alex**.\n\n[Animated booster-card.gif attachment]",
+    errors: [
+      { condition: "User is not a server member", response: "That user is not a member of this server." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable." }
+    ]
+  }
+},
+{
+  name: "booster leaderboard",
+  description: "View the server's booster leaderboard ranked by total boost duration.",
+  usage: "/booster leaderboard",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Ranks members by their total recorded boost duration.",
+    "Displays up to 20 members per page.",
+    "Includes Previous and Next pagination buttons when multiple pages exist.",
+    "Only the member who opened the leaderboard can use its buttons.",
+    "Pagination controls expire after 120 seconds."
+  ],
+  example: {
+    input: "/booster leaderboard",
+    response: "Server Booster Leaderboard\n1. @Alex — 30d 4h 15m\n2. @Morgan — 20d 2h 10m\n\nPage 1 of 1"
+  },
+  discordDemo: {
+    color: 0xDCC28A,
+    author: "QUILL & INK",
+    title: "Server Booster Leaderboard",
+    description: "**1.** @Alex — 30d 4h 15m\n**2.** @Morgan — 20d 2h 10m",
+    footer: "Page 1 of 1 • 20 members per page",
+    errors: [
+      { condition: "No recorded boosters", response: "There are no recorded boosters yet." },
+      { condition: "Unauthorized pagination", response: "Only the person who opened this leaderboard can use these buttons." },
+      { condition: "Unexpected failure", response: "Something went wrong while processing that booster command. Please try again." }
+    ]
+  }
+},
+
+{
+  name: "honeypot set",
+  description: "Configure a channel as a Honeypot security trap.",
+  usage: "/honeypot set channel:<text or announcement channel>",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Accepts a text or announcement channel belonging to the current server.",
+    "Saves the selected channel as the server's Honeypot channel.",
+    "Activates Honeypot monitoring for the selected channel.",
+    "Posts a warning embed explaining that messages in the channel trigger automatic enforcement.",
+    "Accounts that send messages in the Honeypot channel are automatically permanently banned.",
+    "The account's Quill & Ink data for that server is deleted.",
+    "If the warning message cannot be posted, the Honeypot configuration remains active."
+  ],
+  example: {
+    input: "/honeypot set channel:#honeypot",
+    response: "Honeypot channel configured: #honeypot.\nThe warning message was posted successfully."
+  },
+  discordDemo: {
+    color: 0xE74C3C,
+    author: "QUILL & INK",
+    title: "⚠️ HONEYPOT CHANNEL — DO NOT MESSAGE",
+    description:
+      "This channel is a Honeypot used to detect spam bots and suspicious accounts.\n\n**Do not send messages in this channel.**\n\nAny account that sends a message here will automatically face:\n• Permanent ban from this server.\n• Deletion of its Quill & Ink data for this server only.\n\nThis action is automatic and may happen immediately upon sending a message.",
+    footer: "Quill & Ink • Honeypot Protection",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used inside a server." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to configure Honeypot." },
+      { condition: "Service unavailable", response: "Honeypot is currently unavailable. Please try again shortly." },
+      { condition: "Invalid channel type", response: "Please select a text or announcement channel." },
+      { condition: "Channel belongs to another server", response: "The selected channel must belong to this server." },
+      { condition: "Warning message could not be posted", response: "The configuration is active, but I couldn't post the warning. Check my channel permissions." },
+      { condition: "Unexpected failure", response: "I couldn't complete the Honeypot operation. Please check the bot's permissions and try again." }
+    ]
+  }
+},
+{
+  name: "honeypot remove",
+  description: "Remove the server's Honeypot configuration.",
+  usage: "/honeypot remove",
+  category: "Moderation",
+  details: [
+    "Requires Manage Server permission.",
+    "Requires an existing Honeypot configuration.",
+    "Deletes the saved Honeypot configuration.",
+    "Removes the channel from the Honeypot service's active monitoring configuration.",
+    "The channel itself is not deleted.",
+    "The response is ephemeral."
+  ],
+  example: {
+    input: "/honeypot remove",
+    response: "The Honeypot configuration has been removed successfully.\nThe channel will no longer trigger Honeypot protection."
+  },
+  discordDemo: {
+    color: 0xE74C3C,
+    author: "QUILL & INK",
+    title: "Honeypot Configuration Removed",
+    description: "The Honeypot configuration has been removed successfully.\nThe channel will no longer trigger Honeypot protection.",
+    errors: [
+      { condition: "Outside a server", response: "This command can only be used inside a server." },
+      { condition: "Missing permission", response: "You need the Manage Server permission to configure Honeypot." },
+      { condition: "No configuration exists", response: "This server does not have a Honeypot configured." },
+      { condition: "Service unavailable", response: "Honeypot is currently unavailable. Please try again shortly." },
+      { condition: "Unexpected failure", response: "I couldn't complete the Honeypot operation. Please check the bot's permissions and try again." }
+    ]
+  }
+},
+
+{
+  name: "invites reward add",
+  description: "Add an automatic role reward for reaching an invite milestone.",
+  usage: "/invites reward add threshold:<1–1000000> role:<role> duration:<minutes>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Threshold is required and accepts 1–1,000,000 successful invites.",
+    "Role is required.",
+    "Duration is optional and accepts 1–525,600 minutes.",
+    "Omitting duration makes the reward permanent.",
+    "Adds or configures the milestone role reward.",
+    "Existing invite reward grants are handled separately from removing a reward configuration."
+  ],
+  example: {
+    input: "/invites reward add threshold:10 role:@Trusted Inviter duration:1440",
+    response: "✅ Invite Reward Added\nThe reward has been configured successfully.\n\nInvite Threshold: 10\nReward Role: @Trusted Inviter\nDuration: 1,440 minutes"
+  },
+  discordDemo: {
+    color: 0x168F89,
+    author: "QUILL & INK",
+    title: "✅ Invite Reward Added",
+    description: "The reward has been configured successfully.",
+    fields: [
+      { name: "Invite Threshold", value: "10", inline: true },
+      { name: "Reward Role", value: "@Trusted Inviter", inline: true },
+      { name: "Duration", value: "1,440 minutes", inline: true }
+    ],
+    errors: [
+      { condition: "Missing Manage Server permission", response: "You need the Manage Server permission to configure invite rewards." },
+      { condition: "Role not found", response: "That role no longer exists or could not be fetched." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable. Please try again later." }
+    ]
+  }
+},
+{
+  name: "invites reward remove",
+  description: "Remove an invite milestone reward.",
+  usage: "/invites reward remove threshold:<1–1000000>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires Manage Server permission.",
+    "Requires an invite threshold between 1 and 1,000,000.",
+    "Removes the reward configured for that threshold.",
+    "Existing reward grants are unaffected."
+  ],
+  example: {
+    input: "/invites reward remove threshold:10",
+    response: "✅ Reward Removed\nThe reward for 10 invites has been removed. Existing grants are unaffected."
+  },
+  discordDemo: {
+    color: 0x168F89,
+    author: "QUILL & INK",
+    title: "✅ Reward Removed",
+    description: "The reward for **10 invites** has been removed. Existing grants are unaffected.",
+    errors: [
+      { condition: "Reward not found", response: "No reward is configured for **10 invites**." },
+      { condition: "Missing Manage Server permission", response: "You need the Manage Server permission to configure invite rewards." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable. Please try again later." }
+    ]
+  }
+},
+{
+  name: "invites reward list",
+  description: "List the configured invite milestone rewards.",
+  usage: "/invites reward list",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Displays every configured invite milestone reward.",
+    "Each reward displays its invite threshold, role and duration.",
+    "Permanent rewards are identified separately from temporary rewards.",
+    "The embed footer displays the number of configured rewards."
+  ],
+  example: {
+    input: "/invites reward list",
+    response: "🎁 Invite Milestone Rewards\n\n10 invites\nRole: @Trusted Inviter\nDuration: 1,440 minutes\n\n25 invites\nRole: @Elite Inviter\nDuration: Permanent"
+  },
+  discordDemo: {
+    color: 0x168F89,
+    author: "QUILL & INK",
+    title: "🎁 Invite Milestone Rewards",
+    description: "**10 invites**\nRole: @Trusted Inviter\nDuration: 1,440 minutes\n\n**25 invites**\nRole: @Elite Inviter\nDuration: Permanent",
+    footer: "2 configured rewards",
+    errors: [
+      { condition: "Database unavailable", response: "The database service is currently unavailable. Please try again later." }
+    ]
+  }
+},
+{
+  name: "invites leaderboard",
+  description: "View the server's top inviters.",
+  usage: "/invites leaderboard",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Displays server invite statistics ranked by inviter.",
+    "Uses a paginated leaderboard when multiple pages are available.",
+    "Only the user who opened the leaderboard can operate its pagination controls.",
+    "Pagination controls are interactive Discord buttons."
+  ],
+  example: {
+    input: "/invites leaderboard",
+    response: "Invite Leaderboard\n1. @Alex — 25 invites\n2. @Morgan — 18 invites\n3. @Taylor — 12 invites"
+  },
+  discordDemo: {
+    color: 0x168F89,
+    author: "QUILL & INK",
+    title: "Invite Leaderboard",
+    description: "**1.** @Alex — 25 invites\n**2.** @Morgan — 18 invites\n**3.** @Taylor — 12 invites",
+    errors: [
+      { condition: "Unauthorized pagination", response: "Only the person who opened this leaderboard can change its page." },
+      { condition: "Database unavailable", response: "The database service is currently unavailable. Please try again later." }
+    ]
+  }
+},
+{
+  name: "invites preview",
+  description: "Generate an invite card preview using two server members.",
+  usage: "/invites preview inviter:<member> invited:<member>",
+  category: "Community",
+  details: [
+    "Premium plugin.",
+    "Requires an inviter and an invited member.",
+    "Both members must belong to the current server.",
+    "Generates an invite card image using the two members' usernames and profile information.",
+    "Returns the generated image as an attachment named invite-card-preview.png."
+  ],
+  example: {
+    input: "/invites preview inviter:@Alex invited:@Morgan",
+    response: "Invite card preview generated.\n[invite-card-preview.png attachment]"
+  },
+  discordDemo: {
+    color: 0x168F89,
+    author: "QUILL & INK",
+    title: "Invite Card Preview",
+    description: "Your invite card preview is ready.\n\n[invite-card-preview.png attachment]",
+    errors: [
+      { condition: "Database unavailable", response: "The database service is currently unavailable. Please try again later." },
+      { condition: "Invalid or unavailable member", response: "Both selected users must be members of this server." }
+    ]
+  }
+},
 
 ];

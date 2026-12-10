@@ -210,3 +210,77 @@ https://discord.gg/3qbKqxBJDa
 - Keep uncertainty explicit and distinguish confirmed behavior from possible causes.
 - Prefer the relevant approved plugin documentation over generic assumptions.
 - If the available knowledge is insufficient, say so and direct the user to support when appropriate.
+
+
+## A plugin command says the plugin is disabled
+
+1.  Run `/plugin list`.
+2.  Check whether the plugin is enabled for the current server.
+3.  If it is disabled, run `/plugin enable plugin:<plugin-id>`.
+4.  Check whether the plugin has been globally restricted.
+
+## A command says Premium is required
+
+The plugin may be enabled, but the server does not currently have the
+required Premium entitlement. Check the server's Premium status.
+Enabling the plugin does not grant Premium access.
+
+## A role is not assigned
+
+Check:
+
+-   The bot has `Manage Roles`.
+-   The role still exists.
+-   The bot's highest role is above the target role.
+-   The target member is eligible for the feature.
+-   The relevant plugin is enabled and, where required, Premium is
+    active.
+
+## An invite is recorded without an inviter
+
+Invite attribution is based on comparing invite-use snapshots. If the
+bot cannot fetch invites, there was no previous snapshot, or multiple
+invite uses change at once, the inviter may be unknown. Check the bot's
+`Manage Server` permission and `GuildInvites` intent.
+
+## A booster card is not posted
+
+Check:
+
+-   Booster features are enabled with
+    `/booster config enabled enabled:true`.
+-   A card channel is configured.
+-   The bot can view the channel, send messages and attach files.
+-   The server has Premium access.
+
+## Verification setup fails
+
+Check:
+
+-   The selected channel is a text or announcement channel.
+-   The bot has `Manage Roles` and `Manage Channels`.
+-   The bot's highest role is above the Unverified role.
+-   The bot can access and send messages in the verification channel.
+-   The saved permission configuration has not been manually altered in
+    a way that prevents restoration.
+
+## Summon setup or session creation fails
+
+Check:
+
+-   The server has Premium access.
+-   `/summon-channel` points to a regular text channel.
+-   The bot has `Manage Roles`.
+-   The bot has the required private-thread permissions in the parent
+    channel.
+-   The bot's highest role is above the Summoned role.
+-   The target is not a bot, server owner, administrator, or unverified
+    member.
+-   There is no active or retrieving session for that member.
+
+## Honeypot triggers unexpectedly
+
+Check the configured channel carefully. Honeypot does not inspect
+message text or decide whether a message is spam: a message in the
+configured channel is the trigger. Other bots are not automatically
+exempt.

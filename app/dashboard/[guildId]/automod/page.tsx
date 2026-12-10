@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -1229,16 +1230,16 @@ export default function AdvancedAutoModPage() {
             };
 
             const response = await fetch(
-                "/api/dashboard/automod",
+                `/api/dashboard/automod?guildId=${encodeURIComponent(
+                    guildId
+                )}`,
                 {
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    body: JSON.stringify({
-                        guildId,
-                        config: payload,
-                    }),
+                    body: JSON.stringify(payload),
+                    cache: "no-store",
                 }
             );
 
@@ -1987,22 +1988,22 @@ export default function AdvancedAutoModPage() {
                                     Log channel ID
                                 </label>
 
-                              <input
-    type="text"
-    value={config.logChannelId ?? ""}
-    onChange={(event) =>
-        updateConfig((current) => ({
-            ...current,
-            logChannelId:
-                event.target.value.trim().length > 0
-                    ? event.target.value
-                    : null,
-        }))
-    }
-    placeholder="Discord channel ID"
-    inputMode="numeric"
-    className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-400/50"
-/>
+                                <input
+                                    type="text"
+                                    value={config.logChannelId ?? ""}
+                                    onChange={(event) =>
+                                        updateConfig((current) => ({
+                                            ...current,
+                                            logChannelId:
+                                                event.target.value.trim().length > 0
+                                                    ? event.target.value
+                                                    : null,
+                                        }))
+                                    }
+                                    placeholder="Discord channel ID"
+                                    inputMode="numeric"
+                                    className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-400/50"
+                                />
 
                                 <p className="mt-1.5 text-xs text-slate-500">
                                     Optional channel used for

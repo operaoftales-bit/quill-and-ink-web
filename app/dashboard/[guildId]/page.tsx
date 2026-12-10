@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -75,9 +76,6 @@ function getErrorMessage(error: string | undefined): string {
 
         case "GUILD_ADMINISTRATOR_REQUIRED":
             return "You need to be the server owner or have Administrator permission.";
-
-        case "PREMIUM_REQUIRED":
-            return "This server needs an active Quill & Ink Premium subscription.";
 
         case "UNAUTHENTICATED":
             return "Your Discord dashboard session has expired. Please sign in again.";
@@ -179,7 +177,11 @@ export default function ServerDashboardPage() {
                 if (
                     response.ok &&
                     data.ok &&
-                    data.authorization?.premium
+                    data.authorization &&
+                    (
+                        data.authorization.owner ||
+                        data.authorization.administrator
+                    )
                 ) {
                     setState("authorized");
                     return;
@@ -227,8 +229,7 @@ export default function ServerDashboardPage() {
                         </h1>
 
                         <p className="mt-3 text-[#9db5c6]">
-                            Checking your current Discord permissions
-                            and Premium access.
+                            Checking your current Discord permissions.
                         </p>
                     </div>
                 </div>
@@ -277,6 +278,9 @@ export default function ServerDashboardPage() {
         );
     }
 
+    const hasPremium =
+        result?.authorization?.premium === true;
+
     const availablePlugins = plugins.filter(
         (plugin) => plugin.status === "available"
     );
@@ -311,7 +315,6 @@ export default function ServerDashboardPage() {
                             </div>
                         </button>
 
-                        {/* Server */}
                         <div className="mb-8 rounded-2xl border border-[#47718c]/20 bg-[#091a2c] p-4">
                             <p className="truncate text-sm font-medium text-[#f3f8fa]">
                                 {result?.guild?.name}
@@ -322,7 +325,6 @@ export default function ServerDashboardPage() {
                             </p>
                         </div>
 
-                        {/* Navigation */}
                         <nav className="space-y-1">
                             <a
                                 href="#overview"
@@ -342,7 +344,6 @@ export default function ServerDashboardPage() {
                             ))}
                         </nav>
 
-                        {/* Server actions */}
                         <div className="mt-8 border-t border-[#47718c]/20 pt-6">
                             <button
                                 type="button"
@@ -364,11 +365,9 @@ export default function ServerDashboardPage() {
                     </div>
                 </aside>
 
-                {/* Main dashboard */}
                 <section className="min-w-0 flex-1 px-6 py-10 sm:px-8 lg:px-12">
                     <div className="mx-auto max-w-6xl">
 
-                        {/* Header */}
                         <header id="overview">
                             <p className="text-xs uppercase tracking-[0.3em] text-[#75d9eb]">
                                 Server Dashboard
@@ -384,7 +383,6 @@ export default function ServerDashboardPage() {
                             </p>
                         </header>
 
-                        {/* Server status */}
                         <div className="mt-10 grid gap-4 sm:grid-cols-3">
 
                             <div className="rounded-2xl border border-[#47718c]/25 bg-[#091a2c] p-5">
@@ -401,7 +399,9 @@ export default function ServerDashboardPage() {
                                 </div>
 
                                 <p className="mt-1 text-xs text-[#7894a8]">
-                                    Owner / Administrator
+                                    {result?.authorization?.owner
+                                        ? "Server Owner"
+                                        : "Administrator"}
                                 </p>
                             </div>
 
@@ -429,21 +429,28 @@ export default function ServerDashboardPage() {
                                 </p>
 
                                 <div className="mt-3 flex items-center gap-2">
-                                    <span className="h-2 w-2 rounded-full bg-[#65d8eb]" />
+                                    <span
+                                        className={`h-2 w-2 rounded-full ${
+                                            hasPremium
+                                                ? "bg-[#65d8eb]"
+                                                : "bg-[#7894a8]"
+                                        }`}
+                                    />
 
                                     <p className="font-medium text-[#f3f8fa]">
-                                        Active
+                                        {hasPremium ? "Active" : "Not active"}
                                     </p>
                                 </div>
 
                                 <p className="mt-1 text-xs text-[#7894a8]">
-                                    Premium features available
+                                    {hasPremium
+                                        ? "Premium features available"
+                                        : "Basic features available"}
                                 </p>
                             </div>
 
                         </div>
 
-                        {/* Available plugins */}
                         <section className="mt-12">
                             <div className="flex items-end justify-between gap-4">
                                 <div>
@@ -467,12 +474,12 @@ export default function ServerDashboardPage() {
                                         key={plugin.id}
                                         plugin={plugin}
                                         guildId={guildId}
+                                        hasPremium={hasPremium}
                                     />
                                 ))}
                             </div>
                         </section>
 
-                        {/* Plugin categories */}
                         {categories.map((category) => {
                             const categoryPlugins =
                                 getCategoryPlugins(category);
@@ -500,6 +507,7 @@ export default function ServerDashboardPage() {
                                                     key={plugin.id}
                                                     plugin={plugin}
                                                     guildId={guildId}
+                                                    hasPremium={hasPremium}
                                                 />
                                             )
                                         )}
@@ -521,13 +529,19 @@ export default function ServerDashboardPage() {
 
 function PluginCard({
     plugin,
-    guildId
+    guildId,
+    hasPremium
 }: {
     plugin: PluginDefinition;
     guildId: string;
+    hasPremium: boolean;
 }) {
     const isAvailable =
         plugin.status === "available";
+
+    const isPremiumLocked =
+        plugin.premium === true &&
+        !hasPremium;
 
     return (
         <article className="flex h-full flex-col rounded-3xl border border-[#47718c]/25 bg-[#091a2c] p-6 transition hover:border-[#47718c]/45">
@@ -560,7 +574,11 @@ function PluginCard({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#47718c]/20 pt-5">
-                {isAvailable && plugin.configure ? (
+                {isPremiumLocked ? (
+                    <span className="rounded-full border border-[#b99b54]/30 bg-[#211d12] px-5 py-2.5 text-sm text-[#d8bd79]">
+                        Premium required
+                    </span>
+                ) : isAvailable && plugin.configure ? (
                     <a
                         href={`/dashboard/${guildId}/automod`}
                         className="rounded-full border border-[#537c95]/60 bg-[#0a1b2d] px-5 py-2.5 text-sm font-medium text-[#eef8fa] transition hover:border-[#6bd9eb]/70 hover:bg-[#102b43]"

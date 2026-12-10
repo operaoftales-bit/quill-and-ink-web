@@ -1,6 +1,8 @@
 
 import { NextResponse } from "next/server";
 import { Pool } from "pg";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 export const runtime = "nodejs";
 export const revalidate = 300;
@@ -10,13 +12,34 @@ const globalForStats = globalThis as typeof globalThis & {
 };
 
 function getPool(): Pool {
-    if (!process.env.DATABASE_URL) {
+    const databaseUrl = process.env.DATABASE_URL;
+
+    if (!databaseUrl) {
         throw new Error("DATABASE_URL is not configured.");
     }
 
     if (!globalForStats.statsPool) {
+        const caPath = resolve(
+            process.cwd(),
+            "certs",
+            "ca.pem"
+        );
+
+        const ca = readFileSync(caPath, "utf8");
+
+        // Use the downloaded CA explicitly instead of relying
+        // on the SSL settings embedded in the connection URL.
+        const connectionUrl = new URL(databaseUrl);
+
+        connectionUrl.searchParams.delete("sslmode");
+        connectionUrl.searchParams.delete("sslrootcert");
+
         globalForStats.statsPool = new Pool({
-            connectionString: process.env.DATABASE_URL,
+            connectionString: connectionUrl.toString(),
+            ssl: {
+                ca,
+                rejectUnauthorized: true,
+            },
             max: 2,
             connectionTimeoutMillis: 5000,
             idleTimeoutMillis: 10000,
@@ -53,7 +76,10 @@ export async function GET() {
             }
         );
     } catch (error) {
-        console.error("[Stats API] Failed to fetch statistics:", error);
+        console.error(
+            "[Stats API] Failed to fetch statistics:",
+            error
+        );
 
         return NextResponse.json(
             {

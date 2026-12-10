@@ -26,6 +26,7 @@ export type GlobalSystem = {
   description: string;
   tag: string;
 };
+
 // Global
 // Global is a category/core system, not a plugin.
 export const globalSystems: GlobalSystem[] = [
@@ -37,12 +38,12 @@ export const globalSystems: GlobalSystem[] = [
     tag: "Collaboration",
   },
   {
-  id: "inkbank",
-  name: "InkBank",
-  description:
-    "A dedicated Nickel reserve for every Quill & Ink server, supporting member-based allocations and the server economy.",
-  tag: "Server Bank",
-},
+    id: "inkbank",
+    name: "InkBank",
+    description:
+      "A dedicated Nickel reserve for every Quill & Ink server, supporting member-based allocations and the server economy.",
+    tag: "Server Bank",
+  },
 ];
 
 export const categories = [
@@ -51,28 +52,34 @@ export const categories = [
     name: "Community",
     description:
       "Features that help your community grow, engage, participate, and create experiences together.",
-      commands: [
-        "/collab",
+    commands: [
+      "/collab",
     ]
   },
   {
     id: "economy",
     name: "Economy",
     description:
-      "Persistent systems that give your community a currency, rewards, progression, and ways to spend."
+      "Persistent systems that give your community a currency, rewards, progression, and ways to spend.",
+    commands: [
+      "/leaderboard",
+    ]
   },
   {
     id: "global",
     name: "Global",
     description:
       "Core systems that connect your server to the wider Quill & Ink experience.",
+    commands: [
+      "/globalleaderboard",
+    ]
   },
   {
     id: "moderation",
     name: "Moderation",
     description:
       "Protection, moderation, logging, and server-management tools built for everyday communities.",
-    
+
   },
 ];
 
@@ -108,7 +115,7 @@ export const plugins: Plugin[] = [
     description: "Give and remove Discord roles using reactions.",
     tag: "Roles",
     commands: [
-        "/setreactionrole",
+      "/setreactionrole",
     ]
   },
   {
@@ -117,16 +124,16 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Basic",
     description: "Welcome and leave messages for Discord servers.",
-  
+
     tag: "Welcome",
     commands: [
-        "/welcome message",
-        "/welcome dmmessage",
-        "/welcome set",
-        "/welcome preview",
-        "/welcome dm",
-        "/welcome disable",
-        "/welcome view",
+      "/welcome message",
+      "/welcome dmmessage",
+      "/welcome set",
+      "/welcome preview",
+      "/welcome dm",
+      "/welcome disable",
+      "/welcome view",
     ]
   },
   {
@@ -136,20 +143,20 @@ export const plugins: Plugin[] = [
     tier: "Basic",
     description:
       "Birthday tracking with timezone-aware reminders, announcements, roles, DMs, and optional gifts.",
-  
+
     tag: "Birthday",
     commands: [
-        "/birthday list",
-        "/birthday config timezone",
-        "/birthday config view",
-        "/birthday view",
-        "/birthday config announcement",
-        "/birthday config role",
-        "/birthday config dm",
-        "/birthday config prize",
-        "/birthday config enable",
-        "/birthday set",
-        "/birthday remove",
+      "/birthday list",
+      "/birthday config timezone",
+      "/birthday config view",
+      "/birthday view",
+      "/birthday config announcement",
+      "/birthday config role",
+      "/birthday config dm",
+      "/birthday config prize",
+      "/birthday config enable",
+      "/birthday set",
+      "/birthday remove",
     ],
   },
   {
@@ -162,9 +169,9 @@ export const plugins: Plugin[] = [
 
     tag: "Confessions",
     commands: [
-        "/confessions submit",
-        "/confessionchanneladd",
-        "/confessiondeclinedelete"
+      "/confessions submit",
+      "/confessionchanneladd",
+      "/confessiondeclinedelete"
     ]
   },
   {
@@ -173,19 +180,11 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Premium",
     description:
-      "Persistent giveaways with weighted entries, finalists, winners and rerolls.",
+      "A persistent giveaway management dashboard for creating and managing giveaways, configuring eligibility requirements and entry bonuses, tracking participants, selecting finalists and winners, and handling rerolls.",
     tag: "Giveaway",
-    commands:[
-        "/giveaway start",
-        "/giveaway config level",
-        "/giveaway config role",
-        "/giveaway config remove-level",
-        "/giveaway config remove-role",
-        "/giveaway config view",
-        "/giveaway reroll",
-        "/giveaway cancel"
-
-        ]
+    commands: [
+      "/giveaway",
+    ]
   },
   {
     id: "games",
@@ -193,13 +192,20 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Basic",
     description: "Games and gambling system for Quill & Ink",
-    
+
     tag: "Game",
-    commands:[
-        "/slots",
-        "/dice",
-        "/odd-even",
-        "/rps"
+    commands: [
+      "/slots",
+      "/dice",
+      "/odd-even",
+      "/rps",
+      "/battleship",
+      "/connectfour",
+      "/tictactoe",
+      "/midnightduel",
+      "/scramble",
+      "/liesandties",
+      "/russianroulette",
     ]
   },
   {
@@ -208,11 +214,12 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Basic",
     description: "Two-player Quill & Ink Trading Card Game",
-    
+
     tag: "Game",
-    commands:[
-        "/tcg",
-        "/tcgremove",
+    status: "unavailable",
+    commands: [
+      "/tcg",
+      "/tcgremove",
 
     ]
   },
@@ -222,12 +229,12 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Premium",
     description: "A premium high-risk robbery system for Quill & Ink.",
-    
+
     tag: "Game",
-    commands:[
-        "/rob",
-        "/policeconfig",
-        "/set-police"
+    commands: [
+      "/rob",
+      "/policeconfig",
+      "/set-police"
     ]
   },
   {
@@ -237,18 +244,18 @@ export const plugins: Plugin[] = [
     tier: "Basic",
     description:
       "Server stores with Nickel purchases and configurable Store staff.",
-    
+
     tag: "Store",
-    commands:[
-        "/store setup",
-        "/store edit",
-        "/store recover",
-        "/store staff member-add",
-        "/store staff member-remove",
-        "/store staff role-add",
-        "/store staff role-remove",
-        "/store staff member-list",
-        "/store staff role-list"
+    commands: [
+      "/store setup",
+      "/store edit",
+      "/store recover",
+      "/store staff member-add",
+      "/store staff member-remove",
+      "/store staff role-add",
+      "/store staff role-remove",
+      "/store staff member-list",
+      "/store staff role-list"
     ]
   },
   {
@@ -257,9 +264,9 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Premium",
     description: "Create persistent custom embed messages for your server.",
-    
-    commands:[
-        "/anchor create"
+
+    commands: [
+      "/anchor create"
     ]
   },
   {
@@ -269,10 +276,10 @@ export const plugins: Plugin[] = [
     tier: "Premium",
     description:
       "Save community-nominated messages in a bulletin channel.",
-    
-    commands:[
-        "/setbulletinchannel",
-        "/setbulletinemoji"
+
+    commands: [
+      "/setbulletinchannel",
+      "/setbulletinemoji"
     ]
   },
   {
@@ -282,13 +289,15 @@ export const plugins: Plugin[] = [
     tier: "Premium",
     description:
       "A modular AI-powered server assistant for Quill & Ink.",
-    
+
     tag: "AI Assistant",
-    commands:[
-        "/assistant-knowledge set",
-        "/assistant-knowledge delete",
-        "/assistant-knowledge get",
-        "/assistant-knowledge list"
+    commands: [
+      "/assistant-knowledge set",
+      "/assistant-knowledge delete",
+      "/assistant-knowledge get",
+      "/assistant-knowledge list",
+      "/assistant-personality set",
+      "/assistant-personality view"
     ]
   },
 
@@ -298,20 +307,21 @@ export const plugins: Plugin[] = [
     name: "Economy",
     category: "economy",
     tier: "Basic",
-    description: "Economy system for Quill & Ink",
-    
-    tag: "Economy",
-    commands:[
-        "/bankinfo",
-        "/economy earn nickel",
-        "/economy reset",
-        "/daily",
-        "/daily config",
-        "/give",
-        "/locker deposit",
-        "/locker withdraw",
-        "/pay",
-        "/bank"
+    description:
+      "A complete Nickel economy with wallets, banking, daily rewards, transfers, Bank Locker deposits, monthly earnings taxation and financial statistics.",
+    tag: "Community",
+    commands: [
+      "/bankinfo",
+      "/economy earn nickel",
+      "/economy reset",
+      "/daily",
+      "/daily config",
+      "/give",
+      "/locker deposit",
+      "/locker withdraw",
+      "/pay",
+      "/bank",
+      "/economy stats",
     ]
   },
 
@@ -325,9 +335,9 @@ export const plugins: Plugin[] = [
     category: "moderation",
     tier: "Basic",
     description: "Automatic moderation tools for Quill & Ink",
-    
+
     tag: "Moderation",
-    
+
   },
   {
     id: "logging",
@@ -335,12 +345,12 @@ export const plugins: Plugin[] = [
     category: "moderation",
     tier: "Basic",
     description: "Server event and moderation logging.",
-    
+
     tag: "Logging",
-    commands:[
-        "/logging set",
-        "/logging disable",
-        "/logging view"
+    commands: [
+      "/logging set",
+      "/logging disable",
+      "/logging view"
     ]
   },
   {
@@ -349,23 +359,23 @@ export const plugins: Plugin[] = [
     category: "moderation",
     tier: "Basic",
     description: "Moderation tools for managing Discord servers.",
-    
+
     tag: "Moderation",
-    commands:[
-        "/setmodlogs",
-        "/case",
-        "/ban",
-        "/unban",
-        "/kick", 
-        "/warn",
-        "/warnings",
-        "/clearwarnings",
-        "/timeout",
-        "/untimeout",
-        "/lock",
-        "/unlock",
-        "/purge",
-        "/slowmode"
+    commands: [
+      "/setmodlogs",
+      "/case",
+      "/ban",
+      "/unban",
+      "/kick",
+      "/warn",
+      "/warnings",
+      "/clearwarnings",
+      "/timeout",
+      "/untimeout",
+      "/lock",
+      "/unlock",
+      "/purge",
+      "/slowmode"
     ]
   },
   {
@@ -374,11 +384,11 @@ export const plugins: Plugin[] = [
     category: "moderation",
     tier: "Basic",
     description: "Simple support ticket system for Quill & Ink",
-    
+
     tag: "Ticket",
-    commands:[
-        "/ticket create",
-        "/ticket close",
+    commands: [
+      "/ticket create",
+      "/ticket close",
     ]
   },
   {
@@ -388,19 +398,19 @@ export const plugins: Plugin[] = [
     tier: "Premium",
     description:
       "Advanced private support tickets with persistent configuration.",
-    
+
     tag: "Ticket",
-    commands:[
-        "/premium-ticket setup",
-        "/premium-ticket category add",
-        "/premium-ticket category remove",
-        "/premium-ticket category list",
-        "/premium-ticket staff role add",
-        "/premium-ticket staff role remove",
-        "/premium-ticket staff role list",
-        "/premium-ticket staff member add",
-        "/premium-ticket staff member remove",
-        "/premium-ticket staff member list",
+    commands: [
+      "/premium-ticket setup",
+      "/premium-ticket category add",
+      "/premium-ticket category remove",
+      "/premium-ticket category list",
+      "/premium-ticket staff role add",
+      "/premium-ticket staff role remove",
+      "/premium-ticket staff role list",
+      "/premium-ticket staff member add",
+      "/premium-ticket staff member remove",
+      "/premium-ticket staff member list",
     ]
   },
   {
@@ -410,10 +420,10 @@ export const plugins: Plugin[] = [
     tier: "Basic",
 
     tag: "Roles",
-    commands:[
-        "/autorole set",
-        "/autorole disable",
-        "/autorole view",
+    commands: [
+      "/autorole set",
+      "/autorole disable",
+      "/autorole view",
     ]
   },
 
@@ -424,11 +434,12 @@ export const plugins: Plugin[] = [
     category: "community",
     tier: "Premium",
     description: "Multiplayer wagered card game for Quill & Ink",
-    
+
     tag: "Game",
-    commands:[
-        "/pressure",
-        "/pressure remove",
+    status: "unavailable",
+    commands: [
+      "/pressure",
+      "/pressure remove",
     ]
   },
   {
@@ -438,7 +449,109 @@ export const plugins: Plugin[] = [
     tier: "Premium",
     description:
       "Temporary voice channel management for Quill & Ink use, 'Create Voice Channel' to create a temporary voice channel.",
-    
+
     tag: "Voice",
   },
+
+  {
+    id: "summon",
+    name: "Summon",
+    category: "moderation",
+    tier: "Premium",
+    description:
+      "Create private moderation sessions between staff and members, temporarily restrict member access and restore their permissions when a session ends.",
+    tag: "Moderation",
+    commands: [
+      "/summon-channel",
+      "/summon user",
+      "/summon retrieve",
+    ],
+  },
+
+  {
+    id: "verification",
+    name: "Verification",
+    category: "moderation",
+    tier: "Basic",
+    description:
+      "Protect your server with image-based CAPTCHA verification, automatic Unverified role management and channel permission restrictions for new members.",
+    tag: "Security",
+    commands: [
+      "/verification set",
+      "/verification status",
+      "/verification reset",
+      "/verification disable",
+    ],
+  },
+  {
+    id: "antiraid",
+    name: "Anti-Raid",
+    category: "moderation",
+    tier: "Basic",
+    description:
+      "Protects servers against coordinated join raids with configurable detection thresholds, automated responses, quarantine and aftermath protection.",
+    tag: "Security",
+    commands: [
+      "/antiraid enable",
+      "/antiraid disable",
+      "/antiraid status",
+      "/antiraid configure",
+      "/antiraid quarantine-role",
+    ],
+  },
+  {
+    id: "boosters",
+    name: "Booster Perks",
+    category: "community",
+    tier: "Premium",
+    description:
+      "Reward server boosters with automatic roles, boost-duration milestone rewards, animated booster cards, boost history and leaderboards.",
+    tag: "Boosters",
+    commands: [
+      "/booster setup",
+      "/booster config enabled",
+      "/booster config role",
+      "/booster config role-clear",
+      "/booster config retain-role",
+      "/booster config card-channel",
+      "/booster config card-channel-clear",
+      "/booster config view",
+      "/booster rewards add",
+      "/booster rewards remove",
+      "/booster rewards list",
+      "/booster view",
+      "/booster preview",
+      "/booster leaderboard",
+    ],
+  },
+  {
+    id: "honeypot",
+    name: "Honeypot",
+    category: "moderation",
+    tier: "Basic",
+    description:
+      "A server security trap that detects messages in a designated Honeypot channel and automatically bans the account responsible.",
+    tag: "Security",
+    commands: [
+      "/honeypot set",
+      "/honeypot remove",
+    ],
+  },
+  {
+    id: "invites",
+    name: "Invite Tracker",
+    category: "community",
+    tier: "Premium",
+    description:
+      "Track member invitations, identify inviters, maintain invite statistics, reward invitation milestones and display inviter leaderboards.",
+    tag: "Invites",
+    commands: [
+      "/invites reward add",
+      "/invites reward remove",
+      "/invites reward list",
+      "/invites leaderboard",
+      "/invites preview",
+    ],
+  },
+
 ];

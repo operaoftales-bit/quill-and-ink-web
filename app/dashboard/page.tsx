@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
 
+import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 
 export default async function DashboardPage() {
@@ -14,7 +14,6 @@ export default async function DashboardPage() {
     return (
         <main className="min-h-screen bg-[#061525] px-6 py-16 text-[#f5f7f8]">
             <div className="mx-auto max-w-6xl">
-
                 <div className="mb-10">
                     <p className="text-xs uppercase tracking-[0.3em] text-[#75d9eb]">
                         Quill & Ink Dashboard
@@ -44,50 +43,52 @@ export default async function DashboardPage() {
                     </div>
                 ) : (
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {guilds.map((guild) => (
-                            <a
-                                key={guild.id}
-                                href={`/dashboard/${guild.id}`}
-                                className="group rounded-3xl border border-[#47718c]/25 bg-[#091a2c] p-6 transition hover:border-[#65d8eb]/50 hover:bg-[#0b2034]"
-                            >
-                                <div className="flex items-center gap-4">
+                        {guilds.map((guild) => {
+                            const firstCharacter =
+                                Array.from(guild.name.trim())[0] ?? "?";
 
-                                    {guild.icon ? (
-                                        <img
-                                            src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`}
-                                            alt=""
-                                            className="h-16 w-16 rounded-2xl border border-[#47718c]/30"
-                                        />
-                                    ) : (
-                                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#47718c]/30 bg-[#0a2539] text-xl font-semibold text-[#72d8ed]">
-                                            {guild.name
-                                                .slice(0, 1)
-                                                .toUpperCase()}
+                            return (
+                                <a
+                                    key={guild.id}
+                                    href={`/dashboard/${guild.id}`}
+                                    className="group rounded-3xl border border-[#47718c]/25 bg-[#091a2c] p-6 transition hover:border-[#65d8eb]/50 hover:bg-[#0b2034]"
+                                >
+                                    <div className="flex items-center gap-4">
+                                        {guild.icon ? (
+                                            <img
+                                                src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`}
+                                                alt=""
+                                                className="h-16 w-16 rounded-2xl border border-[#47718c]/30"
+                                            />
+                                        ) : (
+                                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#47718c]/30 bg-[#0a2539] text-xl font-semibold text-[#72d8ed]">
+                                                {firstCharacter.toUpperCase()}
+                                            </div>
+                                        )}
+
+                                        <div className="min-w-0">
+                                            <h2 className="truncate text-lg font-semibold text-[#f3f8fa]">
+                                                {guild.name}
+                                            </h2>
+
+                                            <p className="mt-1 text-sm text-[#7894a8]">
+                                                Manage server
+                                            </p>
                                         </div>
-                                    )}
-
-                                    <div className="min-w-0">
-                                        <h2 className="truncate text-lg font-semibold text-[#f3f8fa]">
-                                            {guild.name}
-                                        </h2>
-
-                                        <p className="mt-1 text-sm text-[#7894a8]">
-                                            Manage server
-                                        </p>
                                     </div>
-                                </div>
 
-                                <div className="mt-6 flex items-center justify-between border-t border-[#47718c]/20 pt-4">
-                                    <span className="text-sm text-[#9db5c6]">
-                                        Open dashboard
-                                    </span>
+                                    <div className="mt-6 flex items-center justify-between border-t border-[#47718c]/20 pt-4">
+                                        <span className="text-sm text-[#9db5c6]">
+                                            Open dashboard
+                                        </span>
 
-                                    <span className="text-[#72d8ed] transition-transform group-hover:translate-x-1">
-                                        →
-                                    </span>
-                                </div>
-                            </a>
-                        ))}
+                                        <span className="text-[#72d8ed] transition-transform group-hover:translate-x-1">
+                                            →
+                                        </span>
+                                    </div>
+                                </a>
+                            );
+                        })}
                     </div>
                 )}
 
@@ -99,7 +100,6 @@ export default async function DashboardPage() {
                         Sign out
                     </a>
                 </div>
-
             </div>
         </main>
     );
