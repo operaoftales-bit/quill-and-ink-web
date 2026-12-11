@@ -10,7 +10,7 @@ import {
 } from "@/app/data/plugin-details";
 
 const DISCORD_INSTALL_URL =
-     "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands";
+    "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands";
 function getPlugin(pluginId: string): Plugin | undefined {
     return plugins.find((plugin) => plugin.id === pluginId);
 }
@@ -83,14 +83,14 @@ export default async function PluginPage({
         commandDetails.length > 0
             ? commandDetails
             : (plugin.commands ?? []).map((command) => ({
-                  command,
-                  description: getCommandFallbackDescription(command),
-              }));
+                command,
+                description: getCommandFallbackDescription(command),
+            }));
 
     const faq = getPluginFaq(plugin, isPremium, isUnavailable);
 
     return (
-       <main className="relative min-h-screen overflow-hidden text-white">
+        <main className="relative min-h-screen overflow-hidden text-white">
 
             {/* Navigation */}
             <nav className="relative z-10 border-b border-white/5">
@@ -166,11 +166,10 @@ export default async function PluginPage({
                     >
                         <div
                             aria-hidden="true"
-                            className={`pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-3xl ${
-                                isPremium
+                            className={`pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-3xl ${isPremium
                                     ? "bg-amber-300/[0.07]"
                                     : "bg-cyan-300/[0.055]"
-                            }`}
+                                }`}
                         />
 
                         <div className="relative">
@@ -180,11 +179,10 @@ export default async function PluginPage({
                                 </span>
 
                                 <span
-                                    className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                                        isPremium
+                                    className={`rounded-full border px-3 py-1 text-xs font-medium ${isPremium
                                             ? "border-amber-300/20 bg-amber-300/[0.06] text-amber-200"
                                             : "border-cyan-300/15 bg-cyan-300/[0.05] text-cyan-200"
-                                    }`}
+                                        }`}
                                 >
                                     {plugin.tier}
                                 </span>
@@ -196,11 +194,10 @@ export default async function PluginPage({
                                 )}
 
                                 <span
-                                    className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                                        isUnavailable
+                                    className={`rounded-full border px-3 py-1 text-xs font-medium ${isUnavailable
                                             ? "border-red-300/15 bg-red-300/[0.05] text-red-200"
                                             : "border-emerald-300/15 bg-emerald-300/[0.05] text-emerald-200"
-                                    }`}
+                                        }`}
                                 >
                                     {isUnavailable
                                         ? "Currently unavailable"
@@ -450,11 +447,10 @@ export default async function PluginPage({
                                             Status
                                         </span>
                                         <span
-                                            className={`text-right ${
-                                                isUnavailable
+                                            className={`text-right ${isUnavailable
                                                     ? "text-red-200"
                                                     : "text-emerald-200"
-                                            }`}
+                                                }`}
                                         >
                                             {isUnavailable
                                                 ? "Unavailable"

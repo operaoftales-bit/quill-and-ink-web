@@ -1,10 +1,45 @@
 
 import Link from "next/link";
+import type { Metadata } from "next";
+const SITE_URL = "https://quill-and-ink-web.vercel.app";
 
+export const metadata: Metadata = {
+  title: "Quill & Ink Premium Pricing | Plans and Features",
+  description:
+    "Discover Quill & Ink Premium, a Discord bot upgrade with additional plugins and community experiences. Get 30 days of Premium access for ₹350 (approximately $4), with no automatic renewal.",
+  alternates: {
+    canonical: `${SITE_URL}/pricing`,
+  },
+
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/pricing`,
+    siteName: "Quill & Ink",
+    title: "Quill & Ink Premium | Pricing and Features",
+    description:
+      "Discover Quill & Ink Premium, its additional Discord bot features, 30-day access, and one-time purchase process.",
+    images: [
+      {
+        url: `${SITE_URL}/og-preview-v2.gif`,
+        width: 480,
+        height: 270,
+        alt: "Quill & Ink Premium Discord bot",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Quill & Ink Premium Pricing",
+    description:
+      "Unlock additional Discord community experiences with Quill & Ink Premium. ₹350 for 30 days, with no automatic renewal.",
+    images: [`${SITE_URL}/og-preview-v2.gif`],
+  },
+};
 const DISCORD_INSTALL_URL =
-  "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands"
-  const DISCORD_SUPPORT_URL = "https://discord.gg/3qbKqxBJDa";
+  "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands";
 
+const DISCORD_SUPPORT_URL = "https://discord.gg/3qbKqxBJDa";
 function SectionHeading({
   eyebrow,
   title,

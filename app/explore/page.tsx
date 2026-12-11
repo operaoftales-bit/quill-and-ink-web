@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -30,6 +31,14 @@ type DemoMessage = {
     footer?: string;
   };
 };
+
+function normalizeCommandName(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/-/g, " ")
+    .replace(/\s+/g, " ");
+}
 
 function PluginCard({
   plugin,
@@ -178,6 +187,7 @@ function PluginCard({
     </article>
   );
 }
+
 function GlobalSystemCard({
   system,
   expanded,
@@ -411,7 +421,6 @@ function CommandPlayground() {
       ].slice(-12),
     );
 
-    // Passive demonstrations must not erase an unfinished visitor input.
     if (clearInput) {
       setInput("");
     }
@@ -422,17 +431,46 @@ function CommandPlayground() {
 
     if (!original) return;
 
-    const [commandName, ...args] = original.split(/\s+/);
-    const normalizedName = commandName.toLowerCase();
-    const mode = args.join(" ").toLowerCase();
+    const normalizedInput = normalizeCommandName(original);
 
-    const command = commandKnowledge.find(
-      (item) =>
-        item.name.toLowerCase() === normalizedName ||
-        item.aliases?.some(
-          (alias) => alias.toLowerCase() === normalizedName,
-        ),
-    );
+    // Match the longest command name or alias first.
+    // This supports commands such as "booster rewards add"
+    // without accidentally matching only "booster".
+    const candidates = commandKnowledge.flatMap((item) => [
+      {
+        command: item,
+        name: item.name,
+      },
+      ...(item.aliases ?? []).map((alias) => ({
+        command: item,
+        name: alias,
+      })),
+    ]);
+
+    const matchedCandidate = candidates
+      .map((candidate) => ({
+        ...candidate,
+        normalizedName: normalizeCommandName(candidate.name),
+      }))
+      .filter(
+        (candidate) =>
+          normalizedInput === candidate.normalizedName ||
+          normalizedInput.startsWith(`${candidate.normalizedName} `),
+      )
+      .sort(
+        (a, b) =>
+          b.normalizedName.length - a.normalizedName.length,
+      )[0];
+
+    const command = matchedCandidate?.command;
+    const normalizedName = command
+      ? normalizeCommandName(command.name)
+      : "";
+    const mode = matchedCandidate
+      ? normalizedInput
+          .slice(matchedCandidate.normalizedName.length)
+          .trim()
+      : "";
 
     if (!command) {
       const terms = original.toLowerCase().split(/\s+/).filter(Boolean);
@@ -524,7 +562,8 @@ function CommandPlayground() {
             ) ?? demo.errors?.[demo.errors.length - 1];
 
         if (alreadyClaimed) {
-          const quote = "Keep showing up. Your story is still being written.";
+          const quote =
+            "Keep showing up. Your story is still being written.";
 
           addMessage(
             `/${original}`,
@@ -636,7 +675,6 @@ function CommandPlayground() {
 
     if (interactionRef.current) return;
 
-    // Vary the interval so the preview feels less mechanical.
     const delay = 10000 + Math.floor(Math.random() * 5001);
 
     passiveTimerRef.current = setTimeout(() => {
@@ -656,13 +694,11 @@ function CommandPlayground() {
 
         passiveIndexRef.current += 1;
 
-        // Do not clear text the visitor may have left in the input.
         runDemo(`/${command.name}`, false);
       } else {
         runDemo("/daily", false);
       }
 
-      // Continue the passive preview until the visitor interacts.
       schedulePassive();
     }, delay);
   }
@@ -674,7 +710,6 @@ function CommandPlayground() {
     stopPassiveTimer();
     stopResumeTimer();
 
-    // Resume passive demonstrations 20 seconds after the latest interaction.
     resumeTimerRef.current = setTimeout(() => {
       resumeTimerRef.current = null;
       interactionRef.current = false;
@@ -733,9 +768,7 @@ function CommandPlayground() {
           </p>
         </div>
 
-        {/* Cosmic outer frame */}
         <div className="relative isolate overflow-hidden rounded-2xl border border-[#73d9eb]/20 bg-[#071827]/75 shadow-[0_24px_80px_rgba(0,0,0,0.32),0_0_40px_rgba(115,217,235,0.035)] backdrop-blur-2xl">
-          {/* Subtle cyan and gold ambient lighting */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-32 -top-40 -z-10 h-80 w-80 rounded-full bg-[#73d9eb]/[0.07] blur-[100px]"
@@ -1083,7 +1116,6 @@ export default function ExplorePage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden text-[#f4f8ff]">
-      {/* Navigation */}
       <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link
           href="/"
@@ -1130,7 +1162,6 @@ export default function ExplorePage() {
         </a>
       </nav>
 
-      {/* Compact hero */}
       <section className="relative z-10 px-6 pb-12 pt-14 text-center sm:pb-14 sm:pt-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-4 flex items-center justify-center gap-4">
@@ -1159,10 +1190,8 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Interactive command panel */}
       <CommandPlayground />
 
-      {/* Catalogue */}
       <section className="relative z-10 px-6 pb-14">
         <div className="mx-auto max-w-6xl space-y-12">
           {categories.map((category) => {
@@ -1228,7 +1257,6 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Premium note */}
       <section className="relative z-10 px-6 pb-16">
         <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#d0b16b]/20 bg-[#071827]/75 p-6 text-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:p-9">
           <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#d0b16b]">
@@ -1253,7 +1281,6 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Compact closing */}
       <section className="relative z-10 px-6 pb-16 pt-4">
         <div className="mx-auto max-w-4xl text-center">
           <div className="mx-auto mb-6 flex items-center justify-center gap-4">
@@ -1278,7 +1305,6 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="relative z-10 border-t border-[#6d89a3]/15 bg-[#030a12]/55 px-6 py-8 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 text-sm text-[#687f91] sm:flex-row sm:items-center sm:justify-between">
           <div>

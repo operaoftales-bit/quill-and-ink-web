@@ -1,7 +1,45 @@
 
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import CommunityStats from "./components/CommunityStats";
+
+const SITE_URL = "https://quill-and-ink-web.vercel.app";
+
+export const metadata: Metadata = {
+  title: "Quill & Ink | All-in-One Discord Bot for Communities",
+  description:
+    "Give your Discord server more to do with Quill & Ink. Explore moderation, community management, an interactive economy, games, and customizable plugins.",
+
+  alternates: {
+    canonical: SITE_URL,
+  },
+
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Quill & Ink",
+    title: "Quill & Ink | Built for Discord Communities",
+    description:
+      "Discover a modular Discord bot with moderation, economy, interactive games, and community management tools.",
+    images: [
+      {
+        url: `${SITE_URL}/og-preview-v2.gif`,
+        width: 480,
+        height: 270,
+        alt: "Quill & Ink — Discord community bot",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Quill & Ink | Discord Bot",
+    description:
+      "Moderation, economy, games, and community tools for your Discord server.",
+    images: [`${SITE_URL}/og-preview-v2.gif`],
+  },
+};
 
 const DISCORD_INSTALL_URL =
   "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands";

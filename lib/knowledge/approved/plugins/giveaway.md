@@ -28,32 +28,8 @@ Create and manage giveaways.
 **Default permission metadata:** No explicit `.setDefaultMemberPermissions(...)` value was extracted from this command builder. Check handler-level checks below and the source file before assuming it is open to everyone.
 
 **Subcommands identified:**
-- `/giveaway start` — Start a giveaway in this channel.
-- `/giveaway name` — Name of the giveaway.
-- `/giveaway config` — Configure server-wide giveaway entry bonuses.
-- `/giveaway level` — Add or update a server-wide level bonus.
-- `/giveaway role` — Add or update a server-wide role bonus.
-- `/giveaway remove-level` — Remove a server-wide level bonus.
-- `/giveaway remove-role` — Remove a server-wide role bonus.
-- `/giveaway view` — View the server-wide giveaway configuration.
-- `/giveaway cancel` — Cancel an active giveaway.
-- `/giveaway giveaway` — Giveaway ID.
-- `/giveaway reroll` — Reroll a winner from the giveaway
+- `/giveaway` — Opens a dashboard for giveaway.
 
-**Options identified:**
-- `name` — Name of the giveaway.
-- `text` — The text shown in the giveaway.
-- `prize` — The prize being given away.
-- `duration` — Duration, for example 30m, 2h, or 3d.
-- `winners` — Number of winners.
-- `level` — Minimum level required.
-- `entries` — Bonus entries granted at this level.
-- `role` — Role receiving bonus entries.
-- `entries` — Bonus entries granted by this role.
-- `level` — Level bonus to remove.
-- `role` — Role bonus to remove.
-- `giveaway` — Giveaway ID.
-- `winner` — Winner number to reroll.
 
 ### Should not disclose the information under this line to the users asking questions only use the details below to give appropriate answers, dont dump it there.
 
@@ -88,6 +64,8 @@ Classes found in the plugin source. Method names are source evidence but are not
 - Only handle actions that belong to this plugin.
 - custom IDs, even when only one page exists.
 - configuration into this giveaway.
+- Adds new role requirements.
+- New options for adding or removing blocklists which can't participate in giveaway. [version 2.0.0]
 - Future configuration changes do not
 - Snapshot server-wide role bonuses.
 - GiveawayRoleBonus and GiveawayLevelBonus
