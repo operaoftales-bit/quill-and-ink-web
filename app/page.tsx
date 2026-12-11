@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description:
     "Give your Discord server more to do with Quill & Ink. Explore moderation, community management, an interactive economy, games, and customizable plugins.",
 
+  verification: {
+    google: "JutT6IxT4MD_ezlkySWTL-xKuTd6A7dgzCSK6mVdoaI",
+  },
   alternates: {
     canonical: SITE_URL,
   },
@@ -317,8 +320,8 @@ export default function Home() {
           />
         </a>
       </section>
-{/* Community statistics */}
-<CommunityStats />
+      {/* Community statistics */}
+      <CommunityStats />
       {/* Features */}
       <section
         id="discover"
@@ -570,7 +573,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
     </main>
   );
 }
