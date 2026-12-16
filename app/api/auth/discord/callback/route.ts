@@ -7,14 +7,19 @@ import {
     getDiscordGuilds,
     getDiscordUser,
 } from "@/lib/auth/discord";
+
 import {
     consumeOAuthState,
     createSession,
 } from "@/lib/auth/session";
 
-export async function GET(
-    request: Request
-): Promise<Response> {
+const RETURN_PATHS = new Set([
+    "/dashboard",
+    "/vault",
+    "/community",
+]);
+
+export async function GET(request: Request): Promise<Response> {
     const requestUrl = new URL(request.url);
     const origin = requestUrl.origin;
 
@@ -35,8 +40,7 @@ export async function GET(
     }
 
     try {
-        const validState =
-            await consumeOAuthState(state);
+        const validState = await consumeOAuthState(state);
 
         if (!validState) {
             return NextResponse.redirect(
@@ -44,41 +48,48 @@ export async function GET(
             );
         }
 
-        const token =
-            await exchangeDiscordCode(code);
-
-        const user =
-            await getDiscordUser(
-                token.access_token
-            );
-
-        const guilds =
-            await getDiscordGuilds(
-                token.access_token
-            );
+        const token = await exchangeDiscordCode(code);
+        const user = await getDiscordUser(token.access_token);
+        const guilds = await getDiscordGuilds(token.access_token);
 
         const administratorPermission =
             BigInt(1) << BigInt(3);
 
-       const authorizedGuilds = guilds
-    .filter((guild) => {
-        const permissions =
-            BigInt(guild.permissions);
+        const manageGuildPermission =
+            BigInt(1) << BigInt(5);
 
-        return (
-            guild.owner ||
-            (
-                permissions &
-                administratorPermission
-            ) !== BigInt(0)
-        );
-    })
-    .map((guild) => ({
-        id: guild.id,
-        name: guild.name,
-        icon: guild.icon
-    }));
+        const noPermissions = BigInt(0);
 
+        const authorizedGuilds = guilds
+            .filter((guild) => {
+                const permissions = BigInt(guild.permissions);
+
+                return (
+                    guild.owner ||
+                    (permissions & administratorPermission) !== noPermissions
+                );
+            })
+            .map((guild) => ({
+                id: guild.id,
+                name: guild.name,
+                icon: guild.icon,
+            }));
+
+        const communityGuilds = guilds
+            .filter((guild) => {
+                const permissions = BigInt(guild.permissions);
+
+                return (
+                    guild.owner ||
+                    (permissions & administratorPermission) !== noPermissions ||
+                    (permissions & manageGuildPermission) !== noPermissions
+                );
+            })
+            .map((guild) => ({
+                id: guild.id,
+                name: guild.name,
+                icon: guild.icon,
+            }));
 
         await createSession({
             userId: user.id,
@@ -86,23 +97,23 @@ export async function GET(
             globalName: user.global_name,
             avatar: user.avatar,
             authorizedGuilds,
-            issuedAt: Math.floor(
-                Date.now() / 1000
-            ),
+            communityGuilds,
+            issuedAt: Math.floor(Date.now() / 1000),
         });
 
-       const cookieStore = await cookies();
-const returnTo =
-    cookieStore.get("quill_ink_auth_return")?.value;
+        const cookieStore = await cookies();
+        const requestedDestination =
+            cookieStore.get("quill_ink_auth_return")?.value;
 
-cookieStore.delete("quill_ink_auth_return");
+        cookieStore.delete("quill_ink_auth_return");
 
-const destination =
-    returnTo === "/vault" ? "/vault" : "/dashboard";
+        const destination = RETURN_PATHS.has(requestedDestination ?? "")
+            ? requestedDestination!
+            : "/dashboard";
 
-return NextResponse.redirect(
-    new URL(destination, origin)
-);
+        return NextResponse.redirect(
+            new URL(destination, origin)
+        );
     } catch (error) {
         console.error(
             "[Auth] Discord OAuth callback failed.",

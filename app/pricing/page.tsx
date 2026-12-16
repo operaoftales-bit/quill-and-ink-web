@@ -99,6 +99,12 @@ export default function PricingPage() {
             >
               Pricing
             </Link>
+            <Link
+              href="/community"
+              className="transition hover:text-white"
+            >
+              Community
+            </Link>
             <Link href="/about" className="transition hover:text-white">
               About
             </Link>

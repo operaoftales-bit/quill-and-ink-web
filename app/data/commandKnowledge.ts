@@ -2857,102 +2857,114 @@ export const commandKnowledge: CommandKnowledge[] = [
       ]
     }
   },
+
   {
     name: "ticket",
-    description: "Create a private support ticket channel or close an existing Quill & Ink ticket.",
-    usage: "/ticket create\n/ticket close",
+    description: "Professional support ticket system for Quill & Ink.",
+    usage:
+      "/ticket set channel" +
+      "\n" +
+      "/ticket basic manage",
     category: "Tickets",
     details: [
       "Can only be used inside a server.",
       "Requires the Tickets plugin to be enabled for the server.",
-      "The create subcommand checks that the bot has Manage Channels, View Channel, Send Messages, and Read Message History permissions.",
-      "A user cannot create another ticket while a text channel in the channel cache already has the topic ticket-owner:<their user ID>.",
-      "New ticket channels use the ticket- prefix followed by a sanitized, lowercase username, limited to 20 characters. If sanitization produces an empty value, the channel name uses the last six characters of the user's ID.",
-      "The ticket channel topic stores the owner as ticket-owner:<user ID>.",
-      "The @everyone role is denied View Channel access. The ticket owner receives View Channel, Send Messages, Read Message History, Attach Files, and Embed Links permissions. The bot receives channel management and messaging permissions.",
-      "After creating the channel, the bot posts a support-ticket embed asking the owner to describe their issue and use /ticket close when it is resolved.",
-      "If the initial ticket message cannot be sent, the command attempts to delete the newly created channel and reports the initialization failure.",
-      "The close subcommand can only be used in a standard server text channel whose topic begins with ticket-owner:.",
-      "The ticket owner or a member with Manage Channels permission can close a valid ticket.",
-      "The bot must be available as a server member and have Manage Channels permission to close the ticket.",
-      "Closing sends a public notice that the ticket will close in three seconds, then attempts to delete the channel.",
-      "The supplied implementation does not configure additional staff-role overwrites when creating a ticket channel. Staff access therefore depends on the channel's actual permissions and any other server configuration.",
-      "Ticket creation and closure do not create moderation cases in the supplied source."
+      "Both configuration commands require Manage Server permission.",
+
+      "The set channel subcommand configures the Basic Ticket panel in a selected server text channel.",
+      "Only one enabled Basic Ticket panel can be configured per server.",
+      "The panel displays a Create Ticket button that members can use to open private support threads.",
+      "Basic Ticket panels are stored separately from Premium Ticket panels using the BASIC tier.",
+
+      "The basic manage subcommand opens an ephemeral staff management dashboard.",
+      "The dashboard displays the currently configured Basic Ticket staff role and individual staff member.",
+      "Only one staff role and one individual staff member can be configured per server.",
+      "Administrators can add or remove the configured staff role using the role selector.",
+      "Administrators can add or remove the configured individual staff member using the user selector.",
+      "A second staff role or individual staff member cannot be added while one is already configured.",
+      "The configured staff role and individual member are stored separately from Premium Ticket staff configuration.",
+
+      "When a member clicks Create Ticket, the bot creates a private thread under the configured Basic Ticket panel channel.",
+      "The ticket creator is added to the private thread.",
+      "Members belonging to the configured staff role are added individually to the private thread.",
+      "The configured individual staff member is also added to the private thread.",
+      "Staff members are deduplicated before being added.",
+      "The thread name uses ticket- followed by a sanitized, lowercase username, limited to 20 characters. If sanitization produces an empty value, the last six characters of the user's ID are used.",
+      "Each ticket is stored in the database with its guild ID, thread ID, creator ID, and a null category ID.",
+      "Basic Tickets use the shared Ticket database model but are distinguished from Premium Tickets by their null category ID.",
+      "A user cannot create another Basic Ticket while they already have an open Basic Ticket in the same server.",
+      "The ticket thread receives a support embed welcoming the creator and asking them to describe their issue.",
+      "The ticket welcome message includes a Close Ticket button.",
+      "If ticket initialization fails, the bot attempts to remove the partially created database record and delete the thread.",
+
+      "The Close Ticket button can only close an existing open Basic Ticket.",
+      "The ticket creator or a member configured as Basic Ticket staff can close the ticket.",
+      "Configured staff authorization checks both the individual staff member and membership in the configured staff role.",
+      "Premium Ticket staff configuration does not grant Basic Ticket staff authorization.",
+      "Closing a ticket posts a closure notice, locks and archives the private thread, and records the closing member and closure time in the database.",
+      "Closed Basic Tickets remain stored in the database with CLOSED status.",
+
+      "Basic Tickets use private threads rather than creating separate text channels.",
+      "The bot needs the appropriate channel and thread permissions to create, manage, and send messages in ticket threads.",
+      "Ticket creation and closure do not create moderation cases."
     ],
     example: {
-      input: "/ticket create",
-      response: "✅ Your ticket has been created: #ticket-username"
+      input: "/ticket set channel",
+      response: "✅ Basic Ticket panel created successfully in #support."
     },
+
     discordDemo: {
       color: 0x5865F2,
       author: "Quill & Ink • Support",
-      title: "🎫 Support Ticket",
-      description: "Welcome @Member!\n\nPlease describe your issue clearly and a staff member will assist you.\n\nWhen your issue has been resolved, use:\n/ticket close",
-      fields: [
-        {
-          name: "Ticket Owner",
-          value: "@Member",
-          inline: true
-        }
-      ],
-      footer: "Support Ticket",
+      title: "Support Tickets",
+      description:
+        "Need assistance? Click the button below to create a private support ticket.\n\n" +
+        "[ Create Ticket ]",
+      footer: "Basic Tickets",
       errors: [
         {
           condition: "Used outside a server",
-          response: "❌ This command can only be used inside a server."
+          response: "This command can only be used inside a server."
         },
         {
-          condition: "Tickets plugin is disabled or the guild plugin service is unavailable",
-          response: "❌ The Tickets plugin is disabled for this server."
+          condition: "Tickets plugin is disabled",
+          response: "The Tickets plugin is disabled for this server."
         },
         {
-          condition: "The bot's server member cannot be found during creation",
-          response: "❌ I couldn't find my server member."
+          condition: "Member lacks Manage Server permission",
+          response: "You need Manage Server permission to configure Basic Tickets."
         },
         {
-          condition: "The bot lacks required ticket creation permissions",
-          response: "❌ I don't have the permissions required to create tickets. I need Manage Channels, View Channel, Send Messages, and Read Message History."
+          condition: "A Basic Ticket panel already exists",
+          response: "A Basic Ticket panel is already configured in this server."
         },
         {
-          condition: "The user already has an open ticket in the channel cache",
-          response: "❌ You already have an open ticket: #ticket-username"
+          condition: "The selected channel is unavailable or lacks required permissions",
+          response: "The panel could not be created. Check the selected channel and bot permissions."
         },
         {
-          condition: "The ticket channel cannot be created",
-          response: "❌ I couldn't create your ticket. Please check that I have Manage Channels permission."
+          condition: "No Basic Ticket panel is configured",
+          response: "The Basic Ticket panel has not been configured."
         },
         {
-          condition: "The ticket channel is created but its initial message fails",
-          response: "❌ The ticket channel was created, but I couldn't initialize it. Please try again."
+          condition: "The member already has an open Basic Ticket",
+          response: "You already have an open Basic Ticket."
         },
         {
-          condition: "Close is used outside a standard text channel",
-          response: "❌ This command can only be used inside a ticket channel."
+          condition: "The ticket creator is no longer a server member",
+          response: "You must be a server member to create a ticket."
         },
         {
-          condition: "The current channel does not have a valid Quill & Ink ticket topic",
-          response: "❌ This channel is not a valid Quill & Ink ticket."
+          condition: "The ticket is no longer open or does not exist",
+          response: "This Basic Ticket is no longer open or does not exist."
         },
         {
-          condition: "The invoking member cannot be verified",
-          response: "❌ I couldn't verify your server membership."
-        },
-        {
-          condition: "The user is neither the ticket owner nor staff with Manage Channels",
-          response: "❌ Only the ticket owner or staff with Manage Channels can close this ticket."
-        },
-        {
-          condition: "The bot's server member cannot be verified during closure",
-          response: "❌ I couldn't verify my server permissions."
-        },
-        {
-          condition: "The bot lacks Manage Channels during closure",
-          response: "❌ I need Manage Channels permission to close tickets."
+          condition: "The member is neither the ticket creator nor configured Basic Ticket staff",
+          response: "Only the ticket creator or configured Basic Ticket staff can close this ticket."
         }
       ]
-    }
+    },
   },
-
   {
     name: "rob",
     description: "Attempt to rob another member by starting a private, timed robbery session with a game challenge.",

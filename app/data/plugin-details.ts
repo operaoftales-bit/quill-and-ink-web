@@ -1114,14 +1114,14 @@ export const pluginDetails: PluginDetail[] = [
         ],
         commands: [
             {
-                command: "/ticket create",
+                command: "/ticket set channel",
                 description:
-                    "Create a support ticket.",
+                    "Create a support ticket panel in the specified channel.",
             },
             {
-                command: "/ticket close",
+                command: "/ticket basic manage",
                 description:
-                    "Close an active support ticket.",
+                    "Manage roles and members for Basic Tickets.",
             },
         ],
     },

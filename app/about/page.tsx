@@ -96,7 +96,7 @@ const informationLinks = [
 export default function AboutPage() {
   return (
     <main className="relative min-h-screen overflow-hidden text-[#f4f8ff]">
-      
+
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
@@ -126,6 +126,13 @@ export default function AboutPage() {
             className="transition hover:text-[#d0b16b]"
           >
             Pricing
+          </Link>
+
+          <Link
+            href="/community"
+            className="transition hover:text-[#d0b16b]"
+          >
+            Community
           </Link>
 
           <Link

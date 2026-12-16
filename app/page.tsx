@@ -463,6 +463,7 @@ export default function Home() {
               </Link>
             </article>
 
+            
             <article className="group relative isolate overflow-hidden rounded-2xl border border-[#d0b16b]/35 bg-gradient-to-br from-[#19283a]/95 via-[#0c1e2e]/95 to-[#111b29]/95 p-5 transition duration-300 hover:border-[#d0b16b]/60 sm:p-6">
               <div
                 aria-hidden="true"
@@ -497,6 +498,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
 
       {/* Closing invitation */}
       <section className="relative px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
@@ -558,6 +560,16 @@ export default function Home() {
               >
                 Free and Premium
               </Link>
+              <span aria-hidden="true" className="text-[#d0b16b]/50">
+              ·
+            </span>
+            <Link
+              href="/community"
+              className="transition-colors hover:text-white"
+            >
+              Community Directory
+            </Link>
+
               <span aria-hidden="true" className="text-[#d0b16b]/50">
                 ·
               </span>

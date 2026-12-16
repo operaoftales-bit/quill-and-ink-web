@@ -2,11 +2,9 @@
 import { cookies } from "next/headers";
 
 const SESSION_COOKIE = "quill_ink_session";
-
 const STATE_COOKIE = "quill_ink_oauth_state";
 
 const SESSION_MAX_AGE = 60 * 60 * 24;
-
 const STATE_MAX_AGE = 60 * 10;
 
 export interface AuthorizedGuild {
@@ -21,6 +19,7 @@ export interface AuthSession {
     globalName: string | null;
     avatar: string | null;
     authorizedGuilds: AuthorizedGuild[];
+    communityGuilds?: AuthorizedGuild[];
     issuedAt: number;
 }
 
@@ -62,7 +61,6 @@ function base64UrlToBytes(value: string): Uint8Array {
         .padEnd(Math.ceil(value.length / 4) * 4, "=");
 
     const binary = atob(normalized);
-
     const bytes = new Uint8Array(binary.length);
 
     for (let index = 0; index < binary.length; index += 1) {
@@ -127,12 +125,27 @@ function encodePayload(payload: AuthSession): string {
         encodeText(JSON.stringify(payload))
     );
 }
+
+function isValidGuildList(value: unknown): value is AuthorizedGuild[] {
+    return (
+        Array.isArray(value) &&
+        value.every(
+            (guild) =>
+                typeof guild === "object" &&
+                guild !== null &&
+                typeof guild.id === "string" &&
+                typeof guild.name === "string" &&
+                (
+                    guild.icon === null ||
+                    typeof guild.icon === "string"
+                )
+        )
+    );
+}
+
 function decodePayload(value: string): AuthSession | null {
     try {
-        const decoded = decodeText(
-            base64UrlToBytes(value)
-        );
-
+        const decoded = decodeText(base64UrlToBytes(value));
         const payload = JSON.parse(decoded) as AuthSession;
 
         if (
@@ -157,19 +170,13 @@ function decodePayload(value: string): AuthSession | null {
             return null;
         }
 
+        if (!isValidGuildList(payload.authorizedGuilds)) {
+            return null;
+        }
+
         if (
-            !Array.isArray(payload.authorizedGuilds) ||
-            payload.authorizedGuilds.some(
-                (guild) =>
-                    typeof guild !== "object" ||
-                    guild === null ||
-                    typeof guild.id !== "string" ||
-                    typeof guild.name !== "string" ||
-                    (
-                        guild.icon !== null &&
-                        typeof guild.icon !== "string"
-                    )
-            )
+            payload.communityGuilds !== undefined &&
+            !isValidGuildList(payload.communityGuilds)
         ) {
             return null;
         }
@@ -181,10 +188,7 @@ function decodePayload(value: string): AuthSession | null {
 }
 
 export function createOAuthState(): string {
-    const bytes = crypto.getRandomValues(
-        new Uint8Array(32)
-    );
-
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
     return bytesToBase64Url(bytes);
 }
 
@@ -208,9 +212,7 @@ export async function consumeOAuthState(
     receivedState: string
 ): Promise<boolean> {
     const cookieStore = await cookies();
-
-    const storedState =
-        cookieStore.get(STATE_COOKIE)?.value;
+    const storedState = cookieStore.get(STATE_COOKIE)?.value;
 
     cookieStore.delete(STATE_COOKIE);
 
@@ -224,11 +226,7 @@ export async function consumeOAuthState(
 
     let difference = 0;
 
-    for (
-        let index = 0;
-        index < storedState.length;
-        index += 1
-    ) {
+    for (let index = 0; index < storedState.length; index += 1) {
         difference |=
             storedState.charCodeAt(index) ^
             receivedState.charCodeAt(index);
@@ -241,9 +239,7 @@ export async function createSession(
     session: AuthSession
 ): Promise<void> {
     const payload = encodePayload(session);
-
     const signature = await sign(payload);
-
     const value = `${payload}.${signature}`;
 
     const cookieStore = await cookies();
@@ -261,9 +257,7 @@ export async function createSession(
 
 export async function getSession(): Promise<AuthSession | null> {
     const cookieStore = await cookies();
-
-    const value =
-        cookieStore.get(SESSION_COOKIE)?.value;
+    const value = cookieStore.get(SESSION_COOKIE)?.value;
 
     if (!value) {
         return null;
@@ -278,21 +272,10 @@ export async function getSession(): Promise<AuthSession | null> {
         return null;
     }
 
-    const payload = value.slice(
-        0,
-        separatorIndex
-    );
+    const payload = value.slice(0, separatorIndex);
+    const signature = value.slice(separatorIndex + 1);
 
-    const signature = value.slice(
-        separatorIndex + 1
-    );
-
-    if (
-        !(await verifySignature(
-            payload,
-            signature
-        ))
-    ) {
+    if (!(await verifySignature(payload, signature))) {
         return null;
     }
 
@@ -303,8 +286,7 @@ export async function getSession(): Promise<AuthSession | null> {
     }
 
     const sessionAge =
-        Math.floor(Date.now() / 1000) -
-        session.issuedAt;
+        Math.floor(Date.now() / 1000) - session.issuedAt;
 
     if (
         sessionAge < 0 ||
@@ -318,7 +300,5 @@ export async function getSession(): Promise<AuthSession | null> {
 
 export async function clearSession(): Promise<void> {
     const cookieStore = await cookies();
-
     cookieStore.delete(SESSION_COOKIE);
 }
-

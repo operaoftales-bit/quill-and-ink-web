@@ -27,6 +27,7 @@ This guide focuses on the six plugin updates in scope for this release:
   Invite Tracker   `invites`        Premium
   Summon           `summon`         Premium
   Verification     `verification`   Free
+  Tickets          `tickets`        Free  =  version 2  
 
 It also documents the monthly economy-tax system, the new leaderboard
 commands, and improvements to the shared plugin infrastructure.

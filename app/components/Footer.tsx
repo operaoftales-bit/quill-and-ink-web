@@ -22,6 +22,7 @@ const footerGroups = [
   {
     title: "Community",
     links: [
+      { label: "Community Directory", href: "/community" },
       {
         label: "Support Server",
         href: "https://discord.gg/3qbKqxBJDa",

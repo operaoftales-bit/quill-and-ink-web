@@ -387,8 +387,8 @@ export const plugins: Plugin[] = [
 
     tag: "Ticket",
     commands: [
-      "/ticket create",
-      "/ticket close",
+      "/ticket set channel",
+      "/ticket basic manage",
     ]
   },
   {
