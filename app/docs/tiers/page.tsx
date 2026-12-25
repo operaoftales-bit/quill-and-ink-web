@@ -5,13 +5,7 @@ import {
   ArrowRight,
   Check,
   Crown,
-  Gem,
   HelpCircle,
-  Sparkles,
-  CreditCard,
-  Clock,
-  RefreshCw,
-  Zap,
 } from "lucide-react";
 import { categories, plugins } from "@/app/data/plugins";
 
@@ -21,38 +15,44 @@ const premiumPlugins = plugins.filter((plugin) => plugin.tier === "Premium");
 function PluginGroup({
   title,
   items,
+  accent,
 }: {
   title: string;
   items: typeof plugins;
+  accent: "basic" | "premium";
 }) {
   if (items.length === 0) return null;
 
-  return (
-    <section className="mt-8">
-      <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
-        {title}
-      </h3>
+  const titleColor =
+    accent === "basic" ? "text-cyan-100" : "text-amber-100";
 
-      <div className="grid gap-3 sm:grid-cols-2">
+  return (
+    <section className="mt-9">
+      <h4 className={`mb-3 text-base font-semibold ${titleColor}`}>
+        {title}
+      </h4>
+
+      <div>
         {items.map((plugin) => (
           <div
             key={plugin.id}
-            className="rounded-xl border border-white/10 bg-white/[0.025] p-4 transition hover:border-cyan-200/20"
+            className="group flex flex-col gap-2 border-b border-white/[0.06] py-4 transition-colors duration-500 hover:bg-white/[0.018] sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-3"
           >
-            <div className="flex items-center justify-between gap-3">
-              <h4 className="font-medium text-white">{plugin.name}</h4>
-
-              {plugin.status === "unavailable" && (
-                <span className="rounded-full bg-amber-200/10 px-2 py-1 text-[10px] text-amber-200">
-                  Unavailable
-                </span>
+            <div className="min-w-0">
+              <h5 className="font-medium text-white/90 transition-colors duration-500 group-hover:text-white">
+                {plugin.name}
+              </h5>
+              {plugin.description && (
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-white/55">
+                  {plugin.description}
+                </p>
               )}
             </div>
 
-            {plugin.description && (
-              <p className="mt-2 text-sm leading-6 text-slate-400">
-                {plugin.description}
-              </p>
+            {plugin.status === "unavailable" && (
+              <span className="shrink-0 self-start text-xs text-amber-200/85">
+                Currently unavailable
+              </span>
             )}
           </div>
         ))}
@@ -65,27 +65,63 @@ const purchaseSteps = [
   {
     number: "01",
     title: "Open your Discord server",
-    description:
-      "Go to the server where you want to unlock Premium access.",
+    description: "Go to the server where you want Premium.",
   },
   {
     number: "02",
     title: "Run /setup",
-    description:
-      "Use the /setup command to open your Quill & Ink server dashboard.",
+    description: "Open your Quill & Ink server dashboard.",
   },
   {
     number: "03",
     title: "Choose Premium",
-    description:
-      "Find and press the Premium button in your dashboard. This will generate your checkout page.",
+    description: "Select Premium to generate your checkout link.",
   },
   {
     number: "04",
-    title: "Complete your payment",
-    description:
-      "Follow the checkout link and complete the ₹ / ~$4 payment.",
+    title: "Complete payment",
+    description: "Pay ₹350 (approximately $4) for 30 days.",
   },
+];
+
+const questions = [
+  {
+    question: "Are global systems part of Basic or Premium?",
+    answer:
+      "No. Global Collaboration and InkBank are separate systems and are not assigned to either tier.",
+  },
+  {
+    question: "Do I need Premium to use Quill & Ink?",
+    answer:
+      "No. Basic plugins are available without a Premium subscription. Premium is only needed for plugins assigned to that tier.",
+  },
+  {
+    question: "Does Premium automatically renew?",
+    answer:
+      "No. Your payment covers 30 days, with no automatic renewal or recurring charges.",
+  },
+  {
+    question: "How long does Premium activation take?",
+    answer:
+      "After successful payment, Premium is usually activated in less than two seconds.",
+  },
+  {
+    question: "Can the plugin list change?",
+    answer:
+      "Yes. Plugins may be added, moved between tiers, or become unavailable. This catalogue reflects the current website data.",
+  },
+];
+
+const basicBenefits = [
+  "Community features",
+  "Economy and progression",
+  "Everyday moderation tools",
+];
+
+const premiumBenefits = [
+  "Premium community features",
+  "Additional games and experiences",
+  "Advanced server tools",
 ];
 
 export default function TiersPage() {
@@ -94,463 +130,365 @@ export default function TiersPage() {
 
   return (
     <main className="min-h-screen text-white">
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-8 sm:px-8 sm:pt-10 lg:px-10">
         <Link
           href="/docs"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-cyan-200/70 transition hover:text-cyan-200"
+          className="group inline-flex min-h-11 items-center gap-3 px-3 py-2 text-sm text-white/55 transition-colors duration-700 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft
+            size={16}
+            className="transition-transform duration-700 group-hover:-translate-x-1"
+          />
           Back to documentation
         </Link>
 
-        {/* Hero */}
-        <header className="relative overflow-hidden rounded-3xl border border-cyan-200/10 bg-gradient-to-br from-[#12364a] via-[#0b2639] to-[#091a2a] p-7 sm:p-12">
-          <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-200/5 px-3 py-1.5 text-xs font-medium text-cyan-200">
-              <Gem size={14} />
-              Plans & access
+        <header className="mt-16 max-w-4xl sm:mt-20">
+          <h1 className="font-serif text-4xl leading-[1.12] text-white sm:text-5xl lg:text-6xl">
+            The right tools for
+            <span className="block text-white/75">
+              your community
             </span>
+          </h1>
 
-            <h1 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">
-              The right tools for{" "}
-              <span className="text-cyan-200">your community.</span>
-            </h1>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-white/60 sm:text-lg">
+            Start with the essentials and unlock more tools as your
+            community grows.
+          </p>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              Quill & Ink offers two plugin tiers. Start with Basic, explore
-              what your server needs, and unlock Premium plugins when you're
-              ready for more.
-            </p>
-
-            <a
-              href="#compare"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-cyan-200 px-5 py-3 text-sm font-semibold text-[#061525] transition hover:bg-cyan-100"
-            >
-              Compare the tiers
-              <ArrowRight size={16} />
-            </a>
-          </div>
+          <Link
+            href="#compare"
+            className="group mt-8 inline-flex min-h-11 items-center gap-3 border-b border-cyan-200/40 pb-2 text-sm font-medium text-cyan-100 transition-colors duration-700 hover:border-cyan-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
+          >
+            Compare the tiers
+            <ArrowRight
+              size={16}
+              className="transition-transform duration-700 group-hover:translate-x-1"
+            />
+          </Link>
         </header>
 
-        {/* Tier comparison */}
-        <section id="compare" className="mt-16 scroll-mt-24">
-          <div className="mb-8">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-              Understanding access
-            </span>
-
-            <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
+        <section id="compare" className="mt-24 scroll-mt-24 sm:mt-28">
+          <div className="max-w-3xl">
+            <h2 className="font-serif text-3xl text-white sm:text-4xl">
               Two ways to build your server
             </h2>
-
-            <p className="mt-4 max-w-3xl leading-8 text-slate-400">
-              The difference between Basic and Premium is the plugins you can
-              use. Your server can begin with Basic features and add Premium
-              access whenever it needs those extra tools.
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
+              Both tiers offer tools to help your community. The difference
+              is which plugins your server can access.
             </p>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-2">
-            {/* Basic */}
-            <div className="rounded-2xl border border-cyan-200/15 bg-gradient-to-br from-cyan-200/[0.07] to-transparent p-6 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-200/10 text-cyan-200">
-                <Sparkles size={23} />
-              </div>
+          <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <section className="relative border-t-2 border-cyan-200/65 bg-[#0b1b2b]/55 px-6 py-8 sm:px-8">
+              <h3 className="font-serif text-3xl text-cyan-100">
+                Basic
+              </h3>
 
-              <h3 className="mt-5 font-serif text-2xl">Basic</h3>
-
-              <p className="mt-3 leading-7 text-slate-400">
-                The starting point for your community. Basic gives you access
-                to a wide range of everyday community, economy, and moderation
-                plugins.
+              <p className="mt-5 max-w-md text-sm leading-7 text-white/60">
+                Essential tools for community engagement, progression,
+                economy, and moderation.
               </p>
 
-              <div className="mt-6 flex items-baseline gap-2">
-                <span className="text-3xl font-semibold text-white">
+              <div className="mt-9 flex items-end gap-3">
+                <span className="font-serif text-5xl tabular-nums text-cyan-100">
                   {basicCount}
                 </span>
-
-                <span className="text-sm text-slate-400">
-                  Basic plugins currently listed
+                <span className="pb-1 text-sm text-white/50">
+                  Basic plugins
                 </span>
               </div>
 
-              <div className="mt-6 space-y-3 text-sm text-slate-300">
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-cyan-200" />
-                  Community features
-                </p>
-
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-cyan-200" />
-                  Economy and progression
-                </p>
-
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-cyan-200" />
-                  Everyday moderation tools
-                </p>
+              <div className="mt-8 border-t border-cyan-100/10 pt-6">
+                <ul className="space-y-4">
+                  {basicBenefits.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 text-sm text-white/75"
+                    >
+                      <Check size={16} className="shrink-0 text-cyan-200" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </section>
 
-            {/* Premium */}
-            <div className="rounded-2xl border border-amber-200/20 bg-gradient-to-br from-amber-200/[0.07] to-transparent p-6 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200/20 bg-amber-200/10 text-amber-200">
-                <Crown size={23} />
+            <section className="relative border-t-2 border-amber-200/80 bg-[#171a21]/65 px-6 py-8 sm:px-8">
+              <div className="flex items-center gap-3">
+                <Crown size={22} className="text-amber-200" />
+                <h3 className="font-serif text-3xl text-amber-100">
+                  Premium
+                </h3>
               </div>
 
-              <h3 className="mt-5 font-serif text-2xl">Premium</h3>
-
-              <p className="mt-3 leading-7 text-slate-400">
-                For communities that want additional tools. Premium unlocks
-                the plugins marked as Premium in our Explore catalogue.
+              <p className="mt-5 max-w-md text-sm leading-7 text-white/60">
+                More experiences and advanced tools for communities
+                that want to expand what their server can do.
               </p>
 
-              <div className="mt-6 flex items-baseline gap-2">
-                <span className="text-3xl font-semibold text-white">
+              <div className="mt-9 flex items-end gap-3">
+                <span className="font-serif text-5xl tabular-nums text-amber-100">
                   {premiumCount}
                 </span>
-
-                <span className="text-sm text-slate-400">
-                  Premium plugins currently listed
+                <span className="pb-1 text-sm text-white/50">
+                  Premium plugins
                 </span>
               </div>
 
-              <div className="mt-6 space-y-3 text-sm text-slate-300">
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-amber-200" />
-                  Premium community features
-                </p>
-
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-amber-200" />
-                  Additional games and experiences
-                </p>
-
-                <p className="flex items-start gap-2">
-                  <Check size={17} className="mt-0.5 shrink-0 text-amber-200" />
-                  Advanced tools for your server
-                </p>
+              <div className="mt-8 border-t border-amber-100/15 pt-6">
+                <ul className="space-y-4">
+                  {premiumBenefits.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 text-sm text-white/75"
+                    >
+                      <Check size={16} className="shrink-0 text-amber-200" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <p className="mt-6 text-xs leading-6 text-amber-100/60">
-                Premium access is required for Premium-tier plugins.
+              <p className="mt-7 text-xs leading-6 text-amber-100/70">
+                Requires an active Premium subscription.
               </p>
-            </div>
+            </section>
           </div>
+
+          <p className="mt-6 text-sm leading-6 text-white/45">
+            Global Collaboration and InkBank are separate global systems,
+            available independently of these plugin tiers.
+          </p>
         </section>
 
-        {/* Premium pricing */}
-        <section id="premium-purchase" className="mt-20 scroll-mt-24">
-          <div className="mb-8">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
-              Getting Premium
-            </span>
+        <section id="premium-purchase" className="mt-28 scroll-mt-24 sm:mt-32">
+          <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+            <div>
+              <h2 className="max-w-2xl font-serif text-3xl text-white sm:text-4xl">
+                Give your community more
+              </h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white/55 sm:text-base">
+                Unlock Premium-tier plugins directly through your Discord
+                server. No separate account is needed.
+              </p>
+            </div>
 
-            <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
-              Unlock more for your community.
-            </h2>
-
-            <p className="mt-4 max-w-3xl leading-8 text-slate-400">
-              Ready to unlock Premium? You can purchase it directly through
-              your Discord server. No complicated setup or separate account
-              is needed.
-            </p>
+            <div className="flex items-center justify-between gap-5 border-y border-amber-200/20 py-6 lg:justify-end lg:border-y-0 lg:py-0">
+              <div>
+                <p className="text-sm text-white/50">
+                  One-time payment · 30 days
+                </p>
+                <p className="mt-2 font-serif text-4xl tabular-nums text-amber-100 sm:text-5xl">
+                  ₹350
+                </p>
+                <p className="mt-2 text-xs text-white/45">
+                  Approximately $4
+                </p>
+              </div>
+              <Crown
+                size={34}
+                strokeWidth={1.2}
+                className="text-amber-200/65"
+              />
+            </div>
           </div>
 
-          {/* Price card */}
-          <div className="relative overflow-hidden rounded-3xl border border-amber-200/20 bg-gradient-to-br from-[#342d25] via-[#1e2932] to-[#0b2030] p-7 sm:p-10">
-           
-            <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="mt-12 border-y border-white/[0.08]">
+            <div className="grid gap-8 py-8 md:grid-cols-2 md:gap-12">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/10 px-3 py-1.5 text-xs font-medium text-amber-200">
-                  <Crown size={14} />
-                  Premium access
-                </div>
-
-                <h3 className="mt-5 font-serif text-3xl sm:text-4xl">
-                  One payment. 30 days.
+                <h3 className="font-serif text-xl text-white">
+                  One payment for 30 days
                 </h3>
-
-                <p className="mt-3 max-w-xl leading-7 text-slate-300">
-                  Get access to Premium-tier plugins for 30 days from the
-                  moment your payment succeeds.
+                <p className="mt-3 max-w-md text-sm leading-7 text-white/50">
+                  Premium access lasts for 30 days from successful payment.
                 </p>
-
-                <div className="mt-6 flex flex-wrap gap-5 text-sm text-slate-300">
-                  <span className="flex items-center gap-2">
-                    <Clock size={16} className="text-amber-200" />
-                    30 days of access
-                  </span>
-
-                  <span className="flex items-center gap-2">
-                    <RefreshCw size={16} className="text-amber-200" />
-                    Manual renewal
-                  </span>
-                </div>
               </div>
-
-              <div className="relative rounded-2xl border border-amber-200/15 bg-black/20 p-6 text-center md:min-w-52">
-                <p className="text-sm text-amber-100/60">
-                  One-time payment
-                </p>
-
-                <p className="mt-2 text-5xl font-semibold text-white">
-                  ₹350 / ~$4
-                </p>
-
-                <p className="mt-2 text-sm text-slate-400">
-                  for 30 days
+              <div className="md:border-l md:border-white/[0.08] md:pl-10">
+                <h3 className="font-serif text-xl text-white">
+                  No automatic renewal
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-7 text-white/50">
+                  You decide whether to purchase another period when your
+                  access expires. There are no recurring charges.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Purchase steps */}
-          <div className="mt-12">
-            <h3 className="font-serif text-2xl">
+          <div className="mt-14">
+            <h3 className="font-serif text-2xl text-white">
               How to purchase Premium
             </h3>
 
-            <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-              Follow these four steps to unlock Premium for your server.
-            </p>
-
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            <ol className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
               {purchaseSteps.map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6"
-                >
-                  <span className="text-xs font-semibold tracking-widest text-amber-200">
-                    STEP {step.number}
+                <li key={step.number}>
+                  <span className="font-mono text-xs text-amber-200/80">
+                    {step.number}
                   </span>
-
-                  <h4 className="mt-3 font-serif text-xl">
+                  <h4 className="mt-4 font-medium text-white">
                     {step.title}
                   </h4>
-
-                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                  <p className="mt-2 text-sm leading-7 text-white/50">
                     {step.description}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
-          {/* Activation */}
-          <div className="mt-8 rounded-2xl border border-cyan-200/15 bg-cyan-200/[0.04] p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <Zap size={22} className="text-cyan-200" />
-
-              <h3 className="font-serif text-xl">
-                Premium activates automatically
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <section className="border-l border-cyan-200/45 pl-5">
+              <h3 className="font-serif text-xl text-white">
+                Automatic activation
               </h3>
-            </div>
+              <p className="mt-3 text-sm leading-7 text-white/55">
+                After successful payment, Quill &amp; Ink automatically
+                activates Premium for your server, usually in less than
+                two seconds.
+              </p>
+            </section>
 
-            <p className="mt-4 leading-7 text-slate-300">
-              Once your payment is successful, Quill & Ink automatically
-              unlocks Premium for your server. This usually happens in less
-              than two seconds, so you can start using your Premium features
-              almost immediately.
-            </p>
-          </div>
-
-          {/* Non-recurring payment */}
-          <div className="mt-5 rounded-2xl border border-amber-200/15 bg-amber-200/[0.04] p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <CreditCard size={22} className="text-amber-200" />
-
-              <h3 className="font-serif text-xl">
-                No automatic renewals or recurring charges
+            <section className="border-l border-amber-200/50 pl-5">
+              <h3 className="font-serif text-xl text-white">
+                No recurring charges
               </h3>
-            </div>
-
-            <p className="mt-4 leading-7 text-slate-300">
-              Your Premium purchase is a one-time payment for 30 days. It
-              will not automatically renew, and you will not be charged again
-              when the access period ends.
-            </p>
-
-            <p className="mt-3 leading-7 text-slate-400">
-              When your Premium access expires, you can simply repeat the
-              purchase process whenever you want another 30 days.
-            </p>
+              <p className="mt-3 text-sm leading-7 text-white/55">
+                Your purchase covers 30 days. When access expires, you can
+                purchase another period whenever you choose.
+              </p>
+            </section>
           </div>
         </section>
 
-        {/* Plugin breakdown */}
-        <section className="mt-20">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-            The full breakdown
-          </span>
+        <section className="mt-28 sm:mt-32">
+          <div className="max-w-3xl">
+            <h2 className="font-serif text-3xl text-white sm:text-4xl">
+              The plugin catalogue
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-white/55 sm:text-base">
+              Browse the plugins available in each tier, organised by
+              category.
+            </p>
+          </div>
 
-          <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
-            Which plugins belong to each tier?
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-8 text-slate-400">
-            Here's the current plugin list, organised by category. These lists
-            are taken directly from the website's plugin catalogue.
-          </p>
-
-          {/* Basic plugins */}
-          <div className="mt-10">
-            <div className="flex items-center gap-3">
-              <Sparkles className="text-cyan-200" size={21} />
-
-              <h3 className="font-serif text-2xl">
+          <div className="mt-14">
+            <div className="flex items-center justify-between gap-4 border-b border-cyan-200/25 pb-5">
+              <h3 className="font-serif text-2xl text-cyan-100">
                 Basic plugins
               </h3>
+              <span className="font-serif text-3xl tabular-nums text-cyan-100/80">
+                {basicCount}
+              </span>
             </div>
 
             {categories
               .filter((category) => category.id !== "global")
-              .map((category) => {
-                const items = basicPlugins.filter(
-                  (plugin) => plugin.category === category.id
-                );
-
-                return (
-                  <PluginGroup
-                    key={category.id}
-                    title={category.name}
-                    items={items}
-                  />
-                );
-              })}
+              .map((category) => (
+                <PluginGroup
+                  key={category.id}
+                  title={category.name}
+                  accent="basic"
+                  items={basicPlugins.filter(
+                    (plugin) => plugin.category === category.id
+                  )}
+                />
+              ))}
           </div>
 
-          <div className="my-12 border-t border-white/10" />
-
-          {/* Premium plugins */}
-          <div>
-            <div className="flex items-center gap-3">
-              <Crown className="text-amber-200" size={21} />
-
-              <h3 className="font-serif text-2xl">
-                Premium plugins
-              </h3>
+          <div className="mt-16">
+            <div className="flex items-center justify-between gap-4 border-b border-amber-200/25 pb-5">
+              <div className="flex items-center gap-3">
+                <Crown size={19} className="text-amber-200" />
+                <h3 className="font-serif text-2xl text-amber-100">
+                  Premium plugins
+                </h3>
+              </div>
+              <span className="font-serif text-3xl tabular-nums text-amber-100/80">
+                {premiumCount}
+              </span>
             </div>
 
             {categories
               .filter((category) => category.id !== "global")
-              .map((category) => {
-                const items = premiumPlugins.filter(
-                  (plugin) => plugin.category === category.id
-                );
-
-                return (
-                  <PluginGroup
-                    key={category.id}
-                    title={category.name}
-                    items={items}
-                  />
-                );
-              })}
+              .map((category) => (
+                <PluginGroup
+                  key={category.id}
+                  title={category.name}
+                  accent="premium"
+                  items={premiumPlugins.filter(
+                    (plugin) => plugin.category === category.id
+                  )}
+                />
+              ))}
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="mt-20 rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
+        <section className="mt-28 border-t border-white/[0.08] pt-12 sm:mt-32">
           <div className="flex items-center gap-3">
-            <HelpCircle size={21} className="text-cyan-200" />
-
-            <h2 className="font-serif text-2xl">
-              A few things to remember
+            <HelpCircle size={19} className="text-cyan-200/75" />
+            <h2 className="font-serif text-2xl text-white sm:text-3xl">
+              Frequently asked questions
             </h2>
           </div>
 
-          <div className="mt-7 space-y-6">
-            <div>
-              <h3 className="font-medium text-white">
-                Are global systems part of Basic or Premium?
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-400">
-                No. Global Collaboration and InkBank are separate global
-                systems, not plugins assigned to either tier.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium text-white">
-                Do I need Premium to use Quill & Ink?
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-400">
-                No. You can use the Basic plugins without Premium. You only
-                need Premium access for the plugins assigned to that tier.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium text-white">
-                Does Premium automatically renew?
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-400">
-                No. Premium is non-recurring. You pay once for 30 days and
-                decide yourself whether you want to purchase another period.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium text-white">
-                How long does Premium activation take?
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-400">
-                After successful payment, Premium is usually unlocked in less
-                than two seconds.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-medium text-white">
-                Can the plugin list change?
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-400">
-                Yes. New plugins may be introduced, and existing plugins may
-                change tiers or availability. The catalogue above reflects
-                the current website data.
-              </p>
-            </div>
+          <div className="mt-8">
+            {questions.map((item, index) => (
+              <div
+                key={item.question}
+                className="grid gap-3 border-b border-white/[0.07] py-6 sm:grid-cols-[2rem_1fr] sm:gap-5"
+              >
+                <span className="pt-0.5 font-mono text-xs text-white/30">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-medium text-white/90">
+                    {item.question}
+                  </h3>
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-white/55">
+                    {item.answer}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Next steps */}
-        <section className="mt-16 rounded-3xl border border-cyan-200/10 bg-gradient-to-br from-[#103044] to-[#091c2c] p-7 sm:p-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-            Keep exploring
-          </span>
+        <section className="mt-24 border-t border-white/[0.08] pt-10 sm:mt-28">
+          <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-serif text-2xl text-white sm:text-3xl">
+                Find what your community needs
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">
+                Explore the plugins, read their descriptions, and find the
+                right tools for your server.
+              </p>
+            </div>
 
-          <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
-            Find the features your community needs.
-          </h2>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/explore"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-cyan-200 px-5 py-3 text-sm font-semibold text-[#061525] transition-[transform,background-color] duration-700 ease-in-out hover:-translate-y-0.5 hover:bg-cyan-100 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061525]"
+              >
+                Explore plugins
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-700 group-hover:translate-x-1"
+                />
+              </Link>
 
-          <p className="mt-4 max-w-2xl leading-8 text-slate-300">
-            Take a closer look at the plugins, read their individual
-            descriptions, and decide what works best for your server.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/explore"
-              className="inline-flex items-center gap-2 rounded-xl bg-cyan-200 px-5 py-3 text-sm font-semibold text-[#061525] transition hover:bg-cyan-100"
-            >
-              Explore plugins
-              <ArrowRight size={16} />
-            </Link>
-
-            <Link
-              href="/docs/commands"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-white transition hover:border-cyan-200/30 hover:text-cyan-200"
-            >
-              Read the command guide
-              <ArrowRight size={16} />
-            </Link>
+              <Link
+                href="/docs/commands"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-lg border border-white/15 px-5 py-3 text-sm text-white/70 transition-[transform,color,border-color,background-color] duration-700 ease-in-out hover:-translate-y-0.5 hover:border-cyan-200/35 hover:bg-white/[0.04] hover:text-cyan-100 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
+              >
+                Read the command guide
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-700 group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
           </div>
         </section>
       </div>

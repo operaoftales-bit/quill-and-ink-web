@@ -5968,4 +5968,120 @@ export const commandKnowledge: CommandKnowledge[] = [
     }
   },
 
+{
+  name: "community",
+  description: "Manage your server's Community Network listing.",
+  usage: "/community add [invite_url]\n/community view",
+  category: "Community",
+
+  details: [
+    "A global slash command available inside Discord servers.",
+    "Not a plugin and does not require a Basic or Premium subscription.",
+    "Can only be used inside a Discord server.",
+    "Only the server owner, Administrators, or members with Manage Server permission can use it.",
+    "Has two subcommands: add and view.",
+    "/community add submits the server to the Quill & Ink Community Network for review.",
+    "Automatically attempts to create a permanent Discord invite for the server.",
+    "If automatic invite creation fails, a valid HTTPS Discord invite can be supplied using the optional invite_url option.",
+    "The bot needs Create Instant Invite permission in an eligible text channel to create an invite automatically.",
+    "The submitted application includes the server name, icon, banner, description, member count, invite URL, and submitting user's Discord ID.",
+    "New applications and resubmissions are sent to the Global Owner for review through a direct message.",
+    "The submitting user receives confirmation of the application outcome and its current status.",
+    "Submitting again while an application is pending does not create another application.",
+    "Servers that are already approved cannot create duplicate applications.",
+    "A rejected application can be submitted again for review.",
+    "/community view displays the latest application information, including server name, member count at submission, status, submission date, and review note when available.",
+    "Application statuses include PENDING, APPROVED, and REJECTED.",
+    "Responses are ephemeral and visible only to the command user."
+  ],
+
+  example: {
+    input: "/community add",
+    response:
+      "✅ Your server snapshot has been submitted for review.\n\n" +
+      "**Server:** Example Community\n" +
+      "**Members:** 1,250\n" +
+      "**Status:** PENDING\n\n" +
+      "Manage your listing on the Community Network.\n\n" +
+      "📨 The Global Owner has been notified."
+  },
+
+  discordDemo: {
+    color: 0xC9A227,
+    author: "QUILL & INK  •  COMMUNITY NETWORK",
+    title: "📬 Community Application Submitted",
+    description:
+      "Your server snapshot has been submitted for review.",
+
+    fields: [
+      {
+        name: "🏠 Server",
+        value: "Example Community",
+        inline: true
+      },
+      {
+        name: "👥 Members",
+        value: "1,250",
+        inline: true
+      },
+      {
+        name: "📋 Status",
+        value: "⏳ Awaiting review",
+        inline: true
+      },
+      {
+        name: "🔗 Manage Listing",
+        value: "[Open Community Network](https://quill-and-ink-web.vercel.app/community)",
+        inline: false
+      }
+    ],
+
+    footer: "The Global Owner has been notified.",
+
+    errors: [
+      {
+        condition: "Used outside a server",
+        response:
+          "❌ This command must be used inside a server."
+      },
+      {
+        condition: "Insufficient permissions",
+        response:
+          "❌ Only the server owner, Administrators, or members with Manage Server permission can manage this listing."
+      },
+      {
+        condition: "Invalid invite URL",
+        response:
+          "❌ That doesn't look like a valid Discord invite. Use an HTTPS discord.gg or discord.com/invite link."
+      },
+      {
+        condition: "Automatic invite creation failed and no manual invite was provided",
+        response:
+          "❌ I couldn't create a server invite. Please provide an invite using /community add invite_url:. Alternatively, give me the Create Instant Invite permission in a text channel and try again."
+      },
+      {
+        condition: "Application already pending",
+        response:
+          "⏳ Your server already has an application awaiting review."
+      },
+      {
+        condition: "Server already approved",
+        response:
+          "✅ Your server is already approved for the Community Network."
+      },
+      {
+        condition: "No existing application when using view",
+        response:
+          "You haven't submitted your server yet.\n\nUse /community add to apply."
+      },
+      {
+        condition: "Unexpected processing error",
+        response:
+          "❌ Something went wrong while processing your Community Network request. Please try again later."
+      }
+    ]
+  }
+},
+
+
 ];

@@ -79,7 +79,8 @@ const discordComponentEmbed = {
         items: [
           {
             media: { url: PREVIEW_URL },
-            description: "Quill & Ink — Built for communities. Made for stories.",
+            description:
+              "Quill & Ink — Built for communities. Made for stories.",
           },
         ],
       },

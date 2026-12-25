@@ -1,22 +1,11 @@
 
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  Compass,
-  MessageCircle,
-  Puzzle,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const steps = [
   {
     number: "01",
     title: "Add Quill & Ink to your server",
-    icon: Bot,
     description:
       "Start by inviting Quill & Ink to your Discord server through the official website.",
     details: [
@@ -30,7 +19,6 @@ const steps = [
   {
     number: "02",
     title: "Check the bot's permissions",
-    icon: ShieldCheck,
     description:
       "Quill & Ink needs the right permissions to perform its tasks. Without them, some features may not work as expected.",
     details: [
@@ -44,7 +32,6 @@ const steps = [
   {
     number: "03",
     title: "Explore the available plugins",
-    icon: Puzzle,
     description:
       "You don't need to use every feature. Start with the plugins that suit your community.",
     details: [
@@ -54,15 +41,11 @@ const steps = [
       "Set up the features you actually want to use.",
     ],
     note: "Some features may need additional configuration before they are ready to use.",
-    link: {
-      label: "Explore plugins",
-      href: "/explore",
-    },
+    link: { label: "Explore plugins", href: "/explore" },
   },
   {
     number: "04",
     title: "Learn how commands work",
-    icon: MessageCircle,
     description:
       "Commands are how you interact with Quill & Ink. Discord will show command options and descriptions as you use them.",
     details: [
@@ -72,15 +55,11 @@ const steps = [
       "Submit the command and follow the response.",
     ],
     note: "A command may only be available to members with the required server permissions.",
-    link: {
-      label: "Read the commands guide",
-      href: "/docs/commands",
-    },
+    link: { label: "Read the commands guide", href: "/docs/commands" },
   },
   {
     number: "05",
     title: "Make yourself at home",
-    icon: Sparkles,
     description:
       "Once the basics are ready, explore the wider Quill & Ink experience and make it your own.",
     details: [
@@ -100,59 +79,79 @@ const toc = [
   { id: "next-steps", label: "Where to go next" },
 ];
 
+const nextGuides = [
+  {
+    title: "Command guide",
+    description: "Learn how to use commands.",
+    href: "/docs/commands",
+  },
+  {
+    title: "Basic & Premium",
+    description: "Understand the available tiers.",
+    href: "/docs/tiers",
+  },
+  {
+    title: "Global Collaboration",
+    description: "Learn about connecting servers.",
+    href: "/docs/collaboration",
+  },
+  {
+    title: "InkBank",
+    description: "Understand your server's reserve.",
+    href: "/docs/inkbank",
+  },
+];
+
 export default function GettingStartedPage() {
   return (
     <main className="min-h-screen text-white">
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 lg:px-10">
         <Link
           href="/docs"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-cyan-200/70 transition hover:text-cyan-200"
+          className="group mb-12 inline-flex min-h-11 items-center gap-3 rounded-lg px-4 py-2.5 text-sm text-white/60 transition-colors duration-300 hover:bg-white/[0.045] hover:text-cyan-200 active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft
+            size={16}
+            className="transition-transform duration-300 group-hover:-translate-x-1"
+          />
           Back to documentation
         </Link>
 
-        <header className="relative overflow-hidden rounded-3xl border border-cyan-300/10 bg-gradient-to-br from-[#103044] via-[#0b2437] to-[#091a2a] p-7 sm:p-12">
-          <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-200/5 px-3 py-1.5 text-xs font-medium text-cyan-200">
-              <Compass size={14} />
-              Getting started
-            </span>
+        <header className="max-w-3xl">
+          <h1 className="font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
+            Getting started
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-white/60 sm:text-lg">
+            New around here? No worries. We'll walk you through the basics,
+            from inviting the bot to discovering the features that make your
+            community feel like home.
+          </p>
 
-            <h1 className="mt-6 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
-              Your journey with{" "}
-              <span className="text-cyan-200">Quill & Ink</span> begins here.
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              New around here? No worries. We'll walk you through the basics,
-              from inviting the bot to discovering the features that make your
-              community feel like home.
-            </p>
-
-            <a
-              href="#getting-started"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-cyan-200 px-5 py-3 text-sm font-semibold text-[#061525] transition hover:bg-cyan-100"
-            >
-              Let's get started
-              <ArrowRight size={16} />
-            </a>
-          </div>
+          <a
+            href="#getting-started"
+            className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-cyan-200 px-5 py-3 text-sm font-semibold text-[#061525] transition-colors duration-300 hover:bg-cyan-100 active:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061525]"
+          >
+            Let's get started
+            <ArrowRight
+              size={16}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
         </header>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <div className="mt-16 grid gap-12 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <p className="mb-4 text-sm font-semibold text-white/75">
                 On this page
               </p>
 
-              <nav className="space-y-2 border-l border-white/10">
+              <nav className="space-y-1">
                 {toc.map((item) => (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className="block border-l border-transparent py-2 pl-4 text-sm text-slate-400 transition hover:border-cyan-200 hover:text-cyan-200"
+                    className="block rounded-lg px-3 py-2.5 text-sm text-white/50 transition-colors duration-300 hover:bg-white/[0.04] hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
                   >
                     {item.label}
                   </a>
@@ -161,111 +160,97 @@ export default function GettingStartedPage() {
             </div>
           </aside>
 
-          <article className="min-w-0">
+          <article className="min-w-0 max-w-4xl">
             <section id="before-starting" className="scroll-mt-24">
               <h2 className="font-serif text-2xl sm:text-3xl">
                 Before you begin
               </h2>
-              <p className="mt-4 max-w-3xl leading-8 text-slate-300">
+
+              <p className="mt-4 max-w-3xl leading-8 text-white/60">
                 You only need a Discord server and permission to manage it.
                 It's also helpful to have an idea of what you want Quill & Ink
                 to do for your community. You can always explore more features
                 later.
               </p>
 
-              <div className="mt-6 rounded-2xl border border-cyan-200/10 bg-cyan-200/[0.04] p-5">
-                <div className="flex gap-3">
-                  <CheckCircle2 className="mt-0.5 shrink-0 text-cyan-200" size={20} />
-                  <div>
-                    <h3 className="font-medium text-white">
-                      A little preparation goes a long way
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-400">
-                      Make sure you can manage your server's roles, channels,
-                      and integrations. You may need these when configuring
-                      individual features.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <p className="mt-5 border-l-2 border-cyan-200/50 py-1 pl-4 text-sm leading-7 text-white/55">
+                <span className="font-medium text-cyan-200">
+                  A little preparation goes a long way.
+                </span>{" "}
+                Make sure you can manage your server's roles, channels, and
+                integrations. You may need these when configuring individual
+                features.
+              </p>
             </section>
 
             <section id="getting-started" className="mt-16 scroll-mt-24">
               <div className="mb-8">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-                  The walkthrough
-                </span>
-                <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
+                <h2 className="font-serif text-2xl sm:text-3xl">
                   Your first five steps
                 </h2>
-                <p className="mt-4 leading-8 text-slate-400">
+                <p className="mt-4 leading-8 text-white/50">
                   Take your time. There's no need to configure everything at
                   once.
                 </p>
               </div>
 
-              <div className="space-y-5">
-                {steps.map((step) => {
-                  const Icon = step.icon;
+              <div className="border-y border-white/10">
+                {steps.map((step) => (
+                  <section
+                    key={step.number}
+                    className="border-b border-white/[0.08] py-8 last:border-b-0 sm:py-9"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-6">
+                      <p className="font-serif text-3xl tabular-nums text-cyan-200/65">
+                        {step.number}
+                      </p>
 
-                  return (
-                    <section
-                      key={step.number}
-                      className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-cyan-200/20 sm:p-7"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-200/15 bg-cyan-200/[0.07] text-cyan-200">
-                          <Icon size={21} />
-                        </div>
+                      <div className="min-w-0">
+                        <h3 className="font-serif text-xl text-white sm:text-2xl">
+                          {step.title}
+                        </h3>
 
-                        <div className="min-w-0 flex-1">
-                          <span className="text-xs font-semibold tracking-widest text-cyan-200/60">
-                            STEP {step.number}
-                          </span>
-                          <h3 className="mt-1 font-serif text-xl text-white sm:text-2xl">
-                            {step.title}
-                          </h3>
-                          <p className="mt-3 leading-7 text-slate-400">
-                            {step.description}
-                          </p>
+                        <p className="mt-3 leading-7 text-white/55">
+                          {step.description}
+                        </p>
 
-                          <ol className="mt-5 space-y-3">
-                            {step.details.map((detail, index) => (
-                              <li
-                                key={index}
-                                className="flex items-start gap-3 text-sm leading-7 text-slate-300"
-                              >
-                                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-xs text-cyan-200">
-                                  {index + 1}
-                                </span>
-                                {detail}
-                              </li>
-                            ))}
-                          </ol>
-
-                          <div className="mt-5 rounded-xl border border-amber-200/10 bg-amber-200/[0.04] px-4 py-3">
-                            <p className="text-sm leading-6 text-amber-100/75">
-                              <span className="font-semibold text-amber-200">
-                                Good to know:
-                              </span>{" "}
-                              {step.note}
-                            </p>
-                          </div>
-
-                          {step.link && (
-                            <Link
-                              href={step.link.href}
-                              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-200 transition hover:text-cyan-100"
+                        <ol className="mt-5 space-y-3">
+                          {step.details.map((detail, index) => (
+                            <li
+                              key={detail}
+                              className="grid grid-cols-[24px_minmax(0,1fr)] gap-3 text-sm leading-7 text-white/70"
                             >
-                              {step.link.label}
-                              <ArrowRight size={15} />
-                            </Link>
-                          )}
-                        </div>
+                              <span className="pt-0.5 text-xs tabular-nums text-white/35">
+                                {index + 1}.
+                              </span>
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ol>
+
+                        <p className="mt-5 border-l border-amber-200/45 py-1 pl-3 text-sm leading-7 text-white/50">
+                          <span className="font-medium text-amber-200/85">
+                            Good to know:
+                          </span>{" "}
+                          {step.note}
+                        </p>
+
+                        {step.link && (
+                          <Link
+                            href={step.link.href}
+                            className="group mt-5 inline-flex min-h-11 items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-cyan-200 transition-colors duration-300 hover:bg-cyan-300/[0.07] hover:text-cyan-100 active:bg-cyan-300/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
+                          >
+                            {step.link.label}
+                            <ArrowRight
+                              size={15}
+                              className="transition-transform duration-300 group-hover:translate-x-1"
+                            />
+                          </Link>
+                        )}
                       </div>
-                    </section>
-                  );
-                })}
+                    </div>
+                  </section>
+                ))}
               </div>
             </section>
 
@@ -273,38 +258,39 @@ export default function GettingStartedPage() {
               <h2 className="font-serif text-2xl sm:text-3xl">
                 Need a little help?
               </h2>
-              <p className="mt-4 leading-8 text-slate-400">
+
+              <p className="mt-4 leading-8 text-white/55">
                 If something isn't working, don't worry. Most setup problems
                 come down to permissions or configuration.
               </p>
 
-              <div className="mt-6 space-y-4">
-                <div className="border-b border-white/10 pb-4">
+              <div className="mt-7">
+                <div className="border-b border-white/[0.08] py-5">
                   <h3 className="font-medium text-white">
                     The bot isn't responding to my command.
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                  <p className="mt-2 text-sm leading-7 text-white/50">
                     Check that the bot is online, that the command is available
                     in your server, and that it has permission to access the
                     channel.
                   </p>
                 </div>
 
-                <div className="border-b border-white/10 pb-4">
+                <div className="border-b border-white/[0.08] py-5">
                   <h3 className="font-medium text-white">
                     I can't see a command.
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                  <p className="mt-2 text-sm leading-7 text-white/50">
                     Some commands depend on the enabled features or your
                     Discord permissions. Check the relevant command guide.
                   </p>
                 </div>
 
-                <div className="pb-2">
+                <div className="py-5">
                   <h3 className="font-medium text-white">
                     A feature isn't working as expected.
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                  <p className="mt-2 text-sm leading-7 text-white/50">
                     Visit that feature's guide and check its setup instructions
                     and requirements.
                   </p>
@@ -313,89 +299,50 @@ export default function GettingStartedPage() {
             </section>
 
             <section id="next-steps" className="mt-16 scroll-mt-24">
-              <div className="rounded-3xl border border-cyan-200/10 bg-gradient-to-br from-[#103044] to-[#0a1d2d] p-6 sm:p-9">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-                  What's next?
-                </span>
-                <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
-                  There's plenty more to discover.
-                </h2>
-                <p className="mt-4 max-w-2xl leading-8 text-slate-300">
-                  Now that you've got the basics, take a look at the guides
-                  below. They'll help you understand the tools and systems
-                  available to your community.
-                </p>
+              <h2 className="font-serif text-2xl sm:text-3xl">
+                There's plenty more to discover.
+              </h2>
 
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <p className="mt-4 max-w-2xl leading-8 text-white/55">
+                Now that you've got the basics, take a look at the guides
+                below. They'll help you understand the tools and systems
+                available to your community.
+              </p>
+
+              <div className="mt-7">
+                {nextGuides.map((guide) => (
                   <Link
-                    href="/docs/commands"
-                    className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyan-200/25 hover:bg-white/[0.07]"
+                    key={guide.href}
+                    href={guide.href}
+                    className="group flex min-h-[76px] items-center justify-between gap-5 rounded-lg px-4 py-4 transition-colors duration-300 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
                   >
                     <span>
-                      <span className="block font-medium text-white">
-                        Command guide
+                      <span className="block font-medium text-white transition-colors duration-300 group-hover:text-cyan-100">
+                        {guide.title}
                       </span>
-                      <span className="mt-1 block text-sm text-slate-400">
-                        Learn how to use commands.
-                      </span>
-                    </span>
-                    <ArrowRight size={18} className="text-cyan-200 transition group-hover:translate-x-1" />
-                  </Link>
-
-                  <Link
-                    href="/docs/tiers"
-                    className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyan-200/25 hover:bg-white/[0.07]"
-                  >
-                    <span>
-                      <span className="block font-medium text-white">
-                        Basic & Premium
-                      </span>
-                      <span className="mt-1 block text-sm text-slate-400">
-                        Understand the available tiers.
+                      <span className="mt-1 block text-sm text-white/45">
+                        {guide.description}
                       </span>
                     </span>
-                    <ArrowRight size={18} className="text-cyan-200 transition group-hover:translate-x-1" />
-                  </Link>
 
-                  <Link
-                    href="/docs/collaboration"
-                    className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyan-200/25 hover:bg-white/[0.07]"
-                  >
-                    <span>
-                      <span className="block font-medium text-white">
-                        Global Collaboration
-                      </span>
-                      <span className="mt-1 block text-sm text-slate-400">
-                        Learn about connecting servers.
-                      </span>
-                    </span>
-                    <ArrowRight size={18} className="text-cyan-200 transition group-hover:translate-x-1" />
+                    <ArrowRight
+                      size={18}
+                      className="shrink-0 text-cyan-200/70 transition-transform duration-300 group-hover:translate-x-1"
+                    />
                   </Link>
-
-                  <Link
-                    href="/docs/inkbank"
-                    className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyan-200/25 hover:bg-white/[0.07]"
-                  >
-                    <span>
-                      <span className="block font-medium text-white">
-                        InkBank
-                      </span>
-                      <span className="mt-1 block text-sm text-slate-400">
-                        Understand your server's reserve.
-                      </span>
-                    </span>
-                    <ArrowRight size={18} className="text-cyan-200 transition group-hover:translate-x-1" />
-                  </Link>
-                </div>
-
-                <Link
-                  href="/docs"
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-cyan-200 transition hover:text-cyan-100"
-                >
-                  Back to all documentation
-                  <ArrowRight size={15} />
-                </Link>
+                ))}
               </div>
+
+              <Link
+                href="/docs"
+                className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-lg border border-white/15 px-5 py-3 text-sm text-white/75 transition-colors duration-300 hover:border-cyan-200/35 hover:bg-white/[0.04] hover:text-cyan-100 active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
+              >
+                <ArrowLeft
+                  size={15}
+                  className="transition-transform duration-300 group-hover:-translate-x-1"
+                />
+                Back to all documentation
+              </Link>
             </section>
           </article>
         </div>

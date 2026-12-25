@@ -98,59 +98,58 @@ export default function RefundsPage() {
   ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-5 py-14 text-[#f4f8ff] sm:px-6 sm:py-20">
-
-      <article className="relative mx-auto max-w-4xl">
+    <main className="min-h-screen px-5 py-12 text-[#f1f3f4] selection:bg-[#65d9ee]/25 selection:text-white sm:px-6 sm:py-16">
+      <article className="mx-auto max-w-4xl">
         <a
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+          className="group inline-flex items-center gap-3 text-sm text-[#91a8b9] transition-colors duration-300 hover:text-[#eafaff]"
         >
-          <span aria-hidden="true">←</span>
+          <span className="text-[#70d9eb] transition-transform duration-500 group-hover:-translate-x-1">
+            ←
+          </span>
           Back to Quill & Ink
         </a>
 
-        <header className="mt-8 rounded-3xl border border-[#6d89a3]/20 bg-[#081a2c]/75 p-6 shadow-[0_0_80px_rgba(40,180,220,0.05)] backdrop-blur-md sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#73d9eb]">
-            Legal
-          </p>
-
-          <h1 className="mt-4 bg-gradient-to-r from-[#f7fbff] via-[#cfefff] to-[#d0b16b] bg-clip-text font-serif text-4xl font-medium tracking-tight text-transparent sm:text-5xl md:text-6xl">
+        <header className="mt-10 border-b border-white/10 pb-9 sm:mt-12 sm:pb-11">
+          <h1 className="font-serif text-4xl font-medium leading-tight text-[#f1f4f5] sm:text-5xl md:text-6xl">
             Cancellation & Refunds
           </h1>
 
-          <p className="mt-5 text-sm text-[#8198ad]">
-            Last Updated: October 29, 2026
+          <p className="mt-5 text-sm text-[#879cac]">
+            Last Updated: December 24, 2026
           </p>
 
-          <div className="mt-8 h-px bg-gradient-to-r from-transparent via-[#73d9eb]/40 to-transparent" />
-
-          <p className="mt-7 max-w-2xl text-base leading-7 text-[#b9cbd9] sm:text-lg sm:leading-8">
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#b9cbd9] sm:text-lg">
             Clear information about Premium purchases, cancellations, and
             payment problems, so you know what to expect before you buy.
           </p>
-
-          <div className="mt-7 rounded-2xl border border-[#d0b16b]/20 bg-[#d0b16b]/[0.05] p-5">
-            <p className="text-sm font-semibold text-[#e8cb8c]">
-              Premium at a glance
-            </p>
-
-            <p className="mt-2 text-2xl font-semibold text-[#f7fbff]">
-              ₹350/~$4 <span className="text-base font-normal text-[#b9cbd9]">/ 30 days</span>
-            </p>
-
-            <p className="mt-2 text-sm leading-6 text-[#aebfce]">
-              Fixed-duration access. No automatic renewal. Purchases are
-              generally non-refundable once access has been provisioned,
-              subject to applicable law.
-            </p>
-          </div>
         </header>
 
-        <div className="mt-8 rounded-2xl border border-white/[0.07] bg-[#081a2c]/55 px-5 py-5 sm:px-7">
-          <p className="text-sm leading-7 text-[#aebfce]">
-            <span className="font-semibold text-[#f1f7ff]">
-              Need help with a purchase?
-            </span>{" "}
+        <section className="my-8 border-l-2 border-[#c6a15b]/70 bg-[#c6a15b]/[0.055] px-5 py-5 sm:px-7">
+          <p className="text-sm font-semibold text-[#dfc58b]">
+            Premium at a glance
+          </p>
+
+          <p className="mt-2 text-2xl font-semibold text-[#e8d29e]">
+            ₹350/~$4{" "}
+            <span className="text-base font-normal text-[#b9cbd9]">
+              / 30 days
+            </span>
+          </p>
+
+          <p className="mt-2 text-sm leading-7 text-[#b4c4d2]">
+            Fixed-duration access. No automatic renewal. Purchases are
+            generally non-refundable once access has been provisioned,
+            subject to applicable law.
+          </p>
+        </section>
+
+        <aside className="my-8 border-l-2 border-[#73d9eb]/60 bg-[#73d9eb]/[0.045] px-5 py-5 sm:px-7">
+          <p className="text-sm font-semibold text-[#e8f4f7]">
+            Need help with a purchase?
+          </p>
+
+          <p className="mt-2 text-sm leading-7 text-[#b4c4d2]">
             If payment was deducted but Premium was not activated, or you
             believe you were charged twice, contact our support team so the
             transaction can be reviewed.
@@ -160,30 +159,30 @@ export default function RefundsPage() {
             href="https://discord.gg/3qbKqxBJDa"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#73d9eb] transition-colors hover:text-[#d0b16b]"
+            className="mt-4 inline-flex items-center gap-2 border-b border-[#73d9eb]/35 pb-1 text-sm font-medium text-[#b9dce5] transition-colors duration-500 hover:border-[#73d9eb] hover:text-[#83e2f0]"
           >
             Visit the Support Server
             <span aria-hidden="true">↗</span>
           </a>
-        </div>
+        </aside>
 
-        <div className="mt-8 space-y-5">
+        <div className="divide-y divide-white/[0.08]">
           {sections.map((section) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-white/[0.07] bg-white/[0.025] px-5 py-6 sm:px-8 sm:py-7"
+              className="py-7 sm:py-8"
             >
-              <h2 className="font-serif text-xl font-medium leading-snug text-[#f1f7ff] sm:text-2xl">
+              <h2 className="font-serif text-xl font-medium leading-snug text-[#edf2f5] sm:text-2xl">
                 {section.title}
               </h2>
 
-              <div className="mt-4 space-y-4 text-[15px] leading-7 text-[#aebfce] sm:text-base sm:leading-8">
+              <div className="mt-4 space-y-4 text-[15px] leading-7 text-[#b4c4d2] sm:text-base sm:leading-8">
                 {section.paragraphs.map((paragraph, index) => (
                   <p
                     key={index}
                     className={
                       section.highlight && index === 1
-                        ? "text-lg font-semibold text-[#d0b16b] sm:text-xl"
+                        ? "text-lg font-semibold text-[#d8bd78] sm:text-xl"
                         : ""
                     }
                   >
@@ -195,9 +194,7 @@ export default function RefundsPage() {
           ))}
         </div>
 
-        <footer className="mt-12 border-t border-white/[0.09] pt-8 text-center">
-          <div className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-[#73d9eb]/60 to-transparent" />
-
+        <footer className="mt-10 border-t border-white/10 pt-8 text-center">
           <p className="font-serif text-lg text-[#dce9f4]">
             Quill & Ink
           </p>
@@ -206,30 +203,31 @@ export default function RefundsPage() {
             Written for communities. Built with care.
           </p>
 
-          <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm">
+          <nav
+            aria-label="Legal pages"
+            className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm"
+          >
             <a
               href="/terms"
-              className="text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb]"
             >
               Terms & Conditions
             </a>
 
             <a
               href="/privacy"
-              className="text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb]"
             >
               Privacy Policy
             </a>
 
             <a
-              href="https://discord.gg/3qbKqxBJDa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#73d9eb] transition-colors hover:text-[#d0b16b]"
+              href="/shipping"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb]"
             >
-              Contact Support ↗
+              Shipping Policy
             </a>
-          </div>
+          </nav>
         </footer>
       </article>
     </main>

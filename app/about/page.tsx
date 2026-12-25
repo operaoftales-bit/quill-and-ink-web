@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import type { Metadata } from "next";
+
 const SITE_URL = "https://quill-and-ink-web.vercel.app";
 
 export const metadata: Metadata = {
@@ -37,8 +38,10 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/og-preview-v2.gif`],
   },
 };
+
 const DISCORD_INSTALL_URL =
-  "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands"
+  "https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2253294731390128&integration_type=0&scope=bot+applications.commands";
+
 const DISCORD_SUPPORT_URL = "https://discord.gg/3qbKqxBJDa";
 
 const exploreLinks = [
@@ -47,7 +50,7 @@ const exploreLinks = [
     description:
       "See the plugins and tools you can use to build your Discord community.",
     href: "/explore",
-    label: "Explore",
+    label: "Browse plugins",
     accent: "cyan",
   },
   {
@@ -55,7 +58,7 @@ const exploreLinks = [
     description:
       "See what's included in Premium and learn about the available plans.",
     href: "/pricing",
-    label: "Pricing",
+    label: "View plans",
     accent: "gold",
   },
 ];
@@ -93,279 +96,239 @@ const informationLinks = [
   },
 ];
 
+const navigationLinks = [
+  { label: "Home", href: "/" },
+  { label: "Explore", href: "/explore" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Community", href: "/community" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+const buttonStyle =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-all duration-200 ease-in-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061525]";
+
 export default function AboutPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden text-[#f4f8ff]">
-
-      {/* Navigation */}
+    <main className="min-h-screen text-[#f4f8ff]">
       <nav
         aria-label="Main navigation"
-        className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-6 sm:py-7"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-5 sm:px-6 sm:py-6"
       >
         <Link
           href="/"
-          className="text-base font-semibold tracking-[0.14em] text-[#f4f8ff] transition duration-300 hover:text-[#d0b16b] sm:text-lg"
+          className="shrink-0 rounded-lg text-base font-semibold tracking-[0.1em] text-[#f4f8ff] transition-colors duration-200 hover:text-[#73d9eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] sm:text-lg"
         >
           QUILL & INK
         </Link>
 
-        <div className="hidden items-center gap-7 text-sm text-[#9ab0c1] md:flex">
-          <Link href="/" className="transition hover:text-[#d0b16b]">
-            Home
-          </Link>
-
-          <Link
-            href="/explore"
-            className="transition hover:text-[#d0b16b]"
-          >
-            Explore
-          </Link>
-
-          <Link
-            href="/pricing"
-            className="transition hover:text-[#d0b16b]"
-          >
-            Pricing
-          </Link>
-
-          <Link
-            href="/community"
-            className="transition hover:text-[#d0b16b]"
-          >
-            Community
-          </Link>
-
-          <Link
-            href="/about"
-            aria-current="page"
-            className="text-[#d0b16b]"
-          >
-            About
-          </Link>
-
-          <Link
-            href="/contact"
-            className="transition hover:text-[#d0b16b]"
-          >
-            Contact
-          </Link>
+        <div className="hidden items-center gap-1 md:flex">
+          {navigationLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.href === "/about" ? "page" : undefined}
+              className={`rounded-lg px-3 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] ${
+                item.href === "/about"
+                  ? "text-[#d0b16b]"
+                  : "text-[#9ab0c1] hover:bg-white/[0.04] hover:text-[#73d9eb]"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
 
         <a
           href={DISCORD_INSTALL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-[#73d9eb]/25 bg-[#071827]/75 px-4 py-2.5 text-sm font-medium text-[#73d9eb] transition duration-300 hover:border-[#d0b16b]/50 hover:bg-[#0a2035] hover:text-[#d0b16b] sm:px-5"
+          className={`${buttonStyle} shrink-0 border border-[#73d9eb]/30 text-[#73d9eb] hover:-translate-y-0.5 hover:border-[#73d9eb]/60 hover:bg-[#73d9eb]/[0.06] hover:text-[#dff7ff] focus-visible:ring-[#73d9eb]`}
         >
           Add to Discord
+          <span aria-hidden="true">↗</span>
         </a>
       </nav>
 
-      <article className="relative z-10 mx-auto max-w-5xl px-5 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16">
-        {/* Introduction */}
-        <header className="relative overflow-hidden rounded-3xl border border-[#56859f]/20 bg-[#091b2d]/65 p-6 backdrop-blur-sm sm:p-10 lg:p-12">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#55d5e8]/[0.06] blur-3xl" />
+      <article className="mx-auto max-w-5xl px-5 pb-20 pt-16 sm:px-6 sm:pt-24">
+        <header className="max-w-4xl">
+          <h1 className="font-serif text-4xl font-semibold leading-tight text-[#f4f8ff] sm:text-5xl lg:text-6xl">
+            A little more life for your Discord server
+          </h1>
 
-          <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#c6a15b]/[0.04] blur-3xl" />
+          <p className="mt-7 max-w-3xl text-base leading-8 text-[#b0c2cf] sm:text-lg">
+            Quill & Ink brings community tools, moderation, games, and
+            progression systems together in one Discord bot. It is built
+            to help communities grow, have fun, and make memories together.
+          </p>
 
-          <div className="relative">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#73d9eb] sm:text-sm sm:tracking-[0.24em]">
-              About the project
-            </p>
-
-            <h1 className="mt-5 max-w-3xl font-serif text-4xl font-semibold leading-tight tracking-tight text-[#f4f8ff] sm:text-5xl lg:text-6xl">
-              A little more life for your Discord server.
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-7 text-[#b0c2cf] sm:text-lg sm:leading-8">
-              Quill & Ink brings community tools, moderation, games, and
-              progression systems together in one Discord bot. It is built
-              to help communities grow, have fun, and make memories together.
-            </p>
-
-            <p className="mt-5 font-serif text-lg text-[#d8bd78] sm:text-xl">
-              Built for communities. Made for stories.
-            </p>
-          </div>
+          <p className="mt-6 font-serif text-xl text-[#d8bd78] sm:text-2xl">
+            Built for communities. Made for stories.
+          </p>
         </header>
 
-        {/* About the bot */}
-        <section className="mt-14 sm:mt-16">
-          <SectionHeading label="The project" />
+        <section className="mt-24 grid gap-6 sm:mt-32 sm:grid-cols-[0.85fr_1.15fr] sm:gap-16">
+          <h2 className="max-w-sm font-serif text-3xl font-semibold leading-tight text-[#f1f8fa] sm:text-4xl">
+            One bot, many possibilities
+          </h2>
 
-          <div className="rounded-3xl border border-[#56859f]/15 bg-[#071827]/60 p-6 backdrop-blur-md sm:p-9">
-            <h2 className="font-serif text-2xl font-semibold text-[#f1f8fa] sm:text-3xl">
-              One bot, many possibilities.
-            </h2>
+          <div className="space-y-5 text-sm leading-8 text-[#a9bdca] sm:text-base">
+            <p>
+              Quill & Ink is a modular Discord bot. That means it has
+              different plugins for different needs, from keeping a
+              community safe to giving members games and ways to earn
+              rewards.
+            </p>
 
-            <div className="mt-5 max-w-3xl space-y-4 text-sm leading-7 text-[#a9bdca] sm:text-base sm:leading-8">
-              <p>
-                Quill & Ink is a modular Discord bot. That means it has
-                different plugins for different needs, from keeping a
-                community safe to giving members games and ways to earn
-                rewards.
-              </p>
+            <p>
+              The aim is simple: give server owners useful tools without
+              making them manage a collection of separate bots.
+            </p>
 
-              <p>
-                The aim is simple: give server owners useful tools without
-                making them manage a collection of separate bots.
-              </p>
-
-              <p>
-                Quill & Ink is still growing. New ideas, improvements, and
-                features will be added as the project develops.
-              </p>
-            </div>
+            <p>
+              Quill & Ink is still growing. New ideas, improvements, and
+              features will be added as the project develops.
+            </p>
           </div>
         </section>
 
-        {/* Explore links */}
-        <section className="mt-14 sm:mt-16">
-          <SectionHeading label="Take a look around" />
+        <section className="mt-24 sm:mt-32">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-serif text-3xl font-semibold text-[#f1f8fa] sm:text-4xl">
+              Find what you need
+            </h2>
 
-          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-            {exploreLinks.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group relative overflow-hidden rounded-3xl border border-[#56859f]/15 bg-[#071827]/65 p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[#d0b16b]/40 hover:bg-[#0b1c2b]/80 hover:shadow-[0_20px_60px_rgba(208,177,107,0.06)] sm:p-7"
-              >
-                <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-[#d0b16b]/[0.03] blur-3xl transition duration-500 group-hover:bg-[#d0b16b]/[0.1]" />
+            <p className="max-w-md text-sm leading-6 text-[#9bb0bf]">
+              Start exploring the tools or find out what Premium offers.
+            </p>
+          </div>
 
-                <div className="relative">
-                  <p
-                    className={
-                      item.accent === "gold"
-                        ? "text-xs font-medium uppercase tracking-[0.16em] text-[#d0b16b]"
-                        : "text-xs font-medium uppercase tracking-[0.16em] text-[#73d9eb]"
-                    }
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-12">
+            {exploreLinks.map((item) => {
+              const isPremium = item.accent === "gold";
+
+              return (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className={`group flex min-h-44 flex-col rounded-lg border-l-2 py-3 pl-6 pr-4 transition-all duration-200 ease-in-out hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-[#061525] ${
+                    isPremium
+                      ? "border-[#d0b16b]/50 hover:border-[#d0b16b] focus-visible:ring-[#d0b16b]"
+                      : "border-[#73d9eb]/50 hover:border-[#73d9eb] focus-visible:ring-[#73d9eb]"
+                  }`}
+                >
+                  <h3
+                    className={`font-serif text-2xl font-semibold transition-colors duration-200 sm:text-3xl ${
+                      isPremium
+                        ? "text-[#f1f8fa] group-hover:text-[#d0b16b]"
+                        : "text-[#f1f8fa] group-hover:text-[#73d9eb]"
+                    }`}
                   >
-                    {item.label}
-                  </p>
-
-                  <h3 className="mt-4 font-serif text-2xl font-semibold text-[#f1f8fa] transition-colors duration-300 group-hover:text-[#d0b16b]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-[#9bb0bf]">
+                  <p className="mt-3 max-w-sm text-sm leading-7 text-[#9bb0bf]">
                     {item.description}
                   </p>
 
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#73d9eb] transition-colors group-hover:text-[#d0b16b]">
-                    {item.title === "Premium" ? "View plans" : "Browse plugins"}
-
+                  <span
+                    className={`mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium ${
+                      isPremium ? "text-[#d0b16b]" : "text-[#73d9eb]"
+                    }`}
+                  >
+                    {item.label}
                     <span
                       aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
                     >
                       →
                     </span>
                   </span>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </section>
 
-        {/* Useful information */}
-        <section className="mt-14 sm:mt-16">
-          <SectionHeading label="Useful information" />
+        <section className="mt-24 sm:mt-32">
+          <h2 className="font-serif text-3xl font-semibold text-[#f1f8fa] sm:text-4xl">
+            More to know
+          </h2>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#9bb0bf] sm:text-base">
+            The details behind using Quill & Ink, its services, and the
+            support available to you.
+          </p>
+
+          <div className="mt-8 grid gap-x-12 sm:grid-cols-2">
             {informationLinks.map((item) => (
               <Link
                 key={item.title}
                 href={item.href}
-                className="group relative overflow-hidden rounded-2xl border border-[#56859f]/15 bg-[#071827]/60 p-5 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#d0b16b]/35 hover:bg-[#0b1c2b]/80 sm:p-6"
+                className="group flex items-center justify-between gap-5 rounded-lg px-3 py-5 transition-colors duration-200 hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
               >
-                <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#d0b16b]/60 to-transparent transition-all duration-500 group-hover:w-[80%]" />
+                <div>
+                  <h3 className="text-base font-medium text-[#eaf3f8] transition-colors duration-200 group-hover:text-[#73d9eb]">
+                    {item.title}
+                  </h3>
 
-                <div className="relative flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-[#f1f8fa] transition-colors group-hover:text-[#d0b16b]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-6 text-[#9bb0bf]">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-[#73d9eb] transition duration-300 group-hover:translate-x-1 group-hover:text-[#d0b16b]"
-                  >
-                    →
-                  </span>
+                  <p className="mt-2 text-sm leading-6 text-[#8fa6b7]">
+                    {item.description}
+                  </p>
                 </div>
+
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-[#73d9eb] transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
             ))}
           </div>
         </section>
 
-        {/* Support */}
-        <section className="mt-14 sm:mt-16">
-          <div className="relative overflow-hidden rounded-3xl border border-[#56859f]/15 bg-[#071827]/65 p-7 text-center backdrop-blur-md sm:p-10">
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#73d9eb]/[0.04] blur-3xl" />
+        <section className="mt-24 flex flex-col gap-7 border-t border-[#56859f]/20 pt-12 sm:mt-32 sm:flex-row sm:items-center sm:justify-between sm:pt-14">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-3xl font-semibold text-[#f1f8fa] sm:text-4xl">
+              Have a question?
+            </h2>
 
-            <div className="relative">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#d0b16b]">
-                We're here to help
-              </p>
+            <p className="mt-4 text-sm leading-7 text-[#a9bdca] sm:text-base">
+              If you need help with Quill & Ink or want to get in touch,
+              visit our contact page or join our Discord support server.
+            </p>
+          </div>
 
-              <h2 className="mt-4 font-serif text-3xl font-semibold text-[#f1f8fa] sm:text-4xl">
-                Have a question?
-              </h2>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className={`${buttonStyle} bg-[#73d9eb] text-[#061525] hover:-translate-y-0.5 hover:bg-[#b8f0fa] focus-visible:ring-[#73d9eb]`}
+            >
+              Contact us
+              <span aria-hidden="true">→</span>
+            </Link>
 
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#a9bdca] sm:text-base">
-                If you need help with Quill & Ink or want to get in touch,
-                visit our contact page or join our Discord support server.
-              </p>
-
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link
-                  href="/contact"
-                  className="inline-flex min-w-36 items-center justify-center rounded-full border border-[#73d9eb]/30 bg-[#0a1b2d]/70 px-5 py-3 text-sm font-medium text-[#73d9eb] transition duration-300 hover:border-[#d0b16b]/50 hover:bg-[#102236] hover:text-[#d0b16b]"
-                >
-                  Contact us
-                </Link>
-
-                <a
-                  href={DISCORD_SUPPORT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-w-36 items-center justify-center rounded-full border border-[#56859f]/30 bg-[#0a1b2d]/70 px-5 py-3 text-sm font-medium text-[#dce8ef] transition duration-300 hover:border-[#d0b16b]/45 hover:text-[#d0b16b]"
-                >
-                  Join support
-                </a>
-              </div>
-            </div>
+            <a
+              href={DISCORD_SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${buttonStyle} border border-[#73d9eb]/30 text-[#73d9eb] hover:-translate-y-0.5 hover:border-[#73d9eb]/60 hover:bg-[#73d9eb]/[0.06] hover:text-[#dff7ff] focus-visible:ring-[#73d9eb]`}
+            >
+              Join support
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="mt-14 border-t border-[#56859f]/15 pt-6 text-center sm:mt-16 sm:pt-8">
-          <p className="text-xs leading-6 text-[#7891a4]">
+        <footer className="mt-20 border-t border-[#56859f]/15 pt-7">
+          <p className="text-sm text-[#7891a4]">
             Quill & Ink
-            <span className="mx-2 text-[#d0b16b]/70">·</span>
+            <span className="mx-2 text-[#d0b16b]">·</span>
             Built for communities. Made for stories.
           </p>
         </footer>
       </article>
     </main>
-  );
-}
-
-function SectionHeading({ label }: { label: string }) {
-  return (
-    <div className="mb-6 flex items-center gap-4 sm:mb-7">
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#56859f]/25" />
-
-      <span className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-[#8199ab] sm:text-xs sm:tracking-[0.2em]">
-        {label}
-      </span>
-
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#56859f]/25" />
-    </div>
   );
 }

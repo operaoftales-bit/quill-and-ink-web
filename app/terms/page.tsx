@@ -178,75 +178,60 @@ export default function TermsPage() {
   ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-5 py-14 text-[#f5f7f8] selection:bg-[#65d9ee]/25 selection:text-white sm:px-6 sm:py-20">
-
-      <article className="relative mx-auto max-w-4xl">
+    <main className="min-h-screen px-5 py-12 text-[#f1f3f4] selection:bg-[#65d9ee]/25 selection:text-white sm:px-6 sm:py-16">
+      <article className="mx-auto max-w-4xl">
         <a
           href="/"
-          className="group inline-flex items-center gap-3 text-sm text-[#8faabd] transition-colors hover:text-[#eafaff]"
+          className="group inline-flex items-center gap-3 text-sm text-[#91a8b9] transition-colors duration-300 hover:text-[#eafaff]"
         >
-          <span className="text-[#70d9eb] transition-transform group-hover:-translate-x-1">
+          <span className="text-[#70d9eb] transition-transform duration-500 group-hover:-translate-x-1">
             ←
           </span>
           <span>Back to Quill & Ink</span>
         </a>
 
-        <header className="relative mt-8 overflow-hidden rounded-3xl border border-[#56859f]/20 bg-[#091b2d]/75 p-6 shadow-[0_0_80px_rgba(40,180,220,0.05)] backdrop-blur-sm sm:mt-10 sm:p-10 md:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#55d5e8]/[0.055] blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#c6a15b]/[0.025] blur-3xl"
-          />
+        <header className="mt-10 border-b border-white/10 pb-9 sm:mt-12 sm:pb-11">
+          <h1 className="font-serif text-4xl font-medium leading-tight text-[#f1f4f5] sm:text-5xl md:text-6xl">
+            Terms & Conditions
+          </h1>
 
-          <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#73d9eb]">
-              Legal
-            </p>
+          <p className="mt-5 text-sm text-[#879cac]">
+            Last Updated: December 24, 2026
+          </p>
 
-            <h1 className="mt-5 bg-gradient-to-r from-[#f5fafb] via-[#c4edf4] to-[#d4b66d] bg-clip-text font-serif text-4xl font-medium tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              Terms & Conditions
-            </h1>
-
-            <p className="mt-5 text-sm text-[#8198ad]">
-              Last Updated: October 29, 2026
-            </p>
-
-            <div className="mt-8 h-px bg-gradient-to-r from-[#69d9eb]/50 via-white/[0.08] to-transparent" />
-
-            <p className="mt-7 max-w-2xl text-base leading-7 text-[#b9cbd9] sm:text-lg sm:leading-8">
-              These Terms explain the rules for using Quill & Ink, including
-              its community features, Premium access, and supporting services.
-            </p>
-          </div>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#b9cbd9] sm:text-lg">
+            These Terms explain the rules for using Quill & Ink, including
+            its community features, Premium access, and supporting services.
+          </p>
         </header>
 
-        <div className="mt-8 rounded-2xl border border-white/[0.07] bg-[#091b2d]/55 px-5 py-5 sm:px-7">
-          <p className="text-sm leading-7 text-[#aebfce]">
-            <span className="font-semibold text-[#f1f8fa]">
+        <aside className="my-8 border-l-2 border-[#c6a15b]/70 bg-[#c6a15b]/[0.055] px-5 py-5 sm:px-7">
+          <p className="text-sm leading-7 text-[#b9c4ce]">
+            <span className="font-semibold text-[#dfc58b]">
               Using Premium?
             </span>{" "}
-            Premium currently costs ₹350 / around $4 for 30 days and does not automatically
-            renew. Please review our{" "}
+            Premium currently costs{" "}
+            <span className="font-medium text-[#dfc58b]">
+              ₹350 / around $4 for 30 days
+            </span>{" "}
+            and does not automatically renew. Please review our{" "}
             <a
               href="/refunds"
-              className="text-[#73d9eb] underline decoration-[#73d9eb]/30 underline-offset-4 transition-colors hover:text-[#d0b16b]"
+              className="text-[#d7b66e] underline decoration-[#d7b66e]/35 underline-offset-4 transition-colors duration-500 hover:text-[#f0d99e]"
             >
               Cancellation & Refunds Policy
             </a>{" "}
             before purchasing.
           </p>
-        </div>
+        </aside>
 
-        <div className="mt-8 space-y-5">
+        <div className="divide-y divide-white/[0.08]">
           {sections.map((section) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-white/[0.07] bg-white/[0.025] px-5 py-6 sm:px-8 sm:py-7"
+              className="py-7 sm:py-8"
             >
-              <h2 className="font-serif text-xl font-medium leading-snug text-[#f1f8fa] sm:text-2xl">
+              <h2 className="font-serif text-xl font-medium leading-snug text-[#edf2f5] sm:text-2xl">
                 {section.title}
               </h2>
 
@@ -289,9 +274,8 @@ export default function TermsPage() {
                     href="https://discord.gg/3qbKqxBJDa"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#537c95]/60 bg-[#0a1b2d]/70 px-5 py-2.5 text-sm font-medium text-[#eaf8fb] transition-colors hover:border-[#6bd9eb]/70 hover:bg-[#102b43]"
+                    className="mt-2 inline-flex items-center gap-2 border-b border-[#70d9eb]/35 pb-1 text-sm font-medium text-[#b9dce5] transition-colors duration-500 hover:border-[#70d9eb] hover:text-[#83e2f0]"
                   >
-                    <span className="text-[#72d9eb]">✦</span>
                     Join Support Server
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -301,9 +285,7 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <footer className="mt-12 border-t border-white/[0.09] pt-8 text-center">
-          <div className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-[#70d9eb]/60 to-transparent" />
-
+        <footer className="mt-10 border-t border-white/10 pt-8 text-center">
           <p className="font-serif text-lg text-[#dce9f4]">
             Quill & Ink
           </p>
@@ -318,19 +300,19 @@ export default function TermsPage() {
           >
             <a
               href="/privacy"
-              className="text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb]"
             >
               Privacy Policy
             </a>
             <a
               href="/refunds"
-              className="text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#d0b16b]"
             >
               Cancellation & Refunds
             </a>
             <a
               href="/shipping"
-              className="text-[#9eb6ca] transition-colors hover:text-[#73d9eb]"
+              className="text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb]"
             >
               Shipping Policy
             </a>

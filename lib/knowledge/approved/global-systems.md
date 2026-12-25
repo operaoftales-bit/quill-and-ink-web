@@ -26,6 +26,25 @@ For any feature involving multiple servers, distinguish between:
 
 If the approved documentation does not establish which applies, acknowledge that the behavior is undocumented.
 
+## Community Commands
+
+Community commands are globally available across Discord servers. They cannot be disabled and will always be accessible.
+
+- `/community add` — Submit your server to the Community Network.
+- `/community add invite_url` — Provide a Discord invite to use if automatic invite creation fails. This option is optional.
+- `/community view` — View your server's Community Network application and its current status.
+
+These commands can only be used by the server owner, Administrators, and members with the **Manage Server** permission.
+
+### About the Community Network
+
+The Community Network is a public server discovery platform on the Quill & Ink website.
+
+Server representatives can submit their servers for review using `/community add`. Once approved, their servers appear on the website's Community page, where visitors can explore listed communities, view server information, and join servers they're interested in.
+
+It gives Discord communities a place to gain visibility and helps people discover new servers to join.
+
+
 ## Troubleshooting
 When a user reports a problem with a global system:
 1. Identify the system involved.

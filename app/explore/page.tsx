@@ -40,6 +40,43 @@ function normalizeCommandName(value: string) {
     .replace(/\s+/g, " ");
 }
 
+/* Compact category artwork used only inside plugin cards. */
+function PluginMark({ premium }: { premium: boolean }) {
+  const accent = premium ? "#d0b16b" : "#73d9eb";
+
+  return premium ? (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-11 w-11 shrink-0 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+      <path d="M13 23L23 31L32 13L41 31L51 23L46 46H18L13 23Z" stroke={accent} strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M18 51H46" stroke={accent} strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="13" cy="19" r="3" fill={accent} />
+      <circle cx="32" cy="9" r="3" fill={accent} />
+      <circle cx="51" cy="19" r="3" fill={accent} />
+      <path d="M32 35V42M28 38.5H36" stroke={accent} strokeWidth="1.5" strokeLinecap="round" opacity=".75" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-11 w-11 shrink-0 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
+      <rect x="13" y="13" width="30" height="35" rx="5" stroke={accent} strokeWidth="1.6" />
+      <path d="M21 23H35M21 30H35M21 37H31" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M43 25H47C49.2 25 51 26.8 51 29V47C51 49.2 49.2 51 47 51H29" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M47 13V19M44 16H50" stroke={accent} strokeWidth="1.5" strokeLinecap="round" opacity=".8" />
+    </svg>
+  );
+}
+
+function GlobalMark() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-11 w-11 shrink-0 transition-transform duration-700 group-hover:rotate-6 group-hover:scale-105">
+      <circle cx="32" cy="32" r="21" stroke="#d0b16b" strokeOpacity=".7" strokeWidth="1.5" />
+      <ellipse cx="32" cy="32" rx="9" ry="21" stroke="#73d9eb" strokeOpacity=".8" strokeWidth="1.4" />
+      <path d="M12 25H52M12 39H52" stroke="#73d9eb" strokeOpacity=".65" strokeWidth="1.4" />
+      <circle cx="32" cy="11" r="3.5" fill="#d0b16b" />
+      <circle cx="51" cy="43" r="3.5" fill="#73d9eb" />
+      <circle cx="13" cy="43" r="3.5" fill="#73d9eb" />
+      <path d="M32 14V20M48 41L43 38M16 41L21 38" stroke="#d0b16b" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function PluginCard({
   plugin,
   expanded,
@@ -51,135 +88,148 @@ function PluginCard({
 }) {
   const isPremium = plugin.tier === "Premium";
   const isUnavailable = plugin.status === "unavailable";
+  const accent = isPremium ? "#d0b16b" : "#73d9eb";
 
   return (
     <article
-      className={`group relative mb-3 inline-block w-full break-inside-avoid overflow-hidden rounded-2xl border align-top backdrop-blur-xl transition-[border-color,box-shadow,background-color] duration-300 ${
-        expanded
-          ? "border-[#73d9eb]/30 bg-[#071827]/90 shadow-[0_12px_40px_rgba(0,0,0,0.22),0_0_24px_rgba(115,217,235,0.025)]"
-          : "border-[#6d89a3]/15 bg-[#071827]/75 hover:border-[#73d9eb]/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
-      }`}
+      className={`group relative mb-4 inline-block w-full break-inside-avoid align-top transition-all duration-700 ease-in-out ${expanded ? "z-10" : ""
+        }`}
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -right-16 -top-20 h-36 w-36 rounded-full blur-3xl transition-opacity duration-500 ${
-          expanded
-            ? "bg-[#73d9eb]/[0.07] opacity-100"
-            : "bg-[#d0b16b]/[0.045] opacity-0 group-hover:opacity-100"
-        }`}
+        className={`pointer-events-none absolute -inset-px rounded-xl opacity-0 blur-xl transition-opacity duration-700 ${expanded ? "opacity-100" : "group-hover:opacity-40"
+          }`}
+        style={{
+          background: `radial-gradient(circle at 50% 0%, ${accent}22, transparent 72%)`,
+        }}
       />
 
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={onToggle}
-        className="relative flex w-full items-center gap-3 px-4 py-3.5 text-left sm:px-5"
+      <div
+        className={`relative overflow-hidden rounded-xl border transition-all duration-700 ease-in-out ${expanded
+            ? isPremium
+              ? "border-[#d0b16b]/40 bg-[#0b1e2d] shadow-[0_18px_55px_rgba(0,0,0,0.22)]"
+              : "border-[#73d9eb]/35 bg-[#0b1e2d] shadow-[0_18px_55px_rgba(0,0,0,0.22)]"
+            : "border-[#6d89a3]/15 bg-[#071827]/75 hover:-translate-y-1 hover:border-[#6d89a3]/35 hover:bg-[#0a1d2b]"
+          }`}
       >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-semibold tracking-[-0.015em] text-[#f1f7ff] transition-colors duration-300 group-hover:text-[#73d9eb]">
-            {plugin.name}
+        <div
+          aria-hidden="true"
+          className="absolute left-0 top-0 h-full w-[2px] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+          style={{ backgroundColor: accent }}
+        />
+
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={onToggle}
+          className="flex min-h-[88px] w-full items-center gap-4 px-4 py-5 text-left transition-colors duration-500 hover:bg-white/[0.015] active:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#73d9eb]/70 sm:px-5"
+        >
+          <span
+            className={`flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl border transition-colors duration-700 ${isPremium
+                ? "border-[#d0b16b]/20 bg-[#d0b16b]/[0.06]"
+                : "border-[#73d9eb]/15 bg-[#73d9eb]/[0.045]"
+              }`}
+          >
+            <PluginMark premium={isPremium} />
           </span>
 
-          <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-[#6d89a3]/20 bg-[#6d89a3]/[0.07] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#91aabd]">
-              {plugin.category}
+          <span className="min-w-0 flex-1">
+            <span
+              className={`block truncate text-base font-semibold transition-colors duration-700 ${isPremium
+                  ? "text-[#f1f7ff] group-hover:text-[#e2c27d]"
+                  : "text-[#f1f7ff] group-hover:text-[#a0eaf5]"
+                }`}
+            >
+              {plugin.name}
             </span>
 
-            {plugin.tag && (
-              <span
-                className={`rounded-full border px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] ${
-                  plugin.tag === "AI Assistant"
-                    ? "border-[#73d9eb]/25 bg-[#73d9eb]/[0.07] text-[#73d9eb]"
-                    : "border-[#6d89a3]/20 bg-[#6d89a3]/[0.05] text-[#91aabd]"
-                }`}
-              >
-                {plugin.tag}
-              </span>
-            )}
+            <span className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#8198aa]">
+              <span>{plugin.category}</span>
 
-            {isPremium && (
-              <span className="rounded-full border border-[#d0b16b]/30 bg-[#d0b16b]/[0.07] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#d0b16b]">
-                Premium
-              </span>
-            )}
-
-            {isUnavailable && (
-              <span className="rounded-full border border-[#6d89a3]/20 bg-[#6d89a3]/[0.05] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.08em] text-[#8198aa]">
-                Unavailable
-              </span>
-            )}
-          </span>
-        </span>
-
-        <span
-          aria-hidden="true"
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-            expanded
-              ? "rotate-180 border-[#73d9eb]/30 bg-[#73d9eb]/[0.08] text-[#73d9eb]"
-              : "border-[#6d89a3]/20 text-[#8198aa] group-hover:border-[#73d9eb]/25 group-hover:text-[#73d9eb]"
-          }`}
-        >
-          <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-            <path
-              d="m5 7.5 5 5 5-5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      </button>
-
-      <div
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-          expanded
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-        aria-hidden={!expanded}
-      >
-        <div className="overflow-hidden">
-          <div className="mx-4 border-t border-[#6d89a3]/15 sm:mx-5" />
-
-          <div className="relative px-4 pb-4 pt-3.5 sm:px-5">
-            {plugin.description && (
-              <p className="text-sm leading-6 text-[#91aabd]">
-                {plugin.description}
-              </p>
-            )}
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <span
-                className={`inline-flex items-center gap-2 text-xs ${
-                  isUnavailable ? "text-[#8198aa]" : "text-[#91aabd]"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    isUnavailable ? "bg-[#8198aa]" : "bg-[#73d9a5]"
-                  }`}
-                />
-                {isUnavailable
-                  ? "Experience in preparation"
-                  : "Explore this plugin"}
-              </span>
-
-              {isUnavailable ? (
-                <span className="text-xs font-medium text-[#718ba1]">
-                  Coming later
-                </span>
-              ) : (
-                <Link
-                  href={`/explore/${plugin.id}`}
-                  tabIndex={expanded ? 0 : -1}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#73d9eb]/25 bg-[#73d9eb]/[0.06] px-4 py-2 text-xs font-semibold text-[#73d9eb] transition-all duration-300 hover:border-[#d0b16b]/40 hover:bg-[#d0b16b]/[0.08] hover:text-[#d0b16b]"
-                >
-                  Explore plugin
-                  <span aria-hidden="true">→</span>
-                </Link>
+              {plugin.tag && (
+                <>
+                  <span aria-hidden="true" className="text-[#42596b]">·</span>
+                  <span>{plugin.tag}</span>
+                </>
               )}
+
+              {isPremium && (
+                <span className="font-medium text-[#d0b16b]">Premium</span>
+              )}
+
+              {isUnavailable && (
+                <span className="text-[#8198aa]">Unavailable</span>
+              )}
+            </span>
+          </span>
+
+          <span
+            aria-hidden="true"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#6d89a3]/15 text-[#8198aa] transition-[transform,border-color,color,background-color] duration-500 group-active:scale-95 ${expanded
+                ? isPremium
+                  ? "rotate-180 border-[#d0b16b]/30 text-[#d0b16b]"
+                  : "rotate-180 border-[#73d9eb]/30 text-[#73d9eb]"
+                : "group-hover:border-[#6d89a3]/35 group-hover:text-[#dce8ef]"
+              }`}
+          >
+            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+              <path
+                d="m5 7.5 5 5 5-5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${expanded
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+            }`}
+          aria-hidden={!expanded}
+        >
+          <div className="overflow-hidden">
+            <div className="mx-5 border-t border-[#6d89a3]/15" />
+
+            <div className="px-4 pb-5 pt-4 sm:px-5">
+              {plugin.description && (
+                <p className="max-w-xl text-sm leading-7 text-[#a2b5c5]">
+                  {plugin.description}
+                </p>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <span
+                  className={`flex items-center gap-2 text-xs ${isUnavailable ? "text-[#8198aa]" : "text-[#91aabd]"
+                    }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${isUnavailable ? "bg-[#8198aa]" : "bg-[#73d9a5]"
+                      }`}
+                  />
+                  {isUnavailable
+                    ? "Experience in preparation"
+                    : "Available to explore"}
+                </span>
+
+                {isUnavailable ? (
+                  <span className="text-xs text-[#718ba1]">Coming later</span>
+                ) : (
+                  <Link
+                    href={`/explore/${plugin.id}`}
+                    tabIndex={expanded ? 0 : -1}
+                    className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-[transform,gap,color,background-color] duration-300 hover:gap-3 active:translate-y-px active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1e2d] ${isPremium
+                        ? "text-[#d0b16b] hover:bg-[#d0b16b]/[0.08] hover:text-[#e5c980] focus-visible:ring-[#d0b16b]"
+                        : "text-[#73d9eb] hover:bg-[#73d9eb]/[0.08] hover:text-[#a0eaf5] focus-visible:ring-[#73d9eb]"
+                      }`}
+                  >
+                    Explore plugin <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -256,109 +306,144 @@ function GlobalSystemCard({
       note:
         "InkBank allocations are not newly created Nickel. They come from the community's available fund.",
     },
+
+    "communitynetwork": {
+      introduction:
+        "Community Network is a public server discovery platform that helps people find Discord communities and allows participating servers to introduce themselves to a wider audience.",
+      sections: [
+        {
+          title: "Discover communities",
+          description:
+            "Visitors can explore approved Discord server listings on the Quill & Ink website and find communities that interest them.",
+        },
+        {
+          title: "Submit your server",
+          description:
+            "Server owners, Administrators and members with Manage Server permission can submit their server to the Community Network for review.",
+        },
+        {
+          title: "Application tracking",
+          description:
+            "Server staff can check their submission status and view available review notes using the /community view command.",
+        },
+        {
+          title: "Resubmit an application",
+          description:
+            "If an application is rejected, eligible server staff can make the necessary changes and submit it again.",
+        },
+        {
+          title: "Join listed communities",
+          description:
+            "Visitors can explore approved server listings and use the available Discord invite to join a community.",
+        },
+      ],
+      note:
+        "Submitted servers are reviewed before appearing publicly. Community Network commands are globally available and cannot be disabled.",
+    },
+
   };
 
   const details = systemDetails[system.id];
 
   return (
     <article
-      className={`group relative mb-3 inline-block w-full break-inside-avoid overflow-hidden rounded-2xl border align-top backdrop-blur-xl transition-[border-color,box-shadow,background-color] duration-300 ${
-        expanded
-          ? "border-[#d0b16b]/30 bg-[#071827]/90 shadow-[0_12px_40px_rgba(0,0,0,0.22),0_0_24px_rgba(208,177,107,0.025)]"
-          : "border-[#6d89a3]/15 bg-[#071827]/75 hover:border-[#d0b16b]/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
-      }`}
+      className={`group relative mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border align-top transition-all duration-700 ease-in-out ${expanded
+          ? "border-[#d0b16b]/40 bg-[#0b1e2d] shadow-[0_18px_55px_rgba(0,0,0,0.22)]"
+          : "border-[#6d89a3]/15 bg-[#071827]/75 hover:-translate-y-1 hover:border-[#d0b16b]/35 hover:bg-[#0a1d2b]"
+        }`}
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -right-16 -top-20 h-36 w-36 rounded-full bg-[#d0b16b]/[0.07] blur-3xl transition-opacity duration-500 ${
-          expanded ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-        }`}
+        className={`pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-[#d0b16b]/[0.07] blur-3xl transition-opacity duration-700 ${expanded ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+          }`}
       />
 
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={onToggle}
-        className="relative flex w-full items-center gap-3 px-4 py-3.5 text-left sm:px-5"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-semibold tracking-[-0.015em] text-[#f1f7ff] transition-colors duration-300 group-hover:text-[#d0b16b]">
-            {system.name}
-          </span>
+      <div className="relative flex items-start gap-4 px-4 py-5 sm:px-5">
+        <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-[#d0b16b]/20 bg-[#d0b16b]/[0.06]">
+          <GlobalMark />
+        </div>
 
-          <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-[#d0b16b]/25 bg-[#d0b16b]/[0.07] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#d0b16b]">
-              {system.tag}
+        <div className="min-w-0 flex-1">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={onToggle}
+            className="flex min-h-[72px] w-full items-center justify-between gap-3 rounded-lg px-1 py-2 text-left transition-colors duration-500 hover:bg-white/[0.015] active:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d0b16b]/75"
+          >
+            <span className="min-w-0">
+              <span className="block truncate text-base font-semibold text-[#f1f7ff] transition-colors duration-700 group-hover:text-[#e2c27d]">
+                {system.name}
+              </span>
+
+              <span className="mt-2 flex flex-wrap gap-3 text-xs text-[#91aabd]">
+                <span className="text-[#d0b16b]">{system.tag}</span>
+                <span>Global system</span>
+              </span>
             </span>
 
-            <span className="rounded-full border border-[#6d89a3]/20 bg-[#6d89a3]/[0.05] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#91aabd]">
-              Global System
+            <span
+              aria-hidden="true"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#6d89a3]/15 text-[#8198aa] transition-[transform,border-color,color,background-color] duration-500 group-active:scale-95 ${expanded
+                  ? "rotate-180 border-[#d0b16b]/30 text-[#d0b16b]"
+                  : "group-hover:border-[#d0b16b]/30 group-hover:text-[#d0b16b]"
+                }`}
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                <path
+                  d="m5 7.5 5 5 5-5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
-          </span>
-        </span>
-
-        <span
-          aria-hidden="true"
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-            expanded
-              ? "rotate-180 border-[#d0b16b]/30 bg-[#d0b16b]/[0.08] text-[#d0b16b]"
-              : "border-[#6d89a3]/20 text-[#8198aa] group-hover:border-[#d0b16b]/25 group-hover:text-[#d0b16b]"
-          }`}
-        >
-          <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-            <path
-              d="m5 7.5 5 5 5-5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      </button>
+          </button>
+        </div>
+      </div>
 
       <div
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-          expanded
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${expanded
             ? "grid-rows-[1fr] opacity-100"
             : "grid-rows-[0fr] opacity-0"
-        }`}
+          }`}
         aria-hidden={!expanded}
       >
         <div className="overflow-hidden">
-          <div className="mx-4 border-t border-[#6d89a3]/15 sm:mx-5" />
+          <div className="mx-5 border-t border-[#6d89a3]/15" />
 
-          <div className="relative px-4 pb-4 pt-3.5 sm:px-5">
-            <p className="text-sm leading-6 text-[#91aabd]">
+          <div className="px-4 pb-6 pt-5 sm:px-5">
+            <p className="max-w-2xl text-sm leading-7 text-[#a2b5c5]">
               {details?.introduction ?? system.description}
             </p>
 
             {details?.sections.map((section, index) => (
-              <div key={section.title} className="mt-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-[#d0b16b]">
-                    0{index + 1}
-                  </span>
+              <div
+                key={section.title}
+                className="mt-5 grid gap-2 sm:grid-cols-[32px_minmax(0,1fr)] sm:gap-3"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d0b16b]/20 text-[10px] text-[#d0b16b]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <div>
                   <h3 className="text-sm font-semibold text-[#e5edf5]">
                     {section.title}
                   </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-[#91aabd]">
+                    {section.description}
+                  </p>
                 </div>
-
-                <p className="mt-1.5 text-sm leading-6 text-[#91aabd]">
-                  {section.description}
-                </p>
               </div>
             ))}
 
             {details?.note && (
-              <div className="mt-5 rounded-xl border border-[#d0b16b]/15 bg-[#d0b16b]/[0.045] px-3.5 py-3">
-                <p className="text-xs leading-5 text-[#b9a77e]">
-                  <span className="font-semibold text-[#d0b16b]">
-                    Important:
-                  </span>{" "}
-                  {details.note}
-                </p>
-              </div>
+              <p className="mt-6 rounded-lg border border-[#d0b16b]/15 bg-[#d0b16b]/[0.04] px-4 py-3 text-xs leading-5 text-[#b9a77e]">
+                <span className="font-semibold text-[#d0b16b]">
+                  Important:
+                </span>{" "}
+                {details.note}
+              </p>
             )}
           </div>
         </div>
@@ -421,26 +506,17 @@ function CommandPlayground() {
       ].slice(-12),
     );
 
-    if (clearInput) {
-      setInput("");
-    }
+    if (clearInput) setInput("");
   }
 
   function runDemo(rawInput: string, clearInput = true) {
     const original = rawInput.trim().replace(/^\/+/, "");
-
     if (!original) return;
 
     const normalizedInput = normalizeCommandName(original);
 
-    // Match the longest command name or alias first.
-    // This supports commands such as "booster rewards add"
-    // without accidentally matching only "booster".
     const candidates = commandKnowledge.flatMap((item) => [
-      {
-        command: item,
-        name: item.name,
-      },
+      { command: item, name: item.name },
       ...(item.aliases ?? []).map((alias) => ({
         command: item,
         name: alias,
@@ -458,8 +534,7 @@ function CommandPlayground() {
           normalizedInput.startsWith(`${candidate.normalizedName} `),
       )
       .sort(
-        (a, b) =>
-          b.normalizedName.length - a.normalizedName.length,
+        (a, b) => b.normalizedName.length - a.normalizedName.length,
       )[0];
 
     const command = matchedCandidate?.command;
@@ -468,8 +543,8 @@ function CommandPlayground() {
       : "";
     const mode = matchedCandidate
       ? normalizedInput
-          .slice(matchedCandidate.normalizedName.length)
-          .trim()
+        .slice(matchedCandidate.normalizedName.length)
+        .trim()
       : "";
 
     if (!command) {
@@ -508,7 +583,6 @@ function CommandPlayground() {
           undefined,
           clearInput,
         );
-
         return;
       }
 
@@ -534,7 +608,6 @@ function CommandPlayground() {
         undefined,
         clearInput,
       );
-
       return;
     }
 
@@ -550,21 +623,18 @@ function CommandPlayground() {
         const selectedError = alreadyClaimed
           ? undefined
           : demo.errors?.find((entry) =>
-              mode.includes("bank")
-                ? entry.condition.toLowerCase().includes("ink bank")
-                : mode.includes("database")
-                  ? entry.condition.toLowerCase().includes("database")
-                  : mode.includes("server")
-                    ? entry.condition.toLowerCase().includes("server")
-                    : mode.includes("invalid")
-                      ? entry.condition.toLowerCase().includes("invalid")
-                      : entry.condition.toLowerCase().includes("unexpected"),
-            ) ?? demo.errors?.[demo.errors.length - 1];
+            mode.includes("bank")
+              ? entry.condition.toLowerCase().includes("ink bank")
+              : mode.includes("database")
+                ? entry.condition.toLowerCase().includes("database")
+                : mode.includes("server")
+                  ? entry.condition.toLowerCase().includes("server")
+                  : mode.includes("invalid")
+                    ? entry.condition.toLowerCase().includes("invalid")
+                    : entry.condition.toLowerCase().includes("unexpected"),
+          ) ?? demo.errors?.[demo.errors.length - 1];
 
         if (alreadyClaimed) {
-          const quote =
-            "Keep showing up. Your story is still being written.";
-
           addMessage(
             `/${original}`,
             "",
@@ -581,7 +651,8 @@ function CommandPlayground() {
                   inline: true,
                 },
               ],
-              footer: `“${quote}”`,
+              footer:
+                "“Keep showing up. Your story is still being written.”",
             },
             clearInput,
           );
@@ -589,12 +660,11 @@ function CommandPlayground() {
           addMessage(
             `/${original}`,
             selectedError?.response ??
-              "❌ Something went wrong while processing your daily reward.",
+            "❌ Something went wrong while processing your daily reward.",
             undefined,
             clearInput,
           );
         }
-
         return;
       }
 
@@ -630,23 +700,22 @@ function CommandPlayground() {
         },
         clearInput,
       );
-
       return;
     }
 
     addMessage(
       `/${original}`,
       [
-        `${command.description}`,
+        command.description,
         `Usage: ${command.usage}`,
         `Category: ${command.category}`,
         ...(command.details ?? []).map((detail) => `• ${detail}`),
         ...(command.example
           ? [
-              "",
-              `Example: ${command.example.input}`,
-              command.example.response,
-            ]
+            "",
+            `Example: ${command.example.input}`,
+            command.example.response,
+          ]
           : []),
         "",
         "This is a local command preview. It does not execute the Discord command.",
@@ -672,14 +741,12 @@ function CommandPlayground() {
 
   function schedulePassive() {
     stopPassiveTimer();
-
     if (interactionRef.current) return;
 
     const delay = 10000 + Math.floor(Math.random() * 5001);
 
     passiveTimerRef.current = setTimeout(() => {
       passiveTimerRef.current = null;
-
       if (interactionRef.current) return;
 
       const availableCommands = commandKnowledge.filter(
@@ -689,11 +756,9 @@ function CommandPlayground() {
       if (availableCommands.length > 0) {
         const command =
           availableCommands[
-            passiveIndexRef.current % availableCommands.length
+          passiveIndexRef.current % availableCommands.length
           ];
-
         passiveIndexRef.current += 1;
-
         runDemo(`/${command.name}`, false);
       } else {
         runDemo("/daily", false);
@@ -729,7 +794,6 @@ function CommandPlayground() {
 
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
-
     if (!input.trim()) return;
 
     enterDemoMode();
@@ -750,310 +814,298 @@ function CommandPlayground() {
   return (
     <section
       id="command-playground"
-      className="relative z-10 scroll-mt-8 px-6 pb-14"
+      className="relative z-10 scroll-mt-8 px-6 pb-20 pt-5"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="mb-6 text-center">
-          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#73d9eb]">
-            Interactive preview
-          </p>
+        <div className="mb-8 grid items-end gap-5 sm:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-xs font-medium text-[#73d9eb]">
+              Try it yourself
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#f4f8ff] sm:text-3xl">
+              Step inside Quill &amp; Ink
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-[#91aabd]">
+              Try a command and see a locally recreated response based on the
+              command knowledge defined for this website.
+            </p>
+          </div>
 
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#f4f8ff] sm:text-3xl">
-            Step inside Quill & Ink.
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#91aabd]">
-            Try a command to see a locally recreated response based on the
-            command knowledge defined for this website.
-          </p>
+          <div className="hidden items-center gap-2 pb-1 text-xs text-[#8198aa] sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#73d9a5]" />
+            Interactive local preview
+          </div>
         </div>
 
-        <div className="relative isolate overflow-hidden rounded-2xl border border-[#73d9eb]/20 bg-[#071827]/75 shadow-[0_24px_80px_rgba(0,0,0,0.32),0_0_40px_rgba(115,217,235,0.035)] backdrop-blur-2xl">
+        <div className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-32 -top-40 -z-10 h-80 w-80 rounded-full bg-[#73d9eb]/[0.07] blur-[100px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-40 -right-24 -z-10 h-80 w-80 rounded-full bg-[#d0b16b]/[0.055] blur-[110px]"
+            className="absolute -inset-5 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(115,217,235,0.07),transparent_68%)] blur-2xl"
           />
 
-          <div className="flex min-h-12 items-center justify-between gap-3 border-b border-[#6d89a3]/15 bg-[#071827]/90 px-4 sm:px-5">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#73d9eb]/25 bg-[#73d9eb]/[0.08] text-[10px] font-bold text-[#73d9eb]">
-                Q&I
-              </span>
+          <div className="relative overflow-hidden rounded-xl border border-[#6d89a3]/25 bg-[#071827]/90 shadow-[0_28px_90px_rgba(0,0,0,0.32)]">
+            <div className="flex min-h-12 items-center justify-between gap-3 border-b border-[#6d89a3]/15 px-4 sm:px-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#73d9eb]/10 text-[10px] font-bold text-[#73d9eb]">
+                  Q&I
+                </span>
+                <span className="truncate text-sm font-semibold text-[#f2f3f5]">
+                  Quill &amp; Ink Preview
+                </span>
+              </div>
 
-              <span className="truncate text-sm font-semibold text-[#f2f3f5]">
-                Quill & Ink Preview
+              <span className="flex shrink-0 items-center gap-2 text-[10px] text-[#91aabd]">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${previewMode === "demo" ? "bg-[#d0b16b]" : "bg-[#73d9a5]"
+                    }`}
+                />
+                {previewMode === "demo" ? "Demo mode" : "Passive preview"}
               </span>
             </div>
 
-            <span className="flex shrink-0 items-center gap-2 text-[10px] text-[#91aabd]">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  previewMode === "demo"
-                    ? "bg-[#d0b16b] shadow-[0_0_8px_rgba(208,177,107,0.4)]"
-                    : "bg-[#73d9a5] shadow-[0_0_8px_rgba(115,217,165,0.4)]"
-                }`}
-              />
-              {previewMode === "demo" ? "Demo mode" : "Passive preview"}
-            </span>
-          </div>
-
-          <div className="flex min-w-0 flex-col bg-[#061321]/65">
-            <header className="flex h-[58px] shrink-0 items-center justify-between gap-3 border-b border-[#6d89a3]/15 bg-[#091c2b]/55 px-4 sm:px-5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="text-2xl font-light leading-none text-[#73d9eb]/75"
-                >
-                  #
-                </span>
-
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-[#f2f3f5]">
-                    command-preview
-                  </h3>
-
-                  <p className="mt-0.5 truncate text-[10px] text-[#8198aa]">
-                    Quill & Ink · Local demo
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={resetConversation}
-                className="shrink-0 rounded-md border border-transparent px-2.5 py-1.5 text-[10px] font-medium text-[#91aabd] transition hover:border-[#6d89a3]/20 hover:bg-white/[0.04] hover:text-[#f4f8ff]"
-              >
-                Clear chat
-              </button>
-            </header>
-
-            <div
-              ref={messagesContainerRef}
-              aria-label="Command preview messages"
-              aria-live="polite"
-              className="h-[340px] shrink-0 overflow-y-auto overscroll-contain sm:h-[390px] [scrollbar-color:#294353_#071827] [scrollbar-width:thin]"
-            >
-              <div className="flex min-h-full flex-col justify-end px-3 pb-4 pt-5 sm:px-5">
-                {messages.length === 0 ? (
-                  <div className="my-auto flex flex-col items-center justify-center px-4 py-10 text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#73d9eb]/20 bg-[#73d9eb]/[0.06] text-3xl font-light text-[#73d9eb] shadow-[0_0_30px_rgba(115,217,235,0.05)]">
-                      #
-                    </div>
-
-                    <h4 className="text-base font-bold text-[#f2f3f5]">
-                      Welcome to #command-preview
-                    </h4>
-
-                    <p className="mt-2 max-w-sm text-xs leading-5 text-[#91aabd]">
-                      {commandKnowledge.length
-                        ? `${commandKnowledge.length} command${commandKnowledge.length === 1 ? "" : "s"} available. Try /daily or search for a command or feature.`
-                        : "No command knowledge has been added yet. Add verified command metadata to commandKnowledge.ts to populate this preview."}
+            <div className="flex min-w-0 flex-col bg-[#061321]/65">
+              <header className="flex h-[58px] shrink-0 items-center justify-between gap-3 border-b border-[#6d89a3]/15 bg-[#091c2b]/55 px-4 sm:px-5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span aria-hidden="true" className="text-xl text-[#73d9eb]/75">
+                    #
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-semibold text-[#f2f3f5]">
+                      command-preview
+                    </h3>
+                    <p className="mt-0.5 truncate text-[10px] text-[#8198aa]">
+                      Quill &amp; Ink · Local demo
                     </p>
-
-                    <div className="mt-5 flex flex-wrap justify-center gap-2">
-                      {["/daily", "/daily claimed", "/daily error"].map(
-                        (example) => (
-                          <button
-                            key={example}
-                            type="button"
-                            onClick={() => runExample(example)}
-                            className="rounded-full border border-[#73d9eb]/20 bg-[#73d9eb]/[0.045] px-3 py-1.5 text-[10px] text-[#a8dce5] transition hover:border-[#d0b16b]/35 hover:bg-[#d0b16b]/[0.06] hover:text-[#e5c980]"
-                          >
-                            {example}
-                          </button>
-                        ),
-                      )}
-                    </div>
                   </div>
-                ) : (
-                  <div className="space-y-5">
-                    {messages.map((message) => {
-                      const isBot = message.role === "bot";
+                </div>
 
-                      return (
-                        <article
-                          key={message.id}
-                          className="flex min-w-0 items-start gap-3"
-                        >
-                          <div
-                            aria-hidden="true"
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                              isBot
-                                ? "border border-[#73d9eb]/25 bg-[#153744]/80 text-[#73d9eb]"
-                                : "border border-[#8b97ff]/25 bg-[#5865f2]/90 text-white"
-                            }`}
+                <button
+                  type="button"
+                  onClick={resetConversation}
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-transparent px-3 py-2 text-xs font-medium text-[#91aabd] transition-[transform,border-color,color,background-color] duration-300 hover:border-[#6d89a3]/25 hover:bg-[#6d89a3]/[0.08] hover:text-[#f4f8ff] active:scale-[.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]/70"
+                >
+                  Clear chat
+                </button>
+              </header>
+
+              <div
+                ref={messagesContainerRef}
+                aria-label="Command preview messages"
+                aria-live="polite"
+                className="h-[340px] shrink-0 overflow-y-auto overscroll-contain sm:h-[390px] [scrollbar-color:#294353_#071827] [scrollbar-width:thin]"
+              >
+                <div className="flex min-h-full flex-col justify-end px-3 pb-4 pt-5 sm:px-5">
+                  {messages.length === 0 ? (
+                    <div className="my-auto flex flex-col items-center justify-center px-4 py-10 text-center">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#73d9eb]/15 bg-[#73d9eb]/[0.07] text-2xl font-light text-[#73d9eb]">
+                        #
+                      </div>
+
+                      <h4 className="text-base font-semibold text-[#f2f3f5]">
+                        Welcome to #command-preview
+                      </h4>
+
+                      <p className="mt-2 max-w-sm text-xs leading-5 text-[#91aabd]">
+                        {commandKnowledge.length
+                          ? `${commandKnowledge.length} command${commandKnowledge.length === 1 ? "" : "s"} available. Try /daily or search for a command or feature.`
+                          : "No command knowledge has been added yet. Add verified command metadata to commandKnowledge.ts to populate this preview."}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap justify-center gap-2">
+                        {["/daily", "/daily claimed", "/daily error"].map(
+                          (example) => (
+                            <button
+                              key={example}
+                              type="button"
+                              onClick={() => runExample(example)}
+                              className="inline-flex min-h-10 items-center justify-center rounded-md border border-[#73d9eb]/15 bg-[#73d9eb]/[0.06] px-4 py-2.5 text-xs font-medium text-[#a8dce5] transition-[transform,border-color,background-color,color] duration-300 hover:-translate-y-0.5 hover:border-[#73d9eb]/45 hover:bg-[#73d9eb]/15 hover:text-[#d8f8fc] active:translate-y-0 active:scale-[.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]/75"
+                            >
+                              {example}
+                            </button>
+                          ),
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-5">
+                      {messages.map((message) => {
+                        const isBot = message.role === "bot";
+
+                        return (
+                          <article
+                            key={message.id}
+                            className="flex min-w-0 items-start gap-3"
                           >
-                            {isBot ? "Q&I" : "YOU"}
-                          </div>
-
-                          <div className="min-w-0 flex-1 pt-0.5">
-                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                              <span
-                                className={`text-[13px] font-medium ${
-                                  isBot ? "text-[#73d9eb]" : "text-[#f2f3f5]"
+                            <div
+                              aria-hidden="true"
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${isBot
+                                  ? "bg-[#153744] text-[#73d9eb]"
+                                  : "bg-[#5865f2] text-white"
                                 }`}
-                              >
-                                {isBot ? "Quill & Ink" : "You"}
-                              </span>
-
-                              {isBot && (
-                                <span className="rounded-[3px] bg-[#5865f2] px-1 py-0.5 text-[8px] font-bold uppercase leading-none text-white">
-                                  BOT
-                                </span>
-                              )}
-
-                              <time className="text-[9px] text-[#8198aa]">
-                                {message.timestamp}
-                              </time>
+                            >
+                              {isBot ? "Q&I" : "YOU"}
                             </div>
 
-                            {message.embed ? (
-                              <div
-                                className="mt-2 max-w-lg overflow-hidden rounded-lg border border-[#6d89a3]/20 bg-[#091c2b]/95 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
-                                style={{
-                                  borderLeft: `4px solid #${message.embed.color.toString(16).padStart(6, "0")}`,
-                                }}
-                              >
-                                <div className="p-3.5">
-                                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#91aabd]">
-                                    {message.embed.author}
-                                  </p>
+                            <div className="min-w-0 flex-1 pt-0.5">
+                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                <span
+                                  className={`text-[13px] font-medium ${isBot ? "text-[#73d9eb]" : "text-[#f2f3f5]"
+                                    }`}
+                                >
+                                  {isBot ? "Quill & Ink" : "You"}
+                                </span>
 
-                                  <h4 className="mt-2 text-sm font-bold text-[#f2f3f5]">
-                                    {message.embed.title}
-                                  </h4>
+                                {isBot && (
+                                  <span className="rounded-sm bg-[#5865f2] px-1 py-0.5 text-[8px] font-bold uppercase leading-none text-white">
+                                    BOT
+                                  </span>
+                                )}
 
-                                  <p className="mt-2 whitespace-pre-wrap break-words text-[13px] leading-[1.65] text-[#dbdee1]">
-                                    {message.embed.description}
-                                  </p>
-
-                                  {message.embed.fields.length > 0 && (
-                                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                      {message.embed.fields.map(
-                                        (field, index) => (
-                                          <div
-                                            key={`${field.name}-${index}`}
-                                            className={
-                                              field.inline
-                                                ? "min-w-0"
-                                                : "col-span-full min-w-0"
-                                            }
-                                          >
-                                            <p className="text-[12px] font-bold text-[#f2f3f5]">
-                                              {field.name}
-                                            </p>
-
-                                            <p className="mt-1 whitespace-pre-wrap break-words text-[13px] text-[#dbdee1]">
-                                              {field.value}
-                                            </p>
-                                          </div>
-                                        ),
-                                      )}
-                                    </div>
-                                  )}
-
-                                  {message.embed.footer && (
-                                    <p className="mt-4 border-t border-[#6d89a3]/15 pt-3 text-[10px] text-[#91aabd]">
-                                      {message.embed.footer}
-                                    </p>
-                                  )}
-                                </div>
+                                <time className="text-[9px] text-[#8198aa]">
+                                  {message.timestamp}
+                                </time>
                               </div>
-                            ) : (
-                              <p className="mt-1 whitespace-pre-wrap break-words text-[13px] leading-[1.65] text-[#dbdee1]">
-                                {message.content}
-                              </p>
-                            )}
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
 
-            <div className="shrink-0 border-t border-[#6d89a3]/10 bg-[#071827]/55 px-3 pb-3 pt-3 sm:px-5 sm:pb-5">
-              <form
-                onSubmit={handleSubmit}
-                className="rounded-xl border border-[#6d89a3]/20 bg-[#091c2b]/90 px-3 py-2 transition-[border-color,box-shadow] duration-300 focus-within:border-[#73d9eb]/40 focus-within:shadow-[0_0_24px_rgba(115,217,235,0.05)]"
-              >
-                <label htmlFor="demo-command-input" className="sr-only">
-                  Enter a command or search command knowledge
-                </label>
+                              {message.embed ? (
+                                <div
+                                  className="mt-2 max-w-lg overflow-hidden rounded-lg border border-[#6d89a3]/20 bg-[#091c2b]/95"
+                                  style={{
+                                    borderLeft: `4px solid #${message.embed.color.toString(16).padStart(6, "0")}`,
+                                  }}
+                                >
+                                  <div className="p-3.5">
+                                    <p className="text-[10px] font-bold text-[#91aabd]">
+                                      {message.embed.author}
+                                    </p>
 
-                <div className="flex min-w-0 items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-lg font-light text-[#73d9eb]/75"
-                  >
-                    +
-                  </span>
+                                    <h4 className="mt-2 text-sm font-bold text-[#f2f3f5]">
+                                      {message.embed.title}
+                                    </h4>
 
-                  <input
-                    id="demo-command-input"
-                    value={input}
-                    onFocus={enterDemoMode}
-                    onChange={(event) => {
-                      enterDemoMode();
-                      setInput(event.target.value.replace(/^\/+/, ""));
-                    }}
-                    placeholder="Try /daily, /daily claimed, or /daily error"
-                    autoComplete="off"
-                    className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#dbdee1] outline-none placeholder:text-[#8198aa]"
-                  />
+                                    <p className="mt-2 whitespace-pre-wrap break-words text-[13px] leading-[1.65] text-[#dbdee1]">
+                                      {message.embed.description}
+                                    </p>
 
-                  <button
-                    type="submit"
-                    disabled={!input.trim()}
-                    aria-label="Run local command preview"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#73d9eb] transition hover:bg-[#73d9eb]/10 hover:text-[#a0eaf5] disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-[18px] w-[18px]"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 12 20 4 14 20 11 13 4 12Z"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="m11 13 9-9"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
+                                    {message.embed.fields.length > 0 && (
+                                      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        {message.embed.fields.map(
+                                          (field, index) => (
+                                            <div
+                                              key={`${field.name}-${index}`}
+                                              className={
+                                                field.inline
+                                                  ? "min-w-0"
+                                                  : "col-span-full min-w-0"
+                                              }
+                                            >
+                                              <p className="text-[12px] font-bold text-[#f2f3f5]">
+                                                {field.name}
+                                              </p>
+                                              <p className="mt-1 whitespace-pre-wrap break-words text-[13px] text-[#dbdee1]">
+                                                {field.value}
+                                              </p>
+                                            </div>
+                                          ),
+                                        )}
+                                      </div>
+                                    )}
+
+                                    {message.embed.footer && (
+                                      <p className="mt-4 border-t border-[#6d89a3]/15 pt-3 text-[10px] text-[#91aabd]">
+                                        {message.embed.footer}
+                                      </p>
+                                    )}
+                                  </div>
+                                </div>
+                              ) : (
+                                <p className="mt-1 whitespace-pre-wrap break-words text-[13px] leading-[1.65] text-[#dbdee1]">
+                                  {message.content}
+                                </p>
+                              )}
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </form>
+              </div>
 
-              <p className="mt-2 px-1 text-[10px] leading-4 text-[#8198aa]">
-                Try <span className="text-[#b5bac1]">/daily</span>,{" "}
-                <span className="text-[#b5bac1]">/daily claimed</span>,{" "}
-                <span className="text-[#b5bac1]">/daily error</span>, or
-                search for a command or feature.
-              </p>
+              <div className="shrink-0 border-t border-[#6d89a3]/10 bg-[#071827]/55 px-3 pb-3 pt-3 sm:px-5 sm:pb-5">
+                <form
+                  onSubmit={handleSubmit}
+                  className="rounded-lg border border-[#6d89a3]/20 bg-[#091c2b]/90 px-3 py-2 transition-colors duration-500 focus-within:border-[#73d9eb]/40"
+                >
+                  <label htmlFor="demo-command-input" className="sr-only">
+                    Enter a command or search command knowledge
+                  </label>
 
-              <p className="mt-1 px-1 text-[10px] leading-4 text-[#617b90]">
-                Responses are reconstructed from local metadata. This panel
-                does not execute commands or connect to Discord.
-              </p>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden="true" className="text-lg text-[#73d9eb]/75">
+                      +
+                    </span>
+
+                    <input
+                      id="demo-command-input"
+                      value={input}
+                      onFocus={enterDemoMode}
+                      onChange={(event) => {
+                        enterDemoMode();
+                        setInput(event.target.value.replace(/^\/+/, ""));
+                      }}
+                      placeholder="Try /daily, /daily claimed, or /daily error"
+                      autoComplete="off"
+                      className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#dbdee1] outline-none placeholder:text-[#8198aa]"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={!input.trim()}
+                      aria-label="Run local command preview"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-transparent text-[#73d9eb] transition-[transform,border-color,background-color,color,opacity] duration-300 hover:border-[#73d9eb]/20 hover:bg-[#73d9eb]/10 hover:text-[#a0eaf5] active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]/75 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-transparent disabled:text-[#617b90] disabled:opacity-45 disabled:active:scale-100"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-[18px] w-[18px]"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 12 20 4 14 20 11 13 4 12Z"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="m11 13 9-9"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </form>
+
+                <p className="mt-2 px-1 text-[10px] leading-4 text-[#8198aa]">
+                  Try <span className="text-[#b5bac1]">/daily</span>,{" "}
+                  <span className="text-[#b5bac1]">/daily claimed</span>,{" "}
+                  <span className="text-[#b5bac1]">/daily error</span>, or
+                  search for a command or feature.
+                </p>
+
+                <p className="mt-1 px-1 text-[10px] leading-4 text-[#617b90]">
+                  Responses are reconstructed from local metadata. This panel
+                  does not execute commands or connect to Discord.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <p className="mx-auto mt-3 max-w-2xl text-center text-[10px] leading-5 text-[#617b90]">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[10px] leading-5 text-[#617b90]">
           Prototype only. No live Discord connection, server data, database
           access, or economy actions are used.
         </p>
@@ -1071,27 +1123,23 @@ function GlobalSection({
 }) {
   return (
     <section>
-      <div className="mb-6">
-        <div className="mb-4 flex items-center gap-4">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#6d89a3]/15" />
-          <span className="text-xs uppercase tracking-[0.28em] text-[#718ba1]">
-            Global
-          </span>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#6d89a3]/15" />
-        </div>
-
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#f4f8ff] sm:text-3xl">
-            Beyond individual servers.
+      <div className="mb-8 grid items-end gap-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-xs font-medium text-[#d0b16b]">
+            Connected communities
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold text-[#f4f8ff] sm:text-3xl">
+            Beyond individual servers
           </h2>
-          <p className="mt-3 text-sm leading-6 text-[#91aabd]">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#91aabd]">
             Discover the systems that connect your server to the wider
-            Quill & Ink experience.
+            Quill &amp; Ink experience.
           </p>
         </div>
+
       </div>
 
-      <div className="columns-1 gap-3 sm:columns-2 sm:gap-4">
+      <div className="grid gap-4 lg:grid-cols-2">
         {globalSystems.map((system) => (
           <GlobalSystemCard
             key={system.id}
@@ -1109,46 +1157,40 @@ export default function ExplorePage() {
   const [expandedPluginId, setExpandedPluginId] = useState<string | null>(
     null,
   );
-
   const [expandedSystemId, setExpandedSystemId] = useState<string | null>(
     null,
   );
 
   return (
-    <main className="relative min-h-screen overflow-hidden text-[#f4f8ff]">
+    <main className="relative min-h-screen overflow-hidden text-[#f4f8ff] motion-reduce:scroll-auto">
+      {/* Navigation */}
       <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link
           href="/"
-          className="group text-lg font-semibold tracking-[0.18em] text-[#f4f8ff]"
+          className="text-lg font-semibold tracking-[0.12em] text-[#f4f8ff] transition-colors duration-700 hover:text-[#d0b16b]"
         >
-          <span className="transition duration-300 group-hover:text-[#d0b16b]">
-            QUILL & INK
-          </span>
+          QUILL &amp; INK
         </Link>
 
         <div className="hidden items-center gap-8 text-sm text-[#8ea8bc] md:flex">
-          <Link href="/explore" className="relative text-[#d0b16b]">
+          <Link href="/explore" className="text-[#d0b16b]">
             Explore
-            <span className="absolute -bottom-2 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#d0b16b]/70 to-transparent" />
           </Link>
-
           <Link
             href="/pricing"
-            className="transition duration-300 hover:text-[#d0b16b]"
+            className="rounded-sm transition-colors duration-300 hover:text-[#d0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b]/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#030a12]"
           >
             Pricing
           </Link>
-
           <Link
             href="/about"
-            className="transition duration-300 hover:text-[#d0b16b]"
+            className="rounded-sm transition-colors duration-300 hover:text-[#d0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b]/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#030a12]"
           >
             About
           </Link>
-
           <Link
             href="/contact"
-            className="transition duration-300 hover:text-[#d0b16b]"
+            className="rounded-sm transition-colors duration-300 hover:text-[#d0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b]/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#030a12]"
           >
             Contact
           </Link>
@@ -1156,203 +1198,246 @@ export default function ExplorePage() {
 
         <a
           href="https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2833847071407158&integration_type=0&scope=applications.commands+bot"
-          className="rounded-full border border-[#73d9eb]/25 bg-[#071827]/80 px-5 py-2.5 text-sm font-medium text-[#73d9eb] shadow-[0_0_30px_rgba(115,217,235,0.04)] backdrop-blur-xl transition duration-300 hover:border-[#d0b16b]/50 hover:bg-[#0a2035] hover:text-[#d0b16b] hover:shadow-[0_0_30px_rgba(208,177,107,0.08)]"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#73d9eb]/25 bg-[#071827]/80 px-5 py-2.5 text-sm font-medium text-[#73d9eb] transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#73d9eb]/55 hover:bg-[#0a2035] hover:text-[#a0eaf5] hover:shadow-[0_8px_24px_rgba(115,217,235,0.08)] active:translate-y-0 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061321]"
         >
           Add to Discord
         </a>
       </nav>
 
-      <section className="relative z-10 px-6 pb-12 pt-14 text-center sm:pb-14 sm:pt-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-4 flex items-center justify-center gap-4">
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#d0b16b]/40" />
+      {/* Hero */}
+      <section className="relative z-10 px-6 pb-12 pt-10 sm:pb-16 sm:pt-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(35,103,132,0.16),transparent_68%)] blur-2xl"
+        />
 
-            <span className="text-[10px] font-medium uppercase tracking-[0.4em] text-[#d0b16b]">
-              The Collection
-            </span>
-
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#d0b16b]/40" />
-          </div>
-
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#73d9eb]/90">
-            Explore Quill & Ink
-          </p>
-
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#f4f8ff] sm:text-5xl">
-            Tools for communities.
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#91aabd] sm:text-base">
-            Discover the systems, tools, and experiences that make up Quill &
-            Ink. Start with the essentials, then explore what your community
-            can build on top of them.
-          </p>
-        </div>
-      </section>
-
-      <CommandPlayground />
-
-      <section className="relative z-10 px-6 pb-14">
-        <div className="mx-auto max-w-6xl space-y-12">
-          {categories.map((category) => {
-            if (category.id === "global") {
-              return (
-                <GlobalSection
-                  key={category.id}
-                  expandedSystemId={expandedSystemId}
-                  onToggle={(systemId) =>
-                    setExpandedSystemId((current) =>
-                      current === systemId ? null : systemId,
-                    )
-                  }
-                />
-              );
-            }
-
-            const categoryPlugins = plugins.filter(
-              (plugin) => plugin.category === category.id,
-            );
-
-            return (
-              <section key={category.id}>
-                <div className="mb-6">
-                  <div className="mb-4 flex items-center gap-4">
-                    <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#6d89a3]/15" />
-
-                    <span className="text-[10px] uppercase tracking-[0.28em] text-[#718ba1]">
-                      {category.name}
-                    </span>
-
-                    <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#6d89a3]/15" />
-                  </div>
-
-                  <div className="mx-auto max-w-3xl text-center">
-                    <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#f4f8ff] sm:text-3xl">
-                      {category.name}
-                    </h2>
-
-                    <p className="mt-3 text-sm leading-6 text-[#91aabd]">
-                      {category.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="columns-1 gap-3 sm:columns-2 sm:gap-4">
-                  {categoryPlugins.map((plugin) => (
-                    <PluginCard
-                      key={plugin.id}
-                      plugin={plugin}
-                      expanded={expandedPluginId === plugin.id}
-                      onToggle={() =>
-                        setExpandedPluginId((current) =>
-                          current === plugin.id ? null : plugin.id,
-                        )
-                      }
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="relative z-10 px-6 pb-16">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#d0b16b]/20 bg-[#071827]/75 p-6 text-center shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:p-9">
-          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#d0b16b]">
-            Quill & Ink Premium
-          </p>
-
-          <h2 className="mx-auto mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-[#f4f8ff] sm:text-3xl">
-            More experiences. More possibilities.
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#91aabd]">
-            Premium plugins are marked throughout the collection. Learn what
-            Premium includes and how it works on the pricing page.
-          </p>
-
-          <Link
-            href="/pricing"
-            className="mt-6 inline-flex rounded-full bg-[#d0b16b] px-6 py-3 text-sm font-semibold text-[#061525] transition hover:bg-[#e5c980]"
-          >
-            Learn about Premium
-          </Link>
-        </div>
-      </section>
-
-      <section className="relative z-10 px-6 pb-16 pt-4">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mx-auto mb-6 flex items-center justify-center gap-4">
-            <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#73d9eb]/20" />
-            <span className="text-xs text-[#d0b16b]/60">✦</span>
-            <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#73d9eb]/20" />
-          </div>
-
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#d0b16b]">
-            Made to grow
-          </p>
-
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#f4f8ff] sm:text-3xl">
-            More is always being written.
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#91aabd]">
-            Quill & Ink is designed to grow with the communities that use it.
-            New tools and experiences can become part of the collection over
-            time.
-          </p>
-        </div>
-      </section>
-
-      <footer className="relative z-10 border-t border-[#6d89a3]/15 bg-[#030a12]/55 px-6 py-8 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 text-sm text-[#687f91] sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-semibold tracking-wide text-[#dce8ef]">
-              Quill & Ink
+        <div className="relative mx-auto max-w-6xl">
+          <div className="relative z-10 max-w-3xl py-6 text-center lg:text-left">
+            <p className="text-sm font-medium text-[#d0b16b]">
+              A collection of tools for Discord
             </p>
 
-            <p className="mt-1">Built for communities. Made for stories.</p>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.12] tracking-tight text-[#f4f8ff] sm:text-5xl lg:text-[3.8rem]">
+              Tools for communities
+              <span className="mt-1 block text-[#73d9eb]">
+                Space for stories
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#a0b4c5] sm:text-base lg:mx-0">
+              From everyday server essentials to systems that bring
+              communities together, explore what Quill &amp; Ink can add to
+              your Discord.
+            </p>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a
+                href="#command-playground"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#73d9eb] px-7 py-3 text-sm font-semibold text-[#061525] transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:bg-[#a0eaf5] hover:shadow-[0_10px_28px_rgba(115,217,235,0.2)] active:translate-y-0 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a0eaf5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061321]"
+              >
+                Try a command
+                <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:translate-y-1">↓</span>
+              </a>
+
+              <a
+                href="#plugin-collection"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#6d89a3]/30 bg-[#071827]/60 px-7 py-3 text-sm font-medium text-[#dce8ef] transition-[transform,border-color,color,background-color] duration-500 hover:-translate-y-0.5 hover:border-[#d0b16b]/50 hover:bg-[#0a1d2b] hover:text-[#e5c980] active:translate-y-0 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061321]"
+              >
+                Browse the collection
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-[#8198aa] lg:justify-start">
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#73d9a5]" />
+                Built for Discord communities
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d0b16b]" />
+                Basic and Premium tools
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link
-              href="/about"
-              className="transition duration-300 hover:text-[#d0b16b]"
-            >
-              About
-            </Link>
+        </div>
+      </section>
 
-            <Link
-              href="/pricing"
-              className="transition duration-300 hover:text-[#d0b16b]"
-            >
-              Pricing
-            </Link>
+      {/* Command playground */}
+      <CommandPlayground />
 
-            <Link
-              href="/contact"
-              className="transition duration-300 hover:text-[#d0b16b]"
-            >
-              Contact
-            </Link>
+      {/* Plugin collection */}
+      <section
+        id="plugin-collection"
+        className="relative z-10 scroll-mt-8 px-6 pb-20 pt-8"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 flex flex-col gap-4 border-b border-[#6d89a3]/15 pb-7 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#d0b16b]">
+                Find what fits your server
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold text-[#f4f8ff] sm:text-4xl">
+                Explore the collection
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#91aabd]">
+                Browse the tools and experiences available across Quill &amp;
+                Ink. Open a plugin to learn more about its features and
+                commands.
+              </p>
+            </div>
 
-            <Link
-              href="/privacy"
-              className="transition duration-300 hover:text-[#d0b16b]"
-            >
-              Privacy
-            </Link>
+            <div className="flex items-center gap-4 text-xs text-[#8198aa]">
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#73d9eb]" />
+                Basic
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#d0b16b]" />
+                Premium
+              </span>
+            </div>
+          </div>
 
-            <Link
-              href="/terms"
-              className="transition duration-300 hover:text-[#d0b16b]"
-            >
-              Terms
-            </Link>
+          <div className="space-y-16">
+            {categories.map((category) => {
+              if (category.id === "global") {
+                return (
+                  <GlobalSection
+                    key={category.id}
+                    expandedSystemId={expandedSystemId}
+                    onToggle={(systemId) =>
+                      setExpandedSystemId((current) =>
+                        current === systemId ? null : systemId,
+                      )
+                    }
+                  />
+                );
+              }
+
+              const categoryPlugins = plugins.filter(
+                (plugin) => plugin.category === category.id,
+              );
+
+              return (
+                <section key={category.id}>
+                  <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <h2 className="text-2xl font-semibold text-[#f4f8ff]">
+                        {category.name}
+                      </h2>
+                      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#91aabd]">
+                        {category.description}
+                      </p>
+                    </div>
+
+                    <span className="text-xs text-[#718ba1]">
+                      {categoryPlugins.length}{" "}
+                      {categoryPlugins.length === 1 ? "plugin" : "plugins"}
+                    </span>
+                  </div>
+
+                  {categoryPlugins.length > 0 ? (
+                    <div className="columns-1 gap-4 sm:columns-2 lg:gap-5">
+                      {categoryPlugins.map((plugin) => (
+                        <PluginCard
+                          key={plugin.id}
+                          plugin={plugin}
+                          expanded={expandedPluginId === plugin.id}
+                          onToggle={() =>
+                            setExpandedPluginId((current) =>
+                              current === plugin.id ? null : plugin.id,
+                            )
+                          }
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="rounded-xl border border-dashed border-[#6d89a3]/20 px-5 py-7 text-sm text-[#8198aa]">
+                      No plugins are listed in this category yet.
+                    </p>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Premium feature */}
+      <section className="relative z-10 overflow-hidden px-6 pb-20">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#d0b16b]/25 bg-[#0a1b29]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#d0b16b]/[0.09] blur-[80px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-36 left-1/4 h-64 w-64 rounded-full bg-[#73d9eb]/[0.045] blur-[75px]"
+          />
+
+          <div className="relative grid items-center gap-8 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1fr_auto] lg:px-12">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#d0b16b]/70" />
+                <p className="text-xs font-medium text-[#d0b16b]">
+                  Quill &amp; Ink Premium
+                </p>
+              </div>
+
+              <h2 className="mt-4 text-2xl font-semibold leading-tight text-[#f4f8ff] sm:text-3xl">
+                A little more room to create.
+              </h2>
+
+              <p className="mt-4 text-sm leading-7 text-[#a0b4c5]">
+                Premium plugins are marked throughout the collection. Discover
+                what Premium includes and find the plan that works for your
+                community.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-3 lg:items-end">
+              <Link
+                href="/pricing"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#d0b16b] px-7 py-3 text-sm font-semibold text-[#061525] transition-[transform,background-color,box-shadow] duration-400 hover:-translate-y-1 hover:bg-[#e5c980] hover:shadow-[0_10px_28px_rgba(208,177,107,0.2)] active:translate-y-0 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5c980] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1b29]"
+              >
+                Explore Premium
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </Link>
+              <span className="text-xs text-[#8198aa]">
+                See plans and details
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing section */}
+      <section className="relative z-10 px-6 pb-20 pt-2">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="text-2xl font-semibold text-[#f4f8ff] sm:text-3xl">
+            Your community. Your next chapter.
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#91aabd]">
+            Bring Quill &amp; Ink into your Discord server and see what your
+            community can make of it.
+          </p>
+
+          <a
+            href="https://discord.com/oauth2/authorize?client_id=1535187211958489208&permissions=2833847071407158&integration_type=0&scope=applications.commands+bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#73d9eb]/30 bg-[#73d9eb]/[0.08] px-7 py-3 text-sm font-semibold text-[#73d9eb] transition-[transform,border-color,background-color,color,box-shadow] duration-400 hover:-translate-y-1 hover:border-[#73d9eb]/55 hover:bg-[#73d9eb]/[0.14] hover:text-[#a0eaf5] hover:shadow-[0_10px_28px_rgba(115,217,235,0.12)] active:translate-y-0 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061321]"
+          >
+            Add Quill &amp; Ink
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </a>
+        </div>
+      </section>
+
     </main>
   );
 }

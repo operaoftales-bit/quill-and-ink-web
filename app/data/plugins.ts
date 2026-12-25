@@ -44,6 +44,13 @@ export const globalSystems: GlobalSystem[] = [
       "A dedicated Nickel reserve for every Quill & Ink server, supporting member-based allocations and the server economy.",
     tag: "Server Bank",
   },
+  {
+    id: "communitynetwork",
+    name: "Community Network",
+    description:
+      "Discover Discord communities, explore server listings, and help others find your community through the Quill & Ink website.",
+    tag: "Community",
+  },
 ];
 
 export const categories = [

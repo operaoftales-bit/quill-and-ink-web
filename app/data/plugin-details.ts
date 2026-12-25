@@ -925,6 +925,63 @@ export const pluginDetails: PluginDetail[] = [
     },
 
     {
+        pluginId: "community-network",
+        eyebrow: "GLOBAL • COMMUNITY",
+        headline: "Give your community a place to be discovered.",
+        introduction:
+            "Connect Discord communities through a shared server discovery platform. Explore participating servers, introduce your own community to new people, and help others find places where they belong.",
+        features: [
+            {
+                title: "Discover communities",
+                description:
+                    "Explore publicly listed Discord servers on the Quill & Ink website and find communities that match your interests.",
+            },
+            {
+                title: "Submit your server",
+                description:
+                    "Server owners, Administrators and members with Manage Server permission can submit their Discord server to the Community Network for review.",
+            },
+            {
+                title: "Public server listings",
+                description:
+                    "Approved servers appear on the Community Network page, where visitors can discover their communities and explore their listings.",
+            },
+            {
+                title: "Direct server invitations",
+                description:
+                    "Visitors can use a server's available Discord invite to join a community they are interested in.",
+            },
+            {
+                title: "Application tracking",
+                description:
+                    "Check the status of your server submission and view any review notes directly through Discord.",
+            },
+            {
+                title: "Resubmit rejected applications",
+                description:
+                    "If an application is rejected, eligible server staff can make the necessary changes and submit it again.",
+            },
+            {
+                title: "Globally available commands",
+                description:
+                    "Community commands are globally available and cannot be disabled, making the Community Network accessible to participating servers.",
+            },
+        ],
+        commands: [
+            {
+                command: "/community add",
+                description:
+                    "Submit your Discord server to the Community Network for review. An optional invite_url can be provided if automatic invite creation fails.",
+            },
+            {
+                command: "/community view",
+                description:
+                    "View your server's Community Network application status, submission details and any available review notes.",
+            },
+        ],
+    },
+
+    {
         pluginId: "automod",
         eyebrow: "MODERATION • PROTECTION",
         headline: "Let your server protect itself.",

@@ -1,93 +1,108 @@
+
 const DISCORD_SUPPORT_URL = "https://discord.gg/3qbKqxBJDa";
 
 export default function ContactPage() {
   return (
-
-    <main className="relative min-h-screen overflow-hidden px-6 py-20 text-[#f4f8ff]">
-
-      <div className="relative mx-auto max-w-5xl">
+    <main className="min-h-screen px-6 py-16 text-[#f4f8ff] sm:py-20">
+      <div className="mx-auto max-w-5xl">
         <a
           href="/"
-          className="text-sm text-[#9eb6ca] transition hover:text-[#73d9eb]"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-[#9eb6ca] transition-colors duration-500 hover:text-[#73d9eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061525]"
         >
-          ← Back to Quill & Ink
+          <span aria-hidden="true">←</span>
+          Back to Quill & Ink
         </a>
 
-        <div className="mt-16 max-w-3xl">
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-[#73d9eb]">
-            Contact
-          </p>
-
-          <h1 className="mt-4 bg-gradient-to-r from-[#f7fbff] via-[#cfefff] to-[#d0b16b] bg-clip-text text-5xl font-semibold tracking-tight text-transparent sm:text-6xl">
-            Get in touch.
+        <header className="mt-16 max-w-3xl">
+          <h1 className="text-4xl font-semibold leading-tight text-[#f7fbff] sm:text-6xl">
+            Get in touch
           </h1>
 
-          <p className="mt-6 text-lg leading-8 text-[#aebfce]">
+          <p className="mt-6 max-w-2xl text-base leading-8 text-[#aebfce] sm:text-lg">
             Have a question about Quill & Ink, Premium, payments, or the
-            service? We&apos;re happy to hear from you.
+            service? We're happy to hear from you.
           </p>
-        </div>
+        </header>
 
-        <section className="mt-16 grid gap-6 sm:grid-cols-2">
-          <article className="group relative overflow-hidden rounded-3xl border border-[#73d9eb]/20 bg-[#081a2c]/80 p-8 shadow-[0_0_70px_rgba(50,190,225,0.04)] backdrop-blur-md transition duration-300 hover:border-[#73d9eb]/35 hover:shadow-[0_0_80px_rgba(50,190,225,0.08)]">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#36c9e8]/10 blur-[70px]" />
+        <section
+          aria-label="Contact options"
+          className="mt-16 grid gap-12 border-y border-[#6d89a3]/20 py-10 sm:grid-cols-[1.2fr_0.8fr] sm:gap-16 sm:py-12"
+        >
+          <article>
+            <h2 className="text-2xl font-medium text-[#f1f7ff] sm:text-3xl">
+              Quill & Ink Support
+            </h2>
 
-            <div className="relative">
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#73d9eb]">
-                Email
-              </p>
+            <p className="mt-4 max-w-xl leading-7 text-[#aebfce]">
+              For general questions, Premium enquiries, payment questions, or
+              other service-related matters.
+            </p>
 
-              <h2 className="mt-4 text-2xl font-medium text-[#f1f7ff]">
-                Quill & Ink Support
-              </h2>
+            <a
+              href="mailto:quillandinkofficial@gmail.com"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#73d9eb] px-6 py-3 font-medium text-[#061525] shadow-[0_4px_20px_rgba(115,217,235,0.08)] transition-all duration-500 ease-in-out hover:-translate-y-1 hover:bg-[#b8f0fa] hover:shadow-[0_8px_28px_rgba(115,217,235,0.18)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061525]"
+            >
+              Email us
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-500 group-hover:translate-x-1"
+              >
+                ↗
+              </span>
+            </a>
 
-              <p className="mt-4 leading-7 text-[#aebfce]">
-                For general questions, Premium enquiries, payment questions, or
-                other service-related matters.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href="mailto:quillandinkofficial@gmail.com"
-                  className="inline-flex items-center rounded-full bg-gradient-to-r from-[#73d9eb] to-[#b8f0fa] px-6 py-3 font-medium text-[#061525] transition hover:brightness-110"
-                >
-                  Email us
-                </a>
-
-                <a
-                  href={DISCORD_SUPPORT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-[#73d9eb]/35 px-6 py-3 font-medium text-[#73d9eb] transition hover:border-[#73d9eb]/70 hover:bg-[#73d9eb]/[0.06] hover:text-[#dff7ff]"
-                >
-                  Support Server
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article className="group relative overflow-hidden rounded-3xl border border-[#d0b16b]/20 bg-[#081a2c]/80 p-8 shadow-[0_0_70px_rgba(50,190,225,0.04)] backdrop-blur-md transition duration-300 hover:border-[#d0b16b]/35 hover:shadow-[0_0_80px_rgba(198,161,91,0.07)]">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#d0b16b]/[0.06] blur-[70px]" />
-
-            <div className="relative">
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#d0b16b]">
-                Premium & Payments
-              </p>
-
-              <h2 className="mt-4 text-2xl font-medium text-[#f1f7ff]">
-                Need help with a purchase?
-              </h2>
-
-              <p className="mt-4 leading-7 text-[#aebfce]">
-                If you have a question about Premium access, a payment, or a
-                transaction, contact us using the email address provided here.
+            <div className="mt-8">
+              <p className="text-sm text-[#71889b]">
+                Prefer Discord?
               </p>
 
               <a
+                href={DISCORD_SUPPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg py-2 text-[#73d9eb] transition-colors duration-500 hover:text-[#dff7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
+              >
+                Join our Support Server
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-500 group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article className="flex flex-col border-t border-[#d0b16b]/25 pt-8 sm:border-l sm:border-t-0 sm:pl-10 sm:pt-0">
+            <h2 className="text-2xl font-medium text-[#f1f7ff] sm:text-3xl">
+              Premium & Payments
+            </h2>
+
+            <p className="mt-4 leading-7 text-[#aebfce]">
+              If you have a question about Premium access, a payment, or a
+              transaction, contact us using the email address provided here.
+            </p>
+
+            <a
+              href="mailto:quillandinkofficial@gmail.com"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-lg py-2 text-[#d0b16b] transition-colors duration-500 hover:text-[#f0dcae] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b]"
+            >
+              Contact support
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <div className="mt-auto pt-8">
+              <a
                 href="/pricing"
-                className="mt-6 inline-flex items-center rounded-full border border-[#d0b16b]/35 px-6 py-3 font-medium text-[#d0b16b] transition hover:border-[#d0b16b]/70 hover:bg-[#d0b16b]/[0.06]"
+                className="group inline-flex min-h-12 w-full items-center justify-between rounded-lg border border-[#d0b16b]/35 px-5 py-3 text-[#d0b16b] transition-all duration-500 ease-in-out hover:-translate-y-0.5 hover:border-[#d0b16b]/70 hover:bg-[#d0b16b]/[0.07] hover:shadow-[0_8px_24px_rgba(208,177,107,0.07)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d0b16b] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061525]"
               >
                 View Pricing
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-500 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </a>
             </div>
           </article>
@@ -95,7 +110,6 @@ export default function ContactPage() {
 
         <section className="mt-16 max-w-3xl">
           <h2 className="text-2xl font-semibold text-[#f1f7ff]">
-            <span className="mr-2 text-[#73d9eb]">✦</span>
             Before contacting us
           </h2>
 
@@ -104,44 +118,71 @@ export default function ContactPage() {
             service, you may also find the answer in our policies.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          <nav
+            aria-label="Policies"
+            className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2"
+          >
             <a
               href="/terms"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="group inline-flex min-h-11 items-center justify-between rounded-lg px-3 text-[#73d9eb] transition-colors duration-500 hover:bg-[#73d9eb]/[0.05] hover:text-[#dff7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
             >
-              Terms & Conditions →
+              Terms & Conditions
+              <span
+                aria-hidden="true"
+                className="text-[#71889b] transition-transform duration-500 group-hover:translate-x-1 group-hover:text-[#73d9eb]"
+              >
+                →
+              </span>
             </a>
 
             <a
               href="/privacy"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="group inline-flex min-h-11 items-center justify-between rounded-lg px-3 text-[#73d9eb] transition-colors duration-500 hover:bg-[#73d9eb]/[0.05] hover:text-[#dff7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
             >
-              Privacy Policy →
+              Privacy Policy
+              <span
+                aria-hidden="true"
+                className="text-[#71889b] transition-transform duration-500 group-hover:translate-x-1 group-hover:text-[#73d9eb]"
+              >
+                →
+              </span>
             </a>
 
             <a
               href="/refunds"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="group inline-flex min-h-11 items-center justify-between rounded-lg px-3 text-[#73d9eb] transition-colors duration-500 hover:bg-[#73d9eb]/[0.05] hover:text-[#dff7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
             >
-              Cancellation & Refunds →
+              Cancellation & Refunds
+              <span
+                aria-hidden="true"
+                className="text-[#71889b] transition-transform duration-500 group-hover:translate-x-1 group-hover:text-[#73d9eb]"
+              >
+                →
+              </span>
             </a>
 
             <a
               href="/shipping"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="group inline-flex min-h-11 items-center justify-between rounded-lg px-3 text-[#73d9eb] transition-colors duration-500 hover:bg-[#73d9eb]/[0.05] hover:text-[#dff7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73d9eb]"
             >
-              Shipping Policy →
+              Shipping Policy
+              <span
+                aria-hidden="true"
+                className="text-[#71889b] transition-transform duration-500 group-hover:translate-x-1 group-hover:text-[#73d9eb]"
+              >
+                →
+              </span>
             </a>
-          </div>
+          </nav>
         </section>
 
-        <footer className="mt-24 border-t border-[#6d89a3]/15 pt-8 text-sm text-[#71889b]">
+        <footer className="mt-20 border-t border-[#6d89a3]/15 pt-8 text-sm leading-7 text-[#71889b]">
           <p>
             Quill & Ink is a digital service. For support or business
             enquiries, contact us at{" "}
             <a
               href="mailto:quillandinkofficial@gmail.com"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="text-[#73d9eb] transition-colors duration-500 hover:text-[#dff7ff] focus-visible:outline-none focus-visible:underline"
             >
               quillandinkofficial@gmail.com
             </a>
@@ -154,19 +195,13 @@ export default function ContactPage() {
               href={DISCORD_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#73d9eb] transition hover:text-[#dff7ff]"
+              className="text-[#73d9eb] transition-colors duration-500 hover:text-[#dff7ff] focus-visible:outline-none focus-visible:underline"
             >
               Support Server
             </a>{" "}
             on Discord for assistance.
           </p>
         </footer>
-
-        <div className="mt-12 flex items-center justify-center gap-4 text-[#73d9eb]/50">
-          <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#73d9eb]/40" />
-          <span className="text-sm text-[#d0b16b]/70">✦</span>
-          <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#73d9eb]/40" />
-        </div>
       </div>
     </main>
   );
