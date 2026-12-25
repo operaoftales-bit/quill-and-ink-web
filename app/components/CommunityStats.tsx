@@ -24,7 +24,19 @@ function OdometerDigit({ digit }: { digit: number }) {
   const [displayDigit, setDisplayDigit] = useState(0);
 
   useEffect(() => {
-    setDisplayDigit(digit);
+    let firstFrame = 0;
+    let secondFrame = 0;
+
+    firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        setDisplayDigit(digit);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
   }, [digit]);
 
   return (
@@ -61,21 +73,17 @@ function OdometerValue({ value }: { value: string }) {
       className="inline-flex items-baseline font-serif text-2xl font-medium tabular-nums text-[#edf4f5] sm:text-3xl"
     >
       {characters.map((character, index) => {
-        if (!/\d/.test(character)) {
-          const digitsAfter = characters
-            .slice(index + 1)
-            .filter((item) => /\d/.test(item)).length;
+        const digitsAfter = characters
+          .slice(index + 1)
+          .filter((item) => /\d/.test(item)).length;
 
+        if (!/\d/.test(character)) {
           return (
             <span key={`separator-${digitsAfter}`} aria-hidden="true">
               {character}
             </span>
           );
         }
-
-        const digitsAfter = characters
-          .slice(index + 1)
-          .filter((item) => /\d/.test(item)).length;
 
         return (
           <OdometerDigit
