@@ -30,6 +30,7 @@ Manage the Premium Ticket system. opens a presistant panel on where the command 
 
 **Subcommands identified:**
 - `/premium-ticket setup` — Create the Premium Ticket panel in this channel.
+- `/premium-ticket panel-recover` - Recover the panel from other cnat to this chat.
 - `/premium-ticket category` — Manage Premium Ticket categories.
 - `/premium-ticket add` — Add a Premium Ticket category.
 - `/premium-ticket name` — The category name.

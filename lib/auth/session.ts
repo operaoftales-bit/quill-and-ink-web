@@ -20,6 +20,7 @@ export interface AuthSession {
     avatar: string | null;
     authorizedGuilds: AuthorizedGuild[];
     communityGuilds?: AuthorizedGuild[];
+    supportServerMember?: boolean;
     issuedAt: number;
 }
 
@@ -177,6 +178,13 @@ function decodePayload(value: string): AuthSession | null {
         if (
             payload.communityGuilds !== undefined &&
             !isValidGuildList(payload.communityGuilds)
+        ) {
+            return null;
+        }
+
+        if (
+            payload.supportServerMember !== undefined &&
+            typeof payload.supportServerMember !== "boolean"
         ) {
             return null;
         }

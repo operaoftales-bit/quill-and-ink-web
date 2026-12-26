@@ -1183,82 +1183,88 @@ export const pluginDetails: PluginDetail[] = [
         ],
     },
 
-    {
-        pluginId: "premium-tickets",
-        eyebrow: "MODERATION • PREMIUM SUPPORT",
-        headline: "Build a support system around your community.",
-        introduction:
-            "Advanced private support tickets with persistent configuration for categories, staff roles and individual staff members. Give your support team a more organised way to handle different kinds of requests.",
-        features: [
-            {
-                title: "Structured support",
-                description:
-                    "Organise support around configurable ticket categories.",
-            },
-            {
-                title: "Flexible staff access",
-                description:
-                    "Control ticket access using both staff roles and individual members.",
-            },
-            {
-                title: "Persistent configuration",
-                description:
-                    "Keep your support setup configured for the way your server operates.",
-            },
-        ],
-        commands: [
-            {
-                command: "/premium-ticket setup",
-                description:
-                    "Set up the channel where the Premium Tickets panel is created.",
-            },
-            {
-                command: "/premium-ticket category add",
-                description:
-                    "Add a ticket category.",
-            },
-            {
-                command: "/premium-ticket category remove",
-                description:
-                    "Remove a ticket category.",
-            },
-            {
-                command: "/premium-ticket category list",
-                description:
-                    "List the configured ticket categories.",
-            },
-            {
-                command: "/premium-ticket staff role add",
-                description:
-                    "Add a staff role to the Premium Tickets system.",
-            },
-            {
-                command: "/premium-ticket staff role remove",
-                description:
-                    "Remove a staff role from the Premium Tickets system.",
-            },
-            {
-                command: "/premium-ticket staff role list",
-                description:
-                    "List the staff roles configured for Premium Tickets.",
-            },
-            {
-                command: "/premium-ticket staff member add",
-                description:
-                    "Add an individual staff member to the Premium Tickets system.",
-            },
-            {
-                command: "/premium-ticket staff member remove",
-                description:
-                    "Remove an individual staff member from the Premium Tickets system.",
-            },
-            {
-                command: "/premium-ticket staff member list",
-                description:
-                    "List the individual staff members configured for Premium Tickets.",
-            },
-        ],
-    },
+   
+{
+    pluginId: "premium-tickets",
+    eyebrow: "MODERATION • PREMIUM SUPPORT",
+    headline: "Build a support system around your community.",
+    introduction:
+        "Advanced private support tickets with persistent configuration for categories, staff roles and individual staff members. Give your support team a more organised way to handle different kinds of requests.",
+    features: [
+        {
+            title: "Structured support",
+            description:
+                "Organise support around configurable ticket categories.",
+        },
+        {
+            title: "Flexible staff access",
+            description:
+                "Control ticket access using both staff roles and individual members.",
+        },
+        {
+            title: "Persistent configuration",
+            description:
+                "Keep your support setup configured for the way your server operates.",
+        },
+    ],
+    commands: [
+        {
+            command: "/premium-ticket setup",
+            description:
+                "Create the Premium Tickets panel in the current channel.",
+        },
+        {
+            command: "/premium-ticket panel-recover",
+            description:
+                "Recreate an existing Premium Tickets panel in the current channel while preserving its configuration and existing tickets.",
+        },
+        {
+            command: "/premium-ticket category add",
+            description:
+                "Add a ticket category with a name and description.",
+        },
+        {
+            command: "/premium-ticket category remove",
+            description:
+                "Remove a configured ticket category.",
+        },
+        {
+            command: "/premium-ticket category list",
+            description:
+                "List the configured ticket categories.",
+        },
+        {
+            command: "/premium-ticket staff role-add",
+            description:
+                "Authorize a staff role to access Premium Tickets.",
+        },
+        {
+            command: "/premium-ticket staff role-remove",
+            description:
+                "Remove a staff role's Premium Tickets access.",
+        },
+        {
+            command: "/premium-ticket staff role-list",
+            description:
+                "List the staff roles authorized for Premium Tickets.",
+        },
+        {
+            command: "/premium-ticket staff member-add",
+            description:
+                "Authorize an individual member to access Premium Tickets.",
+        },
+        {
+            command: "/premium-ticket staff member-remove",
+            description:
+                "Remove an individual member's Premium Tickets access.",
+        },
+        {
+            command: "/premium-ticket staff member-list",
+            description:
+                "List the individual members authorized for Premium Tickets.",
+        },
+    ],
+},
 
     {
         pluginId: "auto-roles",

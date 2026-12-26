@@ -17,7 +17,10 @@ const RETURN_PATHS = new Set([
     "/dashboard",
     "/vault",
     "/community",
+    "/giveaway",
 ]);
+
+const SUPPORT_SERVER_ID = "1527492378842365963";
 
 export async function GET(request: Request): Promise<Response> {
     const requestUrl = new URL(request.url);
@@ -52,12 +55,12 @@ export async function GET(request: Request): Promise<Response> {
         const user = await getDiscordUser(token.access_token);
         const guilds = await getDiscordGuilds(token.access_token);
 
-        const administratorPermission =
-            BigInt(1) << BigInt(3);
+        const supportServerMember = guilds.some(
+            (guild) => guild.id === SUPPORT_SERVER_ID
+        );
 
-        const manageGuildPermission =
-            BigInt(1) << BigInt(5);
-
+        const administratorPermission = BigInt(1) << BigInt(3);
+        const manageGuildPermission = BigInt(1) << BigInt(5);
         const noPermissions = BigInt(0);
 
         const authorizedGuilds = guilds
@@ -98,6 +101,7 @@ export async function GET(request: Request): Promise<Response> {
             avatar: user.avatar,
             authorizedGuilds,
             communityGuilds,
+            supportServerMember,
             issuedAt: Math.floor(Date.now() / 1000),
         });
 
@@ -117,7 +121,7 @@ export async function GET(request: Request): Promise<Response> {
     } catch (error) {
         console.error(
             "[Auth] Discord OAuth callback failed.",
-            error
+            error instanceof Error ? error.message : "Unknown error"
         );
 
         return NextResponse.redirect(

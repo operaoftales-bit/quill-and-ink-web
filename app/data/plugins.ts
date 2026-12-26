@@ -409,6 +409,7 @@ export const plugins: Plugin[] = [
     tag: "Ticket",
     commands: [
       "/premium-ticket setup",
+      "/premium-ticket panel-recover",
       "/premium-ticket category add",
       "/premium-ticket category remove",
       "/premium-ticket category list",

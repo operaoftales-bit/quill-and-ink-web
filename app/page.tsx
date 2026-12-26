@@ -3,9 +3,12 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CommunityStats from "./components/CommunityStats";
+import HomepageGiveaway from "./components/HomepageGiveaway";
 import Reveal from "./components/motion/Reveal";
 
 const SITE_URL = "https://quill-and-ink-web.vercel.app";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Quill & Ink | All-in-One Discord Bot for Communities",
@@ -360,6 +363,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomepageGiveaway />
 
       <CommunityStats />
 
